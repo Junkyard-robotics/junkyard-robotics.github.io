@@ -8,7 +8,7 @@ LIB="${1:?path to a Junkyard-library checkout}"
 QUERY="Convert continuous rotation into intermittent motion."
 OUT="$(cd "$(dirname "$0")/.." && pwd)/public/data/agent-demo.json"
 RAW="$(cd "$LIB" && uv run junkyard search "$QUERY" --limit 10 --json)"
-REV="$(cd "$LIB" && git rev-parse --short HEAD) ($(cd "$LIB" && git rev-parse --abbrev-ref HEAD))"
+REV="$(cd "$LIB" && git rev-parse --short HEAD)"
 node -e '
 const raw = JSON.parse(process.argv[1]), q = process.argv[2];
 const out = {

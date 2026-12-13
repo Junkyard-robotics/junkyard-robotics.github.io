@@ -1,5 +1,5 @@
 {
- "recorded_from": "Junkyard-library 0.1.0.dev0 at de76171 (step2c-spatial), sha256:c959d145bc96c69e05cedbc1199699aa6bc403f3936f2ef3c65a2d4f63dd35bb",
+ "recorded_from": "Junkyard-library 0.1.0.dev0 at 96db1f0, sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
  "call": {
   "tool": "search_mechanisms",
   "arguments": {
@@ -49,7 +49,7 @@
     "output motion steps"
    ],
    "output_motion": "rotary_intermittent",
-   "score": 11.84,
+   "score": 11.54,
    "summary": "A pin on a steadily turning crank enters a slotted wheel, turns it one step, and leaves it locked until the next turn."
   },
   {
@@ -69,7 +69,7 @@
     "input motion continuous_rotation"
    ],
    "output_motion": "linear_reciprocating",
-   "score": 10.63,
+   "score": 10.27,
    "summary": "A turning crank pushes and pulls a slider along a straight line through a connecting rod."
   },
   {
@@ -89,7 +89,7 @@
     "input motion continuous_rotation"
    ],
    "output_motion": "linear_reciprocating",
-   "score": 10.57,
+   "score": 10.21,
    "summary": "A crank pin riding in the slot of a sliding yoke moves the yoke back and forth with an exact sine motion."
   },
   {
@@ -109,7 +109,7 @@
     "input motion continuous_rotation"
    ],
    "output_motion": "linear_reciprocating",
-   "score": 10.29,
+   "score": 9.94,
    "summary": "A slider-crank whose slide line misses the crank pivot, which lengthens the stroke a little and makes one stroke quicker than the other."
   },
   {
@@ -127,7 +127,7 @@
     "output motion steps"
    ],
    "output_motion": "rotary_intermittent",
-   "score": 9.68,
+   "score": 9.5,
    "summary": "A gear with teeth over only part of its rim turns a full gear while those teeth mesh and leaves it standing for the rest of each turn."
   },
   {
@@ -136,7 +136,7 @@
    "id": "coupling_guide.ball_bearing",
    "input_motion": "rotary_continuous",
    "match": "weak",
-   "match_percent": 33,
+   "match_percent": 32,
    "matched": [
     "word continuous",
     "word rotat",
@@ -146,7 +146,7 @@
     "input motion continuous_rotation"
    ],
    "output_motion": "rotary_continuous",
-   "score": 9.68,
+   "score": 9.39,
    "summary": "Balls roll between an inner and an outer ring and let a shaft turn with little friction; a cage spaces them and goes round at a little under half the shaft speed."
   },
   {
@@ -164,8 +164,25 @@
     "output motion steps"
    ],
    "output_motion": "rotary_intermittent",
-   "score": 7.09,
+   "score": 6.9,
    "summary": "A rocking arm carries a pawl that pushes a saw-toothed wheel forward by whole teeth, while a second pawl stops the wheel from turning back."
+  },
+  {
+   "canonical_name": "Dog clutch",
+   "family": "coupling_guide",
+   "id": "coupling_guide.dog_clutch",
+   "input_motion": "rotary_continuous",
+   "match": "weak",
+   "match_percent": 7,
+   "matched": [
+    "word rotat (as revolution)",
+    "word motion (as mov)",
+    "input motion continuous_rotation",
+    "output motion steps"
+   ],
+   "output_motion": "rotary_intermittent",
+   "score": 6.33,
+   "summary": "A sliding dog on the output hub drops into a gap between lugs on a turning input ring, locking the two together until the dog is drawn back."
   },
   {
    "canonical_name": "Crank-rocker four-bar linkage",
@@ -182,7 +199,7 @@
     "input motion continuous_rotation"
    ],
    "output_motion": "rotary_oscillating",
-   "score": 6.47,
+   "score": 6.28,
    "summary": "A crank that turns fully makes a rocker swing back and forth through a fixed angle."
   },
   {
@@ -200,25 +217,8 @@
     "input motion continuous_rotation"
    ],
    "output_motion": "rotary_continuous",
-   "score": 6.37,
+   "score": 6.19,
    "summary": "Two cranks on a short frame both turn fully; the driven one speeds up and slows down within each turn."
-  },
-  {
-   "canonical_name": "Dog clutch",
-   "family": "coupling_guide",
-   "id": "coupling_guide.dog_clutch",
-   "input_motion": "rotary_continuous",
-   "match": "weak",
-   "match_percent": 7,
-   "matched": [
-    "word rotat (as revolution)",
-    "word motion (as mov)",
-    "input motion continuous_rotation",
-    "output motion steps"
-   ],
-   "output_motion": "rotary_intermittent",
-   "score": 6.36,
-   "summary": "A sliding dog on the output hub drops into a gap between lugs on a turning input ring, locking the two together until the dog is drawn back."
   }
  ]
 }
