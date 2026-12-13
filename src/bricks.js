@@ -215,6 +215,54 @@ const A = {
     for (let i = 0; i < 9; i++) { const g = svg('g', {}, s); const fail = i === 2 || i === 6; svg('rect', { width: 50, height: 8, rx: 2, fill: fail ? '#F1C3B8' : '#fff', stroke: fail ? C.red : C.ink, 'stroke-width': 1 }, g); svg('line', { x1: 5, x2: fail ? 22 : 34, y1: 4, y2: 4, stroke: fail ? C.red : C.muted, 'stroke-width': 1.5 }, g); recs.push(g); }
     return (t) => { const u = t % 7; recs.forEach((g, i) => { const k = ease(clamp((u - i * 0.55) / 0.45)); g.setAttribute('transform', `translate(${55 + (i % 2) * 6},${lerp(-12, 82 - i * 8.6, k)})`); g.setAttribute('opacity', k); }); };
   },
+  patterns(s) {
+    // parallelogram linkage: the platform stays level while it moves
+    const g0 = [40, 82], g1 = [76, 82];
+    svg('line', { x1: 26, x2: 92, y1: 86, y2: 86, stroke: C.ink, 'stroke-width': 2 }, s);
+    const b1 = Bar(s, 6), b2 = Bar(s, 6), plat = svg('rect', { width: 64, height: 9, rx: 3, fill: C.gold, stroke: C.rim, 'stroke-width': 1.3 }, s), j = [Brg(s, 4), Brg(s, 4), Brg(s, 4), Brg(s, 4)];
+    const lvl = svg('text', { x: 108, y: 30 }, s); lvl.textContent = 'stays';
+    const lvl2 = svg('text', { x: 108, y: 41 }, s); lvl2.textContent = 'level';
+    return (t) => { const a = -Math.PI / 2 + 0.55 * Math.sin(t * 1.4), p1 = polar(g0, 48, a), p2 = polar(g1, 48, a); b1(g0, p1); b2(g1, p2); at(plat, { x: p1[0] - 14, y: p1[1] - 13 }); j[0](g0); j[1](g1); j[2](p1); j[3](p2); };
+  },
+  grammar(s) {
+    // a small robot graph grows node by node as rules fire
+    const N = [[20, 48, 'body'], [60, 22, 'hip'], [60, 74, 'hip'], [100, 22, 'leg'], [100, 74, 'leg'], [140, 22, 'foot'], [140, 74, 'foot']], E = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 6]];
+    const es = E.map(([a, b]) => svg('line', { x1: N[a][0], y1: N[a][1], x2: N[b][0], y2: N[b][1], stroke: C.ink, 'stroke-width': 1.4 }, s));
+    const ns = N.map(([x, y, l], i) => { const g = svg('g', { transform: `translate(${x},${y})` }, s); svg('circle', { r: 8, fill: i ? '#fff' : C.gold, stroke: C.ink, 'stroke-width': 1.3 }, g); const tx = svg('text', { y: 19, 'text-anchor': 'middle' }, g); tx.textContent = l; return g; });
+    const rule = svg('text', { x: 80, y: 52, 'text-anchor': 'middle', style: `fill:${C.trace};font-size:13px` }, s); rule.textContent = '⇒';
+    return (t) => { const u = (t % 7) / 0.8; ns.forEach((g, i) => g.setAttribute('opacity', i === 0 || u > i ? 1 : 0.08)); es.forEach((e, i) => e.setAttribute('opacity', u > i + 1 ? 1 : 0.08)); const k = Math.floor(u); rule.setAttribute('opacity', k >= 1 && k <= 6 && u - k < 0.4 ? 1 : 0); if (k >= 1 && k <= 6) { at(rule, { x: N[k][0] - 18, y: N[k][1] - 10 }); } };
+  },
+  codesign(s) {
+    // the motor ripple in miniature: one change travels round the robot and back
+    const O = [80, 48], R = 34, n = 7;
+    svg('circle', { cx: O[0], cy: O[1], r: R, fill: 'none', stroke: C.muted, 'stroke-width': 1, 'stroke-dasharray': '2 3' }, s);
+    const ring = svg('circle', { cx: O[0], cy: O[1], fill: 'none', stroke: C.trace, 'stroke-width': 2 }, s);
+    const motor = svg('circle', { cx: O[0], cy: O[1], fill: '#2C3038', stroke: C.gold, 'stroke-width': 2 }, s);
+    const dots = Array.from({ length: n }, (_, i) => { const p = polar(O, R, -Math.PI / 2 + (i / n) * Math.PI * 2); return svg('circle', { cx: p[0], cy: p[1], r: 4.5, fill: '#fff', stroke: C.ink, 'stroke-width': 1.2 }, s); });
+    return (t) => { const u = t % 5, k = Math.floor(u / 0.5); at(motor, { r: 8 + 3 * clamp(u / 0.4) }); at(ring, { r: R * clamp(u / 0.6), opacity: 1 - clamp((u - 0.6) / 0.6) }); dots.forEach((d, i) => d.setAttribute('fill', k > i ? C.trace : '#fff')); };
+  },
+  decompose(s) {
+    // a request splits into tagged requirements, plus the questions the agent must ask
+    const bar = svg('rect', { x: 14, y: 12, width: 132, height: 16, rx: 8, fill: '#fff', stroke: C.ink, 'stroke-width': 1.2 }, s);
+    svg('line', { x1: 24, x2: 120, y1: 20, y2: 20, stroke: C.muted, 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
+    const chips = [[14, 46, 'mass'], [62, 46, 'load'], [106, 46, 'terrain'], [14, 70, 'task'], [62, 70, '?'], [106, 70, '?']].map(([x, y, l], i) => { const g = svg('g', {}, s); svg('rect', { width: 40, height: 16, rx: 8, fill: i > 3 ? '#FBE3A6' : '#fff', stroke: i > 3 ? '#B07D00' : C.ink, 'stroke-width': 1.1, 'stroke-dasharray': i > 3 ? '3 2' : null }, g); const tx = svg('text', { x: 20, y: 11.5, 'text-anchor': 'middle' }, g); tx.textContent = l; return { g, x, y }; });
+    return (t) => { const u = t % 6; bar.setAttribute('opacity', 1); chips.forEach((c, i) => { const k = ease(clamp((u - 0.6 - i * 0.35) / 0.4)); c.g.setAttribute('transform', `translate(${lerp(60, c.x, k)},${lerp(12, c.y, k)})`); c.g.setAttribute('opacity', k); }); };
+  },
+  calib(s) {
+    // measurements pull the simulated curve toward reality
+    svg('path', { d: 'M14 84 H150 M14 84 V10', class: 'st', 'stroke-width': 1.2 }, s);
+    const meas = []; for (let i = 0; i < 9; i++) { const x = 22 + i * 15, y = 70 - 44 * Math.sin((i / 8) * Math.PI) + (i % 2 ? 3 : -3); meas.push(svg('circle', { cx: x, cy: y, r: 2.6, fill: C.ink }, s)); }
+    const sim = svg('path', { fill: 'none', stroke: C.trace, 'stroke-width': 2, 'stroke-dasharray': '4 3' }, s);
+    return (t) => { const k = ease(clamp(((t % 6) - 0.5) / 3.5)), amp = lerp(22, 44, k); let d = ''; for (let i = 0; i <= 40; i++) { const x = 22 + i * 3, y = 70 - amp * Math.sin((i / 40) * Math.PI); d += (i ? 'L' : 'M') + x + ',' + y.toFixed(1); } sim.setAttribute('d', d); };
+  },
+  loop(s) {
+    // the automated loop: requirements → design → simulate → diagnose → revise
+    const O = [80, 48], R = 32, n = 5;
+    svg('circle', { cx: O[0], cy: O[1], r: R, fill: 'none', stroke: C.ink, 'stroke-width': 1.3 }, s);
+    const dots = Array.from({ length: n }, (_, i) => { const p = polar(O, R, -Math.PI / 2 + (i / n) * Math.PI * 2); return svg('circle', { cx: p[0], cy: p[1], r: 6, fill: '#fff', stroke: C.ink, 'stroke-width': 1.3 }, s); });
+    const pulse = svg('circle', { r: 4, fill: C.trace }, s);
+    return (t) => { const a = t * 1.6, p = polar(O, R, -Math.PI / 2 + a); at(pulse, { cx: p[0], cy: p[1] }); const k = Math.floor(((a / (Math.PI * 2)) % 1) * n); dots.forEach((d, i) => d.setAttribute('fill', i === k ? C.gold : '#fff')); };
+  },
 };
 
 function defs(s) {
@@ -225,7 +273,7 @@ function defs(s) {
 }
 
 /** Builds a micro-animation into a container. Returns {el, update(t)}. */
-function microAnim(b, container) {
+export function microAnim(b, container) {
   if (b.animation === 'fourbar') {
     const img = document.createElement('img');
     img.src = '/assets/lib/linkage.four_bar_crank_rocker.animated.svg'; img.alt = ''; img.className = 'ba'; img.loading = 'lazy';
@@ -239,13 +287,32 @@ function microAnim(b, container) {
   return { update };
 }
 
+// one shared loop for every visible micro-animation on the page (bricks and capability tiles)
+const running = new Set();
+let ticking = false;
+export function track(el, anim) {
+  if (reduced) return;
+  const entry = { anim, t: Math.random() * 3 };
+  new IntersectionObserver(([e]) => { e.isIntersecting ? running.add(entry) : running.delete(entry); el.classList.toggle('run', e.isIntersecting); }, { rootMargin: '-5% 0px' }).observe(el);
+  if (ticking) return;
+  ticking = true;
+  let last = performance.now();
+  const tick = (now) => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (!document.hidden) for (const e of running) { e.t += dt; e.anim.update(e.t); }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+let bricksData;
+export const loadBricks = () => (bricksData ||= fetch('/bricks.json').then((r) => r.json()));
+
 export async function initBricks() {
-  const data = await (await fetch('/bricks.json')).json();
+  const data = await loadBricks();
   const lib = await loadLibrary().catch(() => null);
-  const running = new Set();
   const dialog = $('#brick-card');
 
-  for (const b of data.bricks) {
+  for (const b of data.bricks.filter((x) => x.kind !== 'capability')) {
     const row = $(`#wall .row[data-kind="${b.kind}"] .bricks`);
     const art = document.createElement('article');
     art.className = `brick ${b.status}`;
@@ -260,21 +327,16 @@ export async function initBricks() {
     btn.append(holder, h, chip);
     art.appendChild(btn);
     row.appendChild(art);
-    const anim = microAnim(b, holder);
-    const entry = { art, anim, t: Math.random() * 3 };
-    if (!reduced) new IntersectionObserver(([e]) => { e.isIntersecting ? running.add(entry) : running.delete(entry); art.classList.toggle('run', e.isIntersecting); }, { rootMargin: '-5% 0px' }).observe(art);
+    track(art, microAnim(b, holder));
     btn.addEventListener('click', () => openCard(b));
   }
 
-  // one shared loop for every visible brick (at most ~12 are on screen at once)
-  let last = performance.now();
+  // the open card's animation
+  let last = performance.now(), cardRaf = 0;
   const tick = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (!document.hidden) for (const e of running) { e.t += dt; e.anim.update(e.t); }
-    if (cardAnim) { cardAnim.t += dt; cardAnim.anim.update(cardAnim.t); }
-    requestAnimationFrame(tick);
+    if (cardAnim) { cardAnim.t += dt; cardAnim.anim.update(cardAnim.t); cardRaf = requestAnimationFrame(tick); } else cardRaf = 0;
   };
-  if (!reduced) requestAnimationFrame(tick);
 
   let cardAnim = null;
   function openCard(b) {
@@ -286,11 +348,13 @@ export async function initBricks() {
     call.textContent = b.agents_call_it_with ? `Agents call it with… ${b.agents_call_it_with}` : '';
     const holder = $('#bc-anim'); holder.replaceChildren();
     cardAnim = { anim: microAnim(b, holder), t: 0 };
+    if (!reduced && !cardRaf) { last = performance.now(); cardRaf = requestAnimationFrame(tick); }
     const extra = $('#bc-extra'); extra.replaceChildren();
     if (b.status === 'live' && b.id === 'mechanisms' && lib) {
       extra.innerHTML = `<div class="bc-nums"><div><b>${lib.counts.ready}</b>mechanisms</div><div><b>${lib.counts.families_with_mechanisms}</b>families</div><div><b>${lib.counts.compliant}</b>compliant</div></div>
         <div class="bc-strip">${lib.featured.map((m) => `<a href="${m.page}"><img src="/${m.plate}" alt="" loading="lazy">${m.name}</a>`).join('')}</div>`;
     }
+    if (b.examples) { const p = document.createElement('p'); p.className = 'bc-ex'; p.textContent = `Examples: ${b.examples.join(', ')}.`; extra.appendChild(p); }
     if (b.links?.site) {
       const a = document.createElement('a'); a.className = 'link'; a.href = b.links.site; a.textContent = 'Open the library →';
       extra.appendChild(a);

@@ -60,6 +60,7 @@ export function initPathway() {
 
 export async function initDemo() {
   const demo = $('#demo'), need = $('#demo-need'), cmd = $('#demo-cmd'), res = $('#demo-result');
+  const tabs = $('#demo-tabs'), raw = $('#demo-raw'), tCard = $('#tab-card'), tRaw = $('#tab-raw');
   const [data, lib] = await Promise.all([fetch('/data/agent-demo.json').then((r) => r.json()), loadLibrary().catch(() => null)]);
   // The card shows the real ranking: the top answer, then the other results whose output motion is the
   // same as the top one (with their real rank). Results with a different output are named, not hidden.
@@ -82,9 +83,23 @@ export async function initDemo() {
       ${other.length ? `<p class="why"><small>Ranks ${other.map((o) => o.rank).join(', ')} (${esc([...new Set(other.map((o) => o.canonical_name))].join(', '))}) turn rotation into ${esc(human(other[0].output_motion))} motion, not steps: the match level tells the agent how far to trust each answer.</small></p>` : ''}
     </div>
     <p class="disc">${esc(data.disclaimer)} · ${esc(data.recorded_from.split(',')[0])}</p>`;
+  // "Raw result": the exact payload the CLI printed (same function as the MCP tool), not a mock-up
+  if (data.raw) $('#demo-raw-code').textContent = JSON.stringify(data.raw, null, 2);
+  else tRaw.hidden = true; // never show a payload that wasn't recorded
+  let pinned = false; // once someone opens a tab, the demo stops replaying
+  const show = (which) => {
+    pinned = true;
+    const isRaw = which === 'raw';
+    tCard.setAttribute('aria-selected', String(!isRaw)); tRaw.setAttribute('aria-selected', String(isRaw));
+    res.hidden = isRaw; raw.hidden = !isRaw;
+    if (!isRaw) res.classList.add('in');
+  };
+  tCard.addEventListener('click', () => show('card'));
+  tRaw.addEventListener('click', () => show('raw'));
+  tabs.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const r = tRaw.getAttribute('aria-selected') !== 'true'; show(r ? 'raw' : 'card'); (r ? tRaw : tCard).focus(); } });
   const run = async () => {
-    while (true) {
-      res.classList.remove('in'); res.hidden = true; cmd.innerHTML = ''; need.textContent = '';
+    while (!pinned) {
+      res.classList.remove('in'); res.hidden = true; tabs.hidden = true; cmd.innerHTML = ''; need.textContent = '';
       await typeText(need, need.dataset.text, 26);
       await sleep(400);
       // type the call as plain text, then swap in the highlighted version
@@ -92,11 +107,12 @@ export async function initDemo() {
       for (let i = 1; i <= plain.length; i += 2) { cmd.textContent = plain.slice(0, i); await sleep(14); }
       cmd.innerHTML = callHTML;
       await sleep(500);
-      res.hidden = false; await sleep(30); res.classList.add('in');
+      res.hidden = false; tabs.hidden = false; await sleep(30); res.classList.add('in');
       if (reduced) return;
       await sleep(9000);
+      if (pinned) return;
     }
   };
-  if (reduced) { need.textContent = need.dataset.text; need.classList.add('done'); cmd.innerHTML = callHTML; res.hidden = false; res.classList.add('in'); return; }
+  if (reduced) { need.textContent = need.dataset.text; need.classList.add('done'); cmd.innerHTML = callHTML; res.hidden = false; tabs.hidden = false; res.classList.add('in'); return; }
   once(demo, run, 0.35);
 }

@@ -1,5 +1,5 @@
 {
- "description": "The bricks Junkyard is building: knowledge, tools, and the layer that connects them. Status is one of live (public today) or workbench (intended, no public release). Only live bricks can be called today.",
+ "description": "The bricks Junkyard is building (knowledge, tools, and the layer that connects them) and the capabilities they give an agent (kind \"capability\"). Status is one of live (public today) or workbench (intended, no public release). Only live entries can be called today.",
  "statuses": {
   "live": "Exists and is public today",
   "workbench": "On the workbench: intended, no public release"
@@ -204,6 +204,154 @@
    "description": "Tests, results and failures that make each design better than the last.",
    "animation": "evidence",
    "links": {}
+  },
+  {
+   "id": "architecture-patterns",
+   "name": "Architecture patterns",
+   "kind": "connection",
+   "status": "workbench",
+   "description": "Reusable solutions to recurring problems, with applicability, limitations and trade-offs.",
+   "examples": [
+    "proximal actuation",
+    "series elastic actuation",
+    "underactuated grasping"
+   ],
+   "animation": "patterns"
+  },
+  {
+   "id": "design-grammars",
+   "name": "Design grammars",
+   "kind": "connection",
+   "status": "workbench",
+   "description": "Rules defining how components and subsystems combine into mechanically plausible architectures.",
+   "animation": "grammar"
+  },
+  {
+   "id": "co-design",
+   "name": "Co-design",
+   "kind": "connection",
+   "status": "workbench",
+   "description": "Jointly resolving coupled choices across the whole robot.",
+   "animation": "codesign"
+  },
+  {
+   "id": "functional-decomposition",
+   "name": "Functional decomposition",
+   "kind": "capability",
+   "order": 1,
+   "status": "workbench",
+   "description": "Translate high-level robot requirements into mechanical functions and subsystem requirements",
+   "animation": "decompose"
+  },
+  {
+   "id": "component-selection",
+   "name": "Component & mechanism selection",
+   "kind": "capability",
+   "order": 2,
+   "status": "live",
+   "description": "Identify, compare and size suitable solutions against requirements",
+   "animation": "synthesis",
+   "live_scope": "for mechanisms: search by need or by motion, compare"
+  },
+  {
+   "id": "compatibility",
+   "name": "Compatibility & dependency resolution",
+   "kind": "capability",
+   "order": 3,
+   "status": "workbench",
+   "description": "Decide whether components work together geometrically, mechanically and functionally",
+   "animation": "graph"
+  },
+  {
+   "id": "architecture-synthesis",
+   "name": "Architecture synthesis",
+   "kind": "capability",
+   "order": 4,
+   "status": "workbench",
+   "description": "Generate alternative assemblies from the knowledge graph, patterns and grammars",
+   "animation": "grammar"
+  },
+  {
+   "id": "parametric-cad",
+   "name": "Parametric CAD generation",
+   "kind": "capability",
+   "order": 5,
+   "status": "workbench",
+   "description": "Instantiate, connect and modify components and assemblies programmatically",
+   "animation": "param"
+  },
+  {
+   "id": "engineering-calculations",
+   "name": "Engineering calculations",
+   "kind": "capability",
+   "order": 6,
+   "status": "workbench",
+   "description": "Actuator sizing, force transmission, power requirements, bearing selection, tolerance analysis",
+   "animation": "torque"
+  },
+  {
+   "id": "simulation",
+   "name": "Simulation",
+   "kind": "capability",
+   "order": 7,
+   "status": "live",
+   "description": "Kinematics, workspace and interference; multibody dynamics; FEM for strength, stiffness, fatigue and vibration",
+   "animation": "workspace",
+   "live_scope": "for planar kinematics"
+  },
+  {
+   "id": "diagnostics",
+   "name": "Engineering diagnostics",
+   "kind": "capability",
+   "order": 8,
+   "status": "workbench",
+   "description": "Identify failed requirements, diagnose root causes, propose corrective modifications",
+   "animation": "crack"
+  },
+  {
+   "id": "optimization",
+   "name": "Design optimization",
+   "kind": "capability",
+   "order": 9,
+   "status": "workbench",
+   "description": "Parametric, topology, architecture exploration, multi-objective",
+   "animation": "optimize"
+  },
+  {
+   "id": "system-co-design",
+   "name": "System-level co-design",
+   "kind": "capability",
+   "order": 10,
+   "status": "workbench",
+   "description": "Jointly optimize mechanical architecture, actuation, structural performance, energy and motion control",
+   "animation": "codesign"
+  },
+  {
+   "id": "manufacturing-verification",
+   "name": "Manufacturing & assembly verification",
+   "kind": "capability",
+   "order": 11,
+   "status": "workbench",
+   "description": "Printability, manufacturability, assembly sequences, tolerances, tool access",
+   "animation": "printer"
+  },
+  {
+   "id": "physical-validation",
+   "name": "Physical validation & calibration",
+   "kind": "capability",
+   "order": 12,
+   "status": "workbench",
+   "description": "Compare measurements with simulations and improve predictive accuracy",
+   "animation": "calib"
+  },
+  {
+   "id": "automated-loop",
+   "name": "The automated loop",
+   "kind": "capability",
+   "order": 13,
+   "status": "workbench",
+   "description": "Orchestrate all of the above until the design meets its requirements",
+   "animation": "loop"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Junkyard
 
-> Junkyard builds the engineering tools with which AI agents can design robots from human intent: mechanically functional, manufacturable machines, with the engineering checked by computation rather than by a model's opinion. Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.
+> Open engineering infrastructure for AI agents. Junkyard builds the engineering tools with which AI agents can design robots from human intent: mechanically functional, manufacturable machines, with the engineering checked by computation rather than by a model's opinion. Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.
 
 Everything is open: code under Apache-2.0, data and documentation under CC BY 4.0. Results are reported by kind of evidence (conceptual, kinematic-only, simulated, physically tested). No physical validation exists yet.
 
@@ -10,7 +10,25 @@ The bricks are listed with their status in [bricks.json](https://junkyard-roboti
 
 - Mechanisms (live): functions, motion, alternatives and limits of mechanisms, compliant ones included.
 - Kinematics (live, planar, inside the mechanism library): motion, workspace and singularities.
-- On the workbench: joints, kinematic synthesis, actuators, transmissions, bearings/fasteners/standard parts, sensors, materials, structural elements, engineering CAD features, manufacturing processes, tolerancing and assembly, design rules and failure knowledge, dynamics and sizing, structural analysis (FEM), fatigue/thermal/vibration, optimization, compatibility graph, parametric bricks, engineering evidence.
+- On the workbench: joints, kinematic synthesis, actuators, transmissions, bearings/fasteners/standard parts, sensors, materials, structural elements, engineering CAD features, manufacturing processes, tolerancing and assembly, design rules and failure knowledge, dynamics and sizing, structural analysis (FEM), fatigue/thermal/vibration, optimization, compatibility graph, parametric bricks, engineering evidence, architecture patterns, design grammars, co-design.
+
+## What agents can do with Junkyard
+
+The capabilities, in workflow order, with the same status values (also in bricks.json, `kind: "capability"`). Two are live today; the rest are on the workbench.
+
+- Functional decomposition (workbench): Translate high-level robot requirements into mechanical functions and subsystem requirements.
+- Component & mechanism selection (live, for mechanisms: search by need or by motion, compare): Identify, compare and size suitable solutions against requirements.
+- Compatibility & dependency resolution (workbench): Decide whether components work together geometrically, mechanically and functionally.
+- Architecture synthesis (workbench): Generate alternative assemblies from the knowledge graph, patterns and grammars.
+- Parametric CAD generation (workbench): Instantiate, connect and modify components and assemblies programmatically.
+- Engineering calculations (workbench): Actuator sizing, force transmission, power requirements, bearing selection, tolerance analysis.
+- Simulation (live, for planar kinematics): Kinematics, workspace and interference; multibody dynamics; FEM for strength, stiffness, fatigue and vibration.
+- Engineering diagnostics (workbench): Identify failed requirements, diagnose root causes, propose corrective modifications.
+- Design optimization (workbench): Parametric, topology, architecture exploration, multi-objective.
+- System-level co-design (workbench): Jointly optimize mechanical architecture, actuation, structural performance, energy and motion control.
+- Manufacturing & assembly verification (workbench): Printability, manufacturability, assembly sequences, tolerances, tool access.
+- Physical validation & calibration (workbench): Compare measurements with simulations and improve predictive accuracy.
+- The automated loop (workbench): Orchestrate all of the above until the design meets its requirements.
 
 ## Use the mechanism library from an agent
 
@@ -23,7 +41,10 @@ The bricks are listed with their status in [bricks.json](https://junkyard-roboti
 
 Values from the library are computed kinematics. Not checked for strength, fit or manufacture.
 
-## Flagship: from a video of a dog to a robot
+## Showcase: the robot dog
+
+A showcase built in parallel, to test the platform; it consumes the infrastructure and does not define it. A with/without-Junkyard benchmark is planned; no results yet.
+
 
 - [Biomimicry showcase](https://junkyard-robotics.github.io/biomimicry/): media to kinematics, with a fitted skeleton, a kinematic graph with confidence and provenance, and MJCF/URDF export
 - [The filmed dog (in progress)](https://junkyard-robotics.github.io/biomimicry/dog-a/index.html)

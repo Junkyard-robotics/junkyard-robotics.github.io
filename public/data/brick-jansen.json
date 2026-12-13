@@ -1,0 +1,83 @@
+{
+ "recorded_from": "Junkyard-library at 96db1f0",
+ "id": "linkage.jansen_leg",
+ "source_path": "mechanisms/linkage/jansen_leg/mechanism.yaml",
+ "source_url": "https://github.com/Junkyard-robotics/Junkyard-library/blob/main/mechanisms/linkage/jansen_leg/mechanism.yaml",
+ "mechanism_yaml": "id: linkage.jansen_leg\nschema_version: 1.0.0\ncanonical_name: Jansen walking leg\naliases:\n  en: [Jansen linkage, Theo Jansen mechanism, Strandbeest leg, Jansen leg]\n  fr: [m\u00e9canisme de Jansen]\n  de: [Jansen-Mechanismus]\nfamily: linkage\nsubfamily: walking\nfunctions: [walking_leg, path_generation]\ninput_motion: rotary_continuous\noutput_motion: path_closed\ndof: 1\ncompliant: none\nsolver: planar\nsummary: An eight-bar leg whose foot glides along a flat stride and then lifts in a smooth arc while a central crank turns.\nparams:\n  - {name: scale_ratio, unit: ratio, default: 1, range: [0.5, 2], description: Overall size factor applied to every length of the leg including the crank.}\n  - {name: crank_mm, unit: mm, default: 15, range: [12, 15.5], description: Length of the crank at scale 1; the eleven other lengths keep their fixed proportions.}\nhero_params: [crank_mm, scale_ratio]\ntraits:\n  backlash: false\n  backdrivable: true\n  self_locking: false\n  actuator_count: 1\n  part_count: 8\n  monolithic: false\nalternatives:\n  - target: linkage.klann_leg\n    prefer_when: Fewer bars and a higher foot lift matter more than a smooth stride.\n    trade_off: Six bars instead of eight but a less even foot speed.\n  - target: linkage.four_bar_crank_rocker\n    prefer_when: A simple coupler curve is good enough for the foot.\n    trade_off: Far fewer parts but a shorter and rounder stride.\nscale_classes: [desktop, mid]\nchecks:\n  - quantity: outputs.upper_triangle_angle_deg.min\n    formula: atan2d(7.8, 38) + acosd((38**2 + 7.8**2 + 41.5**2 - (50 - crank_mm)**2) / (2 * hypot(38, 7.8) * 41.5))\n    note: Upper triangle limit when crank and upper rod are folded in line (law of cosines in the upper crank-rocker loop).\n  - quantity: outputs.upper_triangle_angle_deg.max\n    formula: atan2d(7.8, 38) + acosd((38**2 + 7.8**2 + 41.5**2 - (50 + crank_mm)**2) / (2 * hypot(38, 7.8) * 41.5))\n    note: Upper triangle limit when crank and upper rod are stretched in line.\n  - quantity: outputs.lower_rocker_angle_deg.max\n    formula: atan2d(7.8, 38) - acosd((38**2 + 7.8**2 + 39.3**2 - (61.9 - crank_mm)**2) / (2 * hypot(38, 7.8) * 39.3))\n    note: Lower rocker limit when crank and lower rod are folded in line.\nreview_status: unreviewed\nupdated_at: 2026-12-09\n",
+ "gates": [
+  {
+   "gate": "mobility",
+   "passed": true,
+   "detail": "1 degree(s) of freedom on every frame"
+  },
+  {
+   "gate": "closure",
+   "passed": true,
+   "detail": "largest joint error 6.1e-09 mm over 120 frames"
+  },
+  {
+   "gate": "continuity",
+   "passed": true,
+   "detail": "no jump between consecutive frames (0 step halvings)"
+  },
+  {
+   "gate": "cycle",
+   "passed": true,
+   "detail": "full 360 deg rotation completed; every body and traced path closes"
+  },
+  {
+   "gate": "closed_form",
+   "passed": true,
+   "detail": "outputs.upper_triangle_angle_deg.min within 1.9e-05%; outputs.upper_triangle_angle_deg.max within 0.00017%; outputs.lower_rocker_angle_deg.max within 0.0002%"
+  },
+  {
+   "gate": "contact",
+   "passed": true,
+   "detail": "no cam in this mechanism"
+  },
+  {
+   "gate": "frame",
+   "passed": true,
+   "detail": "swept extent 132.7 mm fits the plate"
+  }
+ ],
+ "gates_source": "https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/kin/gates.py",
+ "computed_outputs": {
+  "foot_x_mm": {
+   "min": -71.52,
+   "max": -3.61,
+   "stroke": 67.91,
+   "at_min": 186.96,
+   "at_max": 47.13,
+   "net_per_cycle": 0.0,
+   "dwell_fraction": 0.0
+  },
+  "foot_y_mm": {
+   "min": -91.83,
+   "max": -69.38,
+   "stroke": 22.45,
+   "at_min": 259.38,
+   "at_max": 122.12,
+   "net_per_cycle": 0.0,
+   "dwell_fraction": 0.27
+  },
+  "upper_triangle_angle_deg": {
+   "min": 63.15,
+   "max": 119.66,
+   "stroke": 56.5,
+   "at_min": 233.39,
+   "at_max": 84.19,
+   "net_per_cycle": 0.0,
+   "dwell_fraction": 0.0
+  },
+  "lower_rocker_angle_deg": {
+   "min": -148.35,
+   "max": -62.22,
+   "stroke": 86.13,
+   "at_min": 131.8,
+   "at_max": 355.18,
+   "net_per_cycle": 0.0,
+   "dwell_fraction": 0.03
+  }
+ }
+}

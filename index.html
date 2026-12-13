@@ -30,13 +30,12 @@
   <nav aria-label="Sections">
     <ul>
       <li><a href="#vision">Vision</a></li>
-      <li><a href="#why">Why</a></li>
+      <li><a href="#market">Market</a></li>
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
       <li><a href="#bricks">Bricks</a></li>
-      <li><a href="#agents">Agents</a></li>
-      <li><a href="#loop">Loop</a></li>
-      <li><a href="#dog">Dog</a></li>
+      <li><a href="#showcase">Showcase</a></li>
       <li><a href="#today">Today</a></li>
-      <li><a href="#principles">Principles</a></li>
     </ul>
   </nav>
   <a class="nav-gh" href="https://github.com/Junkyard-robotics">GitHub</a>
@@ -47,11 +46,14 @@
 <!-- 1 · HERO ---------------------------------------------------------------->
 <section id="top" class="hero">
   <div class="hero-copy">
+    <p class="eyebrow">Open engineering infrastructure for AI agents</p>
     <h1>Designing and building new robots from human intent.</h1>
-    <p class="lede">We want to enable AI agents to design mechanically functional, manufacturable and physically validated machines.</p>
+    <p class="lede">Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.</p>
+    <p class="lede2">Knowledge, computational capabilities and engineering evidence that let AI agents design mechanically functional, manufacturable and physically validated machines.</p>
     <div class="ctas">
-      <a class="btn primary" href="https://junkyard-robotics.github.io/Junkyard-library/">Explore the mechanism library</a>
-      <a class="btn" href="#dog">See the dog</a>
+      <a class="btn primary" href="#capabilities">What agents can do →</a>
+      <a class="btn" href="https://junkyard-robotics.github.io/Junkyard-library/">Explore the mechanism library</a>
+      <a class="btn" href="#showcase">See the showcase</a>
     </div>
   </div>
   <figure class="hero-stage" aria-describedby="hero-desc">
@@ -60,11 +62,13 @@
       <svg id="hero-svg" viewBox="0 0 640 420" aria-hidden="true"></svg>
     </div>
     <figcaption>
+      <div class="stage-row"><span class="stage-label">Showcase:</span>
       <ol class="stage-caption" id="hero-caption">
-        <li data-s="0"><span class="chip live">Live</span> Video (real)</li>
-        <li data-s="1"><span class="chip live">Live</span> Kinematic model (real)</li>
-        <li data-s="2">Robot</li>
-      </ol>
+        <li data-s="0">Video (real)</li>
+        <li data-s="1">Kinematic model (real)</li>
+        <li data-s="2">Robot (artist's impression)</li>
+      </ol></div>
+      <p class="hero-note">The dog is a test case for the platform, not the product.</p>
       <p id="hero-desc" class="sr-only">A real video of a walking dog with orange pose keypoints. The keypoints lift off the frame and become the fitted kinematic skeleton, grey bars joined by gold bearings, which walks one gait cycle while its feet draw orange traces. The bars then fill out into a stylised robot dog, which becomes a futuristic robot dog with white panelled shells, black joint hubs with glowing orange rings, a segmented neck and tail and a visor head, walking with the real dog's gait.</p>
     </figcaption>
   </figure>
@@ -109,7 +113,54 @@
   </div>
 </section>
 
-<!-- 3 · A SHAPE IS NOT A MACHINE -------------------------------------------->
+<!-- 3 · THE WAVE IS ALREADY HERE (the only section where market names appear) ------->
+<section id="market" class="band">
+  <div class="wrap">
+    <p class="kicker"><i class="dot"></i>The wave is already here</p>
+    <h2>Hardware and CAD are already being democratized.</h2>
+    <div class="two-col">
+      <p>AI-assisted electronics design, programmable CAD, accessible fabrication, open robot platforms and robot foundation models are lowering barriers across different parts of the development process.</p>
+      <p>The more cheaply agents generate editable geometry, the more valuable it becomes to decide which geometry should be generated, whether it satisfies its requirements and how it should be revised.</p>
+    </div>
+    <div class="market-grid">
+      <figure class="stack" id="stack" aria-describedby="stack-desc">
+        <p class="stack-note">Who does what, as neutral facts. Names link to their own sites; no endorsement or partnership is implied.</p>
+        <div class="layer" data-l="4"><h3>Robot intelligence</h3><ul class="mchips">
+          <li><a href="https://huggingface.co/lerobot">Hugging Face LeRobot</a></li>
+          <li><a href="https://www.nvidia.com/en-us/industries/robotics/isaac-groot/">NVIDIA Isaac GR00T</a></li>
+          <li><a href="https://isaac-sim.github.io/IsaacLab/">Isaac Lab</a></li>
+          <li><a href="https://www.ros.org/">ROS</a></li></ul></div>
+        <div class="layer" data-l="3"><h3>Open robot hardware</h3><ul class="mchips">
+          <li><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-100 / SO-101</a></li></ul></div>
+        <div class="layer" data-l="2"><h3>Electronics</h3><ul class="mchips">
+          <li><a href="https://www.schematik.io/">Schematik</a><small>AI-assisted electronics prototyping, parts, wiring and firmware</small></li>
+          <li><a href="https://www.flux.ai/">Flux</a></li>
+          <li><a href="https://www.quilter.ai/">Quilter</a><small>physics-driven PCB layout</small></li></ul></div>
+        <div class="layer" data-l="1"><h3>CAD</h3><ul class="mchips">
+          <li><a href="https://zoo.dev/">Zoo</a><small>programmable, conversational CAD</small></li>
+          <li><a href="https://adam.new/">Adam</a></li>
+          <li><a href="https://neocad.ai/">NEOCAD</a></li>
+          <li><a href="https://www.hestus.co/">Hestus</a></li></ul></div>
+        <div class="layer mech" data-l="0"><h3>Mechanical engineering: does it actually work?</h3><ul class="mchips">
+          <li class="slot" aria-hidden="true">the missing layer</li>
+          <li class="jy"><a href="#platform">Junkyard</a></li></ul></div>
+        <svg class="stack-lines" id="stack-lines" aria-hidden="true"></svg>
+        <p class="stack-order">The order of the layers is visual, not a claim about who depends on whom.</p>
+        <p id="stack-desc" class="sr-only">A stack of five layers builds up from the bottom: CAD, electronics, open robot hardware and robot intelligence each light up with the names of projects working there. The bottom layer, mechanical engineering, starts as a dashed, pulsing gap labelled the missing layer; then a Junkyard chip slides in and lines draw from it up to the CAD and robot-intelligence layers.</p>
+      </figure>
+      <aside class="research" id="research">
+        <p class="tag ours">Research</p>
+        <h3>Research is already turning media into robot designs.</h3>
+        <p>Chen et al. (2026, <i>npj Robotics</i>) describe a framework that transforms intuitive media inputs into robot designs, selecting motors and producing printable components for limbed embodiments. Its motivating problem is the large design space and the expertise conventionally required to create robot designs. <span class="u-orange">Its scope is constrained; it is not an unrestricted solution to mechanical verification, durability or control co-design.</span></p>
+        <p class="pointer">→ that gap is what Junkyard works on.</p>
+        <a class="link" href="https://www.nature.com/articles/s44182-026-00101-3">Read the paper →</a>
+      </aside>
+    </div>
+    <blockquote class="closing">A new interaction paradigm is emerging in which both experts and non-experts can start with a description, reference image, motion or functional objective rather than a blank CAD assembly.</blockquote>
+  </div>
+</section>
+
+<!-- 4 · A SHAPE IS NOT A MACHINE -------------------------------------------->
 <section id="why" class="band">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>A shape is not a machine</p>
@@ -136,11 +187,127 @@
   </div>
 </section>
 
-<!-- 4 · THE BRICKS ---------------------------------------------------------->
+<!-- 5 · COMPONENTS DON'T ADD UP BY THEMSELVES ---------------------------->
+<section id="composition" class="comp">
+  <div class="comp-scroll" id="comp-scroll">
+    <div class="comp-sticky">
+      <div class="wrap comp-inner">
+        <p class="kicker"><i class="dot"></i>Composition</p>
+        <ol class="comp-lines" id="comp-lines">
+          <li>Software components interact mainly through logical interfaces.</li>
+          <li>Mechanical components interact through geometry, forces, motion, energy, material behavior and manufacturing constraints.</li>
+          <li>A component can be valid in isolation and unsuitable in a given assembly.</li>
+          <li class="climax">The knowledge of how things work together is therefore a product in its own right, not an extension of the component libraries.</li>
+        </ol>
+        <div class="comp-split" aria-describedby="comp-desc">
+          <figure class="comp-pane sw"><figcaption>Software</figcaption><svg id="comp-sw" viewBox="0 0 300 300" aria-hidden="true"></svg></figure>
+          <figure class="comp-pane mech"><figcaption>Mechanical</figcaption><svg id="comp-mech" viewBox="0 0 640 300" aria-hidden="true"></svg></figure>
+        </div>
+        <p id="comp-desc" class="sr-only">Left, software: two code blocks snap together through one interface socket and turn green. Right, mechanical: a motor and a gearbox approach each other; six interface channels light up between them: geometry, forces, motion, energy, material and manufacturing. Geometry turns green, but at the required torque the force channel flashes red: valid alone, unsuitable together. Then the view zooms out: the pair becomes one edge in a growing graph of components, and the edges glow. The edges are the product.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><p class="comp-foot">Our current libraries tell an agent what exists; composition is what lets it construct something from what exists.</p></div>
+</section>
+
+<!-- 6 · EVERY CHOICE RIPPLES THROUGH THE ROBOT ------------------------------>
+<section id="codesign" class="band alt">
+  <div class="wrap">
+    <p class="kicker"><i class="dot"></i>Every choice ripples through the robot</p>
+    <h2>System-level co-design</h2>
+    <div class="two-col">
+      <p>Component choices are coupled through mass, loads, energy and control.</p>
+      <p>Co-design represents local component constraints, subsystem performance, global requirements, cross-disciplinary dependencies and the feedback between decisions, and resolves them together instead of one component at a time.</p>
+    </div>
+    <figure class="ripple" id="ripple" aria-describedby="ripple-desc">
+      <div class="fig-chips"><span class="chip workbench">On the workbench</span><span class="chip illus">Illustrative · no numbers</span></div>
+      <svg id="ripple-svg" viewBox="0 0 960 470" aria-hidden="true"></svg>
+      <div class="ripple-ctl">
+        <button class="btn small" id="ripple-go" type="button">Swap in a larger motor</button>
+        <div class="seg" role="radiogroup" aria-label="How the choices are resolved">
+          <button type="button" role="radio" aria-checked="true" data-mode="seq">One at a time</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="co">Co-designed</button>
+        </div>
+      </div>
+      <figcaption>Solve one component at a time and you chase your own tail. Solve them together.</figcaption>
+      <p id="ripple-desc" class="sr-only">A robot dog leg with a motor at the hip. A larger motor swaps in, and the consequences light up one after another around a loop: leg mass up, inertia up, loads on proximal joints up, structural and actuator requirements up, energy use up, battery size up, total mass up, which feeds back into the original torque requirement. In "one at a time" mode the ripple gets worse on each lap; in "co-designed" mode all the nodes adjust at once and settle. Illustrative, no numbers.</p>
+    </figure>
+    <p class="small-note">Formal basis we are studying: Censi, <a href="https://arxiv.org/abs/1512.08055"><i>A Mathematical Theory of Co-Design</i></a>. <span class="chip workbench">On the workbench</span></p>
+  </div>
+</section>
+
+<!-- 7 · WHAT JUNKYARD IS ---------------------------------------------------->
+<section id="platform" class="band">
+  <div class="wrap">
+    <p class="kicker"><i class="dot"></i>What Junkyard is</p>
+    <h2>A platform, its tools, and what is built on them.</h2>
+    <figure class="platform" id="platform-fig">
+      <div class="tier top"><h3>The platform</h3><p>Machine-readable mechanical knowledge + computational engineering capabilities + the knowledge of how components work together</p></div>
+      <div class="drops" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="pillars">
+        <div class="pillar"><h3>Knowledge</h3><ul>
+          <li><span class="pchip live" tabindex="0" data-tip="First brick of many.">mechanisms <b>Live</b></span></li>
+          <li><span class="pchip">joints, actuators, transmissions, materials, …</span></li></ul></div>
+        <div class="pillar"><h3>Tools</h3><ul>
+          <li><span class="pchip live">kinematics <b>Live</b></span></li>
+          <li><span class="pchip">dynamics, FEM, sizing, fatigue, optimization</span></li></ul></div>
+        <div class="pillar"><h3>Composition</h3><ul>
+          <li><span class="pchip">compatibility graph</span></li>
+          <li><span class="pchip">architecture patterns</span></li>
+          <li><span class="pchip">design grammars</span></li>
+          <li><span class="pchip">co-design</span></li></ul></div>
+      </div>
+      <div class="drops" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tier bottom"><h3>Applications</h3><ul>
+        <li><span class="achip">your AI agent</span></li>
+        <li><span class="achip">robotics design workflows</span></li>
+        <li><span class="achip">hardware design platforms</span></li>
+        <li><a class="achip show" href="#showcase" data-tip="One application of the platform, built by us to test it.">our showcase: the robot dog</a></li></ul></div>
+      <p class="platform-legend"><span class="chip live">Live</span> solid · <span class="chip workbench">On the workbench</span> outlined</p>
+    </figure>
+    <p class="measure platform-cap">Junkyard is a collection of open-source, independently discoverable libraries and engineering computation tools, designed for use by external AI agents and human builders.</p>
+  </div>
+</section>
+
+<!-- 8 · WHAT AGENTS CAN DO WITH JUNKYARD ------------------------------------>
+<section id="capabilities" class="band alt">
+  <div class="wrap">
+    <p class="kicker"><i class="dot"></i>What agents can do with Junkyard</p>
+    <h2>Much more than choosing a mechanism.</h2>
+    <p class="measure">The capabilities an agent needs to go from a request to a robot, in workflow order. Two are live today; the rest are on the workbench.</p>
+    <div class="cap-filter seg" role="radiogroup" aria-label="Which capabilities to show">
+      <button type="button" role="radio" aria-checked="false" data-f="live">Show what's live</button>
+      <button type="button" role="radio" aria-checked="true" data-f="all">Show the full platform</button>
+    </div>
+    <ol class="cap-grid" id="cap-grid"></ol>
+
+    <div class="walk" id="walk">
+      <div class="walk-badge" role="note">Illustrative walkthrough — how an agent would use Junkyard. Not real output.</div>
+      <div class="walk-chat"><span class="who">You</span><div class="bubble big"><span class="type" id="walk-prompt" data-text="I need a 3 kg robot capable of climbing irregular stairs while carrying a 500 g payload. Compare suitable mechanical architectures before designing it."></span></div></div>
+      <div class="walk-body">
+        <ol class="walk-mini" id="walk-mini" aria-hidden="true"></ol>
+        <div class="walk-main">
+          <ol class="stepper" id="walk-steps" role="tablist" aria-label="Walkthrough steps"></ol>
+          <div class="walk-panel" id="walk-panel" role="tabpanel" aria-live="polite">
+            <div class="walk-head"><h3 id="walk-title"></h3><div id="walk-chips"></div></div>
+            <pre class="pseudo"><span class="pseudo-tag">pseudo-code</span><code id="walk-call"></code></pre>
+            <svg id="walk-svg" viewBox="0 0 760 330" aria-hidden="true"></svg>
+            <p class="walk-text" id="walk-text"></p>
+          </div>
+          <div class="walk-nav"><button class="btn small" id="walk-prev" type="button">← Back</button><button class="btn small" id="walk-play" type="button" aria-pressed="true">Pause</button><button class="btn small" id="walk-next" type="button">Next →</button></div>
+        </div>
+      </div>
+      <blockquote class="walk-quote">“Not <code>STRUCTURAL_CHECK_FAILED</code>, but the failed load case, component, location, failure criterion, computed margin, model assumptions, candidate corrective actions and the analyses to rerun after a change.”</blockquote>
+      <p class="walk-today">Today, step 2's mechanism search and planar kinematics are live. The rest is what we are building.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · THE BRICKS ---------------------------------------------------------->
 <section id="bricks" class="band alt">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>The bricks</p>
-    <h2>Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.</h2>
+    <h2>The mechanism library is the first brick. Here is the rest of the platform.</h2>
     <p class="measure">Most of this knowledge already exists — in textbooks, handbooks, mechanism atlases, catalogs, datasheets, standards and open-source solvers — but in separate places. We put it in one place, structure it, and make it queryable by agents inside a robot-design workflow.</p>
     <p class="legend"><span class="chip live">Live</span> exists and is public today · <span class="chip workbench">On the workbench</span> a brick we intend to build, no public release yet · Tap or press Enter on a brick to open it.</p>
     <div class="wall" id="wall">
@@ -153,6 +320,15 @@
       <svg viewBox="0 0 1000 320" id="graph-svg" aria-hidden="true"></svg>
       <figcaption>A component can be valid in isolation and unsuitable in a given assembly. The knowledge of how things work together is a product in its own right.</figcaption>
       <p id="graph-desc" class="sr-only">One robot joint built from six libraries: motor, coupling, transmission, bearing, housing and manufacturing process, joined by labelled relations such as compatible_with, requires, constrained_by, alternative_to and fails_under. One edge pulses amber: compatible geometrically, but not at the required torque.</p>
+    </figure>
+    <figure class="realbrick" id="realbrick" aria-describedby="rb-desc">
+      <header><h3>Inside a real brick</h3><span class="chip live">Live</span><p>One record from the mechanism library, as it is in the repository: the Jansen walking leg. Hover a highlighted field to see the part of the drawing it describes.</p></header>
+      <div class="rb-panes">
+        <div class="rb-pane rb-draw"><h4>The drawing</h4><div class="rb-plate" id="rb-plate"><img src="/assets/lib/linkage.jansen_leg.animated.svg" alt="The library's animated plate of the Jansen walking leg: an eight-bar leg driven by a central crank, its foot tracing a flat stride and a lifting arc." loading="lazy"><svg id="rb-over" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+        <div class="rb-pane rb-rec"><h4>The record <a id="rb-src" href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/mechanisms/linkage/jansen_leg/mechanism.yaml"><code>mechanism.yaml</code></a></h4><pre class="rb-yaml" id="rb-yaml" tabindex="0"></pre></div>
+        <div class="rb-pane rb-gates"><h4>The gates it passed</h4><ul id="rb-gates"></ul><p class="rb-note" id="rb-from"></p></div>
+      </div>
+      <p id="rb-desc" class="sr-only">Three linked panes: the library's animated drawing of the Jansen walking leg; its source record from the repository, with the function, alternatives (prefer when, trade off) and kinematic check fields highlighted; and the list of build gates it passed.</p>
     </figure>
   </div>
   <dialog class="brick-card" id="brick-card" aria-labelledby="bc-title">
@@ -170,8 +346,8 @@
 <section id="agents" class="band">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>How agents use it</p>
-    <h2>One core, several doors.</h2>
-    <p class="measure">An external AI agent or hardware design platform can consume Junkyard's knowledge and capabilities without adopting a Junkyard application. Every capability is exposed the same way — one core, several doors.</p>
+    <h2>Integrate once. Use it from any agent.</h2>
+    <p class="measure">SDK, CLI, API, MCP and agent skills expose the same capabilities; none carries its own engineering logic.</p>
     <figure class="pathway" aria-describedby="path-desc">
       <span class="chip live fig-chip">Live (mechanism library)</span>
       <svg viewBox="0 0 960 260" id="path-svg" aria-hidden="true"></svg>
@@ -186,9 +362,28 @@
       <div class="demo-term">
         <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>junkyard · MCP</span></div>
         <pre class="term"><code id="demo-cmd"></code></pre>
-        <div class="result" id="demo-result" hidden></div>
+        <div class="tabs" role="tablist" aria-label="How to read the answer" id="demo-tabs" hidden>
+          <button type="button" role="tab" aria-selected="true" aria-controls="demo-result" id="tab-card">Result</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="demo-raw" id="tab-raw">Raw result</button>
+        </div>
+        <div class="result" id="demo-result" role="tabpanel" aria-labelledby="tab-card" hidden></div>
+        <div class="raw" id="demo-raw" role="tabpanel" aria-labelledby="tab-raw" hidden><p class="raw-note">The exact JSON the agent receives, from a real call.</p><pre tabindex="0"><code id="demo-raw-code"></code></pre></div>
       </div>
       <p id="demo-desc" class="sr-only">A chat bubble types a need: convert continuous rotation into intermittent motion. A terminal types the matching call to the library's MCP tool search_mechanisms. A ranked result card slides in with the library's real answer.</p>
+    </figure>
+    <figure class="param" id="param" aria-describedby="param-desc">
+      <header><h3>Change a parameter</h3><span class="chip live">Live</span></header>
+      <p class="param-sub">A real mechanism from the library, the <a id="param-link" href="https://junkyard-robotics.github.io/Junkyard-library/mechanisms/linkage.four_bar_crank_rocker/">crank-rocker four-bar</a>. Move the crank length: the motion and the coupler curve are redrawn from the library's own solution.</p>
+      <div class="param-body">
+        <svg id="param-svg" viewBox="0 0 520 300" aria-hidden="true"></svg>
+        <div class="param-side">
+          <label for="param-range">Crank length <output id="param-val">27.5 mm</output></label>
+          <input type="range" id="param-range" min="0" max="15" step="0.01" value="7.5">
+          <dl class="param-out"><dt>Rocker swing</dt><dd id="param-swing">–</dd><dt>Gates</dt><dd id="param-gates">–</dd></dl>
+          <p class="param-note">Computed by the Junkyard kinematics core: <code id="param-call"></code> at <span id="param-n">16</span> crank lengths, interpolated between them. <span id="param-from"></span></p>
+        </div>
+      </div>
+      <p id="param-desc" class="sr-only">An interactive four-bar linkage. A slider sets the crank length; the linkage animates and its coupler point draws a closed curve that changes shape as the crank gets longer. The rocker's swing angle is shown.</p>
     </figure>
     <p class="authority">“A model should be able to propose a candidate; engineering tools must evaluate it.”</p>
   </div>
@@ -211,16 +406,25 @@
   </div>
 </section>
 
-<!-- 7 · FLAGSHIP: FROM DOG TO ROBOT ----------------------------------------->
-<section id="dog" class="band dog">
+<!-- 12 · SHOWCASE: THE ROBOT DOG (was #dog) ------------------------------->
+<section id="showcase" class="band dog">
+  <span id="dog" class="alias" aria-hidden="true"></span>
   <div class="wrap">
-    <p class="kicker"><i class="dot"></i>Flagship</p>
-    <h2>From a video of a dog to a robot.</h2>
-    <p class="measure">Our flagship project starts from something anyone can provide: a video of an animal. The robotic dog is more than a demonstration — it is an integration test of the whole infrastructure. Every limitation found along the way identifies a missing engineering capability.</p>
+    <p class="kicker"><i class="dot"></i>Showcase · built in parallel</p>
+    <h2>The robot dog: a test of our own infrastructure</h2>
+    <p class="measure">A showcase consumes the infrastructure; it does not define it.</p>
+    <p class="measure">The robotic dog becomes more than a demonstration. It becomes an integration test of the mechanical intelligence infrastructure. Every limitation discovered during its development identifies a missing engineering capability.</p>
+    <p class="measure">We will also use it as a benchmark: the same AI agent designs the robot with and without Junkyard, and we compare the results.</p>
     <div class="ctas dog-ctas">
       <a class="btn primary" href="https://junkyard-robotics.github.io/biomimicry/">Explore the biomimicry showcase →</a>
       <a class="btn" href="https://junkyard-robotics.github.io/biomimicry/dog-a/index.html">Watch the filmed dog (work in progress) →</a>
     </div>
+    <figure class="ww" id="ww" aria-describedby="ww-desc">
+      <div class="ww-badge">Benchmark planned — results not yet available.</div>
+      <div class="ww-lane a"><h3>Agent alone</h3><svg viewBox="0 0 760 150" id="ww-a" aria-hidden="true"></svg></div>
+      <div class="ww-lane b"><h3>Agent + Junkyard</h3><svg viewBox="0 0 760 150" id="ww-b" aria-hidden="true"></svg></div>
+      <p id="ww-desc" class="sr-only">Two lanes start from the same video and the same agent. Agent alone: the dog becomes a plausible-looking CAD shape, then a question-mark stamp with three unanswered questions: does it move right, carry the load, assemble? Agent plus Junkyard: the same start, then a pipeline with a check ticking at each stage. Benchmark planned; no results, scores or winner are shown.</p>
+    </figure>
   </div>
   <div class="dog-scroll" id="dog-scroll">
     <div class="dog-sticky">
@@ -244,10 +448,10 @@
       <li class="step" data-stage="2"><span class="n">2</span><h3>Skeleton &amp; motion</h3><p>The keypoints are fitted to a dog skeleton with a fixed scale, and the gait is cut into one repeating cycle: period, stride, speed and when each foot is on the ground.</p><span class="chip live">Live</span></li>
       <li class="step" data-stage="3"><span class="n">3</span><h3>Kinematic model</h3><p>Each joint is fitted as fixed, hinge, two-axis or ball. The result is a machine: bars between joints, a bearing per axis, rubber pads at the feet.</p><span class="chip live">Live</span></li>
       <li class="step" data-stage="4"><span class="n">4</span><h3>Joint motion</h3><p>Every joint angle over one gait cycle, with the range it was seen to use and the path each foot draws. These are the numbers a robot leg would have to reproduce.</p><span class="chip live">Live</span></li>
-      <li class="divider" aria-hidden="true"><span>Built today ↑</span><span>Where it's going ↓</span></li>
-      <li class="step future" data-stage="5"><span class="n">5</span><h3>Mechanisms &amp; motors</h3><p>Motors at the joints, a transmission at the knee, torques that pulse with the gait.</p><span class="chip impression">Artist's impression</span></li>
-      <li class="step future" data-stage="6"><span class="n">6</span><h3>3D parts &amp; simulation</h3><p>The bars become printed parts; a stress check runs at every foot strike.</p><span class="chip impression">Artist's impression</span></li>
-      <li class="step future" data-stage="7"><span class="n">7</span><h3>Full robot dog</h3><p>The complete robot walks, its shell fading to show the mechanism inside.</p><span class="chip impression">Artist's impression</span></li>
+      <li class="divider" aria-hidden="true"><span>Built today (biomimicry showcase) ↑</span><span>What the platform must make possible ↓</span></li>
+      <li class="step future" data-stage="5"><span class="n">5</span><h3>Mechanisms &amp; motors</h3><p>Motors at the joints, a transmission at the knee, torques that pulse with the gait.</p><span class="chip impression">Artist's impression</span><span class="tests">tests: actuators · transmissions · sizing · co-design</span></li>
+      <li class="step future" data-stage="6"><span class="n">6</span><h3>3D parts &amp; simulation</h3><p>The bars become printed parts; a stress check runs at every foot strike.</p><span class="chip impression">Artist's impression</span><span class="tests">tests: parametric CAD · FEM · diagnostics</span></li>
+      <li class="step future" data-stage="7"><span class="n">7</span><h3>Full robot dog</h3><p>The complete robot walks, its shell fading to show the mechanism inside.</p><span class="chip impression">Artist's impression</span><span class="tests">tests: the full loop · physical validation</span></li>
     </ol>
   </div>
   <div class="wrap dog-close">
@@ -268,12 +472,28 @@
           <div class="stat"><b data-count="families_with_mechanisms">13</b><span>families</span></div>
           <div class="stat"><b data-count="compliant">28</b><span>compliant mechanisms</span></div>
         </div>
+        <details class="gates" id="gates">
+          <summary>What the build gates are <small>all blocking: a mechanism that fails one is not published</small></summary>
+          <ul id="gate-list">
+            <li><code>mobility</code> the joints leave exactly the declared degrees of freedom, on every frame</li>
+            <li><code>closure</code> every loop closes: the largest joint error stays below a tolerance set by the mechanism's size</li>
+            <li><code>continuity</code> no sudden change of direction between frames (a sign of a jump to another assembly)</li>
+            <li><code>cycle</code> the cycle closes: after one input cycle every body looks as it did at the start</li>
+            <li><code>closed_form</code> computed values match the textbook formulas declared in the record, and exact ratios</li>
+            <li><code>frame</code> nothing flies off: the swept motion stays in the plate frame</li>
+            <li><code>contact</code> cam followers touch the synthesised cam profile on every frame</li>
+            <li><code>text</code> the written description has every section, no banned words and no source information</li>
+          </ul>
+          <p class="gates-src">Defined in <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/kin/gates.py"><code>src/junkyard/kin/gates.py</code></a> and, for <code>text</code>, <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/build/mechanism.py"><code>build/mechanism.py</code></a>.</p>
+        </details>
+        <p class="reviewed"><b>0 of <span data-count="ready">156</span></b> have been human-reviewed so far. Every published record says <code>review_status: unreviewed</code>.</p>
         <div class="bench" id="bench">
-          <p>Need-to-mechanism benchmark, 162 held-out questions: where the expected mechanism ranks</p>
+          <p><b>Need-to-mechanism benchmark.</b> Given a description of a need, does search return the expected mechanism? 162 held-out questions, written separately from the search and never used to tune it: where the expected mechanism ranks.</p>
           <!-- Benchmark values: strategy repository baseline, 13 Dec 2026 (the library does not publish its benchmark report as static JSON). -->
           <div class="bar"><span>1st</span><i style="--v:67.3"></i><b>67.3%</b></div>
           <div class="bar"><span>top 3</span><i style="--v:86.4"></i><b>86.4%</b></div>
           <div class="bar"><span>top 10</span><i style="--v:94.4"></i><b>94.4%</b></div>
+          <p class="bench-links"><a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/benchmarks/need_to_mechanism_held_out.yaml">Questions</a> · <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/benchmark.py">Scoring script</a> · Baselines to come.</p>
         </div>
         <dl class="facts">
           <dt>Interfaces</dt><dd>Python · CLI · MCP server · static JSON · <code>llms.txt</code></dd>
@@ -283,14 +503,22 @@
         <a class="link" href="https://junkyard-robotics.github.io/Junkyard-library/">Open the library →</a>
       </article>
       <article class="card">
-        <header><h3>Biomimicry</h3><span class="chip live">Live · flagship</span></header>
+        <header><h3>Biomimicry</h3><span class="chip live">Live · showcase</span></header>
         <ul class="bullets">
           <li>Media-to-kinematics, steps 1–3</li>
-          <li>Three capture modes</li>
-          <li>Six synthetic projects passing all blocking gates</li>
           <li>Fitted skeleton and motion, a kinematic graph with confidence and provenance, and MJCF/URDF export</li>
-          <li>The filmed dog: <span class="chip progress">In progress</span></li>
         </ul>
+        <div class="bio-split">
+          <div class="bio-group"><h4>On synthetic test projects <span class="chip live">Live</span></h4><p>Six projects (two subjects, three capture modes each) pass all blocking gates.</p></div>
+          <div class="bio-group real"><h4>On real footage <span class="chip progress">In progress</span></h4><p>The filmed dog: one complete gait cycle so far; new footage is needed.</p></div>
+        </div>
+        <h4 class="modes-title">Three capture modes</h4>
+        <ol class="modes">
+          <li><svg viewBox="0 0 80 48" aria-hidden="true"><rect x="6" y="14" width="22" height="16" rx="3"/><path d="M28 18 L36 14 V30 L28 26Z"/><path class="ray" d="M38 22 H72"/><circle class="subj" cx="66" cy="22" r="7"/></svg><b>A · one side view</b><span>Sagittal motion; depth from the template, tagged <code>synthetic</code>.</span></li>
+          <li><svg viewBox="0 0 80 48" aria-hidden="true"><circle class="subj" cx="40" cy="24" r="7"/><rect x="2" y="6" width="14" height="10" rx="2"/><rect x="64" y="6" width="14" height="10" rx="2"/><rect x="33" y="36" width="14" height="10" rx="2"/><path class="ray" d="M14 13 L34 21 M66 13 L46 21 M40 36 V31"/><path class="sync" d="M9 4 H71"/></svg><b>B · several synchronised, calibrated views</b><span>3D per frame.</span></li>
+          <li><svg viewBox="0 0 80 48" aria-hidden="true"><circle class="subj" cx="40" cy="24" r="7"/><rect x="4" y="30" width="14" height="10" rx="2" transform="rotate(-12 11 35)"/><rect x="60" y="4" width="14" height="10" rx="2" transform="rotate(18 67 9)"/><path class="ray q" d="M17 32 L33 27 M61 13 L46 20"/><text x="8" y="14">?</text><text x="66" y="44">?</text></svg><b>C · several separate views, cameras unknown</b><span>Including AI-generated views. One shared 3D cycle; cameras and phase solved together.</span></li>
+        </ol>
+        <p class="modes-src">From the <a href="https://github.com/Junkyard-robotics/biomimicry#capture-modes">biomimicry README</a>.</p>
         <a class="link" href="https://junkyard-robotics.github.io/biomimicry/">Open the showcase →</a>
       </article>
     </div>

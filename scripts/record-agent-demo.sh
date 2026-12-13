@@ -18,6 +18,8 @@ const out = {
   disclaimer: raw.disclaimer,
   resolution: raw.resolution,
   results: raw.results,
+  // the exact payload the CLI printed, for the "Raw result" tab
+  raw,
 };
 process.stdout.write(JSON.stringify(out, null, 1));
 ' "$RAW" "$QUERY" "$REV" > "$OUT"
