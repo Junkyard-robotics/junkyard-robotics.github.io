@@ -1,0 +1,34 @@
+# Junkyard
+
+> Junkyard builds the engineering tools with which AI agents can design robots from human intent: mechanically functional, manufacturable machines, with the engineering checked by computation rather than by a model's opinion. Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.
+
+Everything is open: code under Apache-2.0, data and documentation under CC BY 4.0. Results are reported by kind of evidence (conceptual, kinematic-only, simulated, physically tested). No physical validation exists yet.
+
+## Bricks
+
+The bricks are listed with their status in [bricks.json](https://junkyard-robotics.github.io/bricks.json). Status `live` means public today and callable; `workbench` means intended, with no public release.
+
+- Mechanisms (live): functions, motion, alternatives and limits of mechanisms, compliant ones included.
+- Kinematics (live, planar, inside the mechanism library): motion, workspace and singularities.
+- On the workbench: joints, kinematic synthesis, actuators, transmissions, bearings/fasteners/standard parts, sensors, materials, structural elements, engineering CAD features, manufacturing processes, tolerancing and assembly, design rules and failure knowledge, dynamics and sizing, structural analysis (FEM), fatigue/thermal/vibration, optimization, compatibility graph, parametric bricks, engineering evidence.
+
+## Use the mechanism library from an agent
+
+- [Library llms.txt](https://junkyard-robotics.github.io/Junkyard-library/llms.txt): every mechanism with a one-line description
+- [Everything as one Markdown file](https://junkyard-robotics.github.io/Junkyard-library/llms-full.txt)
+- [Static JSON catalog](https://junkyard-robotics.github.io/Junkyard-library/catalog.json) and records at `api/v1/mechanisms/{id}.json`
+- [Agent guide: MCP server, CLI, Python, static files](https://github.com/Junkyard-robotics/Junkyard-library/blob/main/docs/agents.md)
+- MCP tools: search_mechanisms, search_by_motion, get_mechanism, get_kinematics, simulate_mechanism, compare_mechanisms, list_vocabulary. Start it with `junkyard mcp` (stdio).
+- [Python package source](https://github.com/Junkyard-robotics/Junkyard-library) (package `junkyard-robotics`, import `junkyard`)
+
+Values from the library are computed kinematics. Not checked for strength, fit or manufacture.
+
+## Flagship: from a video of a dog to a robot
+
+- [Biomimicry showcase](https://junkyard-robotics.github.io/biomimicry/): media to kinematics, with a fitted skeleton, a kinematic graph with confidence and provenance, and MJCF/URDF export
+- [The filmed dog (in progress)](https://junkyard-robotics.github.io/biomimicry/dog-a/index.html)
+
+## Get involved
+
+- [GitHub organization](https://github.com/Junkyard-robotics)
+- [Discussions](https://github.com/Junkyard-robotics/Junkyard-library/discussions) and [issues](https://github.com/Junkyard-robotics/Junkyard-library/issues)

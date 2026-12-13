@@ -1,0 +1,156 @@
+{
+ "fetched_from": "https://junkyard-robotics.github.io/Junkyard-library/",
+ "fetched_at": "2026-12-13",
+ "library_version": "0.1.0.dev0",
+ "catalog_hash": "sha256:8089964b158a14df6c4ef1db1e6f879ed6f49b74004849da8207700b1647f147",
+ "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+ "counts": {
+  "ready": 156,
+  "families_with_mechanisms": 13,
+  "compliant": 28
+ },
+ "families": [
+  {
+   "id": "linkage",
+   "label": "Linkages",
+   "ready_count": 33
+  },
+  {
+   "id": "gear",
+   "label": "Gears and reducers",
+   "ready_count": 15
+  },
+  {
+   "id": "flexible_drive",
+   "label": "Belts, chains, cables and screws",
+   "ready_count": 12
+  },
+  {
+   "id": "cam_intermittent",
+   "label": "Cams and intermittent motion",
+   "ready_count": 9
+  },
+  {
+   "id": "coupling_guide",
+   "label": "Couplings, clutches, brakes, bearings and guides",
+   "ready_count": 11
+  },
+  {
+   "id": "lock",
+   "label": "Locks, latches, detents and over-centre devices",
+   "ready_count": 6
+  },
+  {
+   "id": "compliant_joint",
+   "label": "Compliant joints",
+   "ready_count": 9
+  },
+  {
+   "id": "compliant",
+   "label": "Compliant mechanisms",
+   "ready_count": 14
+  },
+  {
+   "id": "gripper",
+   "label": "Grippers and end effectors",
+   "ready_count": 15
+  },
+  {
+   "id": "actuation",
+   "label": "Actuation principles and drivetrains",
+   "ready_count": 7
+  },
+  {
+   "id": "mobility",
+   "label": "Legs, wheels and suspensions",
+   "ready_count": 7
+  },
+  {
+   "id": "arm",
+   "label": "Arms, wrists, parallel and continuum architectures",
+   "ready_count": 11
+  },
+  {
+   "id": "concept",
+   "label": "Concept plates",
+   "ready_count": 7
+  }
+ ],
+ "featured": [
+  {
+   "id": "linkage.jansen_leg",
+   "name": "Jansen walking leg",
+   "family": "linkage",
+   "family_label": "Linkages",
+   "summary": "An eight-bar leg whose foot glides along a flat stride and then lifts in a smooth arc while a central crank turns.",
+   "input_motion": "rotary_continuous",
+   "output_motion": "path_closed",
+   "dof": 1,
+   "alternatives": [
+    {
+     "prefer_when": "Fewer bars and a higher foot lift matter more than a smooth stride.",
+     "target": "linkage.klann_leg",
+     "trade_off": "Six bars instead of eight but a less even foot speed."
+    },
+    {
+     "prefer_when": "A simple coupler curve is good enough for the foot.",
+     "target": "linkage.four_bar_crank_rocker",
+     "trade_off": "Far fewer parts but a shorter and rounder stride."
+    }
+   ],
+   "plate": "assets/lib/linkage.jansen_leg.animated.svg",
+   "page": "https://junkyard-robotics.github.io/Junkyard-library/mechanisms/linkage.jansen_leg/"
+  },
+  {
+   "id": "gear.planetary_set",
+   "name": "Planetary gear set",
+   "family": "gear",
+   "family_label": "Gears and reducers",
+   "summary": "A central sun gear drives planets that roll inside a fixed ring, turning their carrier slowly on the same axis.",
+   "input_motion": "rotary_continuous",
+   "output_motion": "rotary_continuous",
+   "dof": 1,
+   "alternatives": [
+    {
+     "prefer_when": "A low ratio is enough and the shafts may be offset.",
+     "target": "gear.spur_pair",
+     "trade_off": "Fewer parts and easier to make, but larger for the same torque and not coaxial."
+    }
+   ],
+   "plate": "assets/lib/gear.planetary_set.animated.svg",
+   "page": "https://junkyard-robotics.github.io/Junkyard-library/mechanisms/gear.planetary_set/"
+  },
+  {
+   "id": "cam_intermittent.geneva_drive",
+   "name": "Geneva drive",
+   "family": "cam_intermittent",
+   "family_label": "Cams and intermittent motion",
+   "summary": "A pin on a steadily turning crank enters a slotted wheel, turns it one step, and leaves it locked until the next turn.",
+   "input_motion": "rotary_continuous",
+   "output_motion": "rotary_intermittent",
+   "dof": 1,
+   "alternatives": [],
+   "plate": "assets/lib/cam_intermittent.geneva_drive.animated.svg",
+   "page": "https://junkyard-robotics.github.io/Junkyard-library/mechanisms/cam_intermittent.geneva_drive/"
+  },
+  {
+   "id": "arm.scara",
+   "name": "SCARA arm",
+   "family": "arm",
+   "family_label": "Arms, wrists, parallel and continuum architectures",
+   "summary": "Two links on vertical-axis joints sweep a tool over a flat area; seen from above, shoulder and elbow angles place the tool in the plane.",
+   "input_motion": "rotary_oscillating",
+   "output_motion": "planar_general",
+   "dof": 2,
+   "alternatives": [
+    {
+     "prefer_when": "Both motors should stay on the frame for the highest accelerations.",
+     "target": "linkage.five_bar",
+     "trade_off": "The working area is smaller for the same link lengths."
+    }
+   ],
+   "plate": "assets/lib/arm.scara.animated.svg",
+   "page": "https://junkyard-robotics.github.io/Junkyard-library/mechanisms/arm.scara/"
+  }
+ ]
+}

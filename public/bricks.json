@@ -1,0 +1,209 @@
+{
+ "description": "The bricks Junkyard is building: knowledge, tools, and the layer that connects them. Status is one of live (public today) or workbench (intended, no public release). Only live bricks can be called today.",
+ "statuses": {
+  "live": "Exists and is public today",
+  "workbench": "On the workbench: intended, no public release"
+ },
+ "bricks": [
+  {
+   "id": "mechanisms",
+   "name": "Mechanisms",
+   "kind": "knowledge",
+   "status": "live",
+   "description": "Functions, motion, alternatives and limits of mechanisms, compliant ones included.",
+   "animation": "fourbar",
+   "links": {
+    "site": "https://junkyard-robotics.github.io/Junkyard-library/",
+    "repository": "https://github.com/Junkyard-robotics/Junkyard-library",
+    "llms_txt": "https://junkyard-robotics.github.io/Junkyard-library/llms.txt",
+    "catalog_json": "https://junkyard-robotics.github.io/Junkyard-library/catalog.json"
+   },
+   "agents_call_it_with": "search_mechanisms(query=\"rotation into a straight push\")"
+  },
+  {
+   "id": "joints",
+   "name": "Joints",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "How two bodies connect and move.",
+   "animation": "joint",
+   "links": {}
+  },
+  {
+   "id": "kinematic-synthesis",
+   "name": "Kinematic synthesis",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "Finding the linkage that produces a required motion.",
+   "animation": "synthesis",
+   "links": {}
+  },
+  {
+   "id": "actuators",
+   "name": "Actuators",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "Motors and their real operating envelopes.",
+   "animation": "motor",
+   "links": {}
+  },
+  {
+   "id": "transmissions",
+   "name": "Transmissions",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "Gears, belts and how they change speed and torque.",
+   "animation": "gears",
+   "links": {}
+  },
+  {
+   "id": "standard-parts",
+   "name": "Bearings, fasteners & standard parts",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "The catalog parts everything relies on.",
+   "animation": "bearing",
+   "links": {}
+  },
+  {
+   "id": "sensors",
+   "name": "Sensors",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "What the robot can measure.",
+   "animation": "sensor",
+   "links": {}
+  },
+  {
+   "id": "materials",
+   "name": "Materials",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "Properties of printable polymers, aluminium alloys and steels.",
+   "animation": "material",
+   "links": {}
+  },
+  {
+   "id": "structural-elements",
+   "name": "Structural elements",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "Load-carrying links, plates and housings as parametric parts.",
+   "animation": "beam",
+   "links": {}
+  },
+  {
+   "id": "cad-features",
+   "name": "Engineering CAD features",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "Fillets, bosses, ribs and mounting features with intent.",
+   "animation": "features",
+   "links": {}
+  },
+  {
+   "id": "manufacturing",
+   "name": "Manufacturing processes",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "What can actually be made, and how.",
+   "animation": "printer",
+   "links": {}
+  },
+  {
+   "id": "tolerancing",
+   "name": "Tolerancing & assembly",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "Fits, clearances and assembly order.",
+   "animation": "tolerance",
+   "links": {}
+  },
+  {
+   "id": "design-rules",
+   "name": "Design rules & failure knowledge",
+   "kind": "knowledge",
+   "status": "workbench",
+   "description": "Common mistakes, failure modes and remedies.",
+   "animation": "crack",
+   "links": {}
+  },
+  {
+   "id": "kinematics",
+   "name": "Kinematics",
+   "kind": "tool",
+   "status": "live",
+   "description": "Motion, workspace and singularities. Live today for planar mechanisms, inside the mechanism library.",
+   "animation": "workspace",
+   "links": {
+    "site": "https://junkyard-robotics.github.io/Junkyard-library/",
+    "repository": "https://github.com/Junkyard-robotics/Junkyard-library",
+    "agents_doc": "https://github.com/Junkyard-robotics/Junkyard-library/blob/main/docs/agents.md"
+   },
+   "agents_call_it_with": "simulate_mechanism(id=\"linkage.jansen_leg\", trajectory=true)"
+  },
+  {
+   "id": "dynamics",
+   "name": "Dynamics & sizing",
+   "kind": "tool",
+   "status": "workbench",
+   "description": "Forces and torques, and which actuator fits.",
+   "animation": "torque",
+   "links": {}
+  },
+  {
+   "id": "fem",
+   "name": "Structural analysis (FEM)",
+   "kind": "tool",
+   "status": "workbench",
+   "description": "Stress, stiffness and deformation.",
+   "animation": "fem",
+   "links": {}
+  },
+  {
+   "id": "fatigue-thermal",
+   "name": "Fatigue, thermal & vibration",
+   "kind": "tool",
+   "status": "workbench",
+   "description": "Whether the part survives over time.",
+   "animation": "fatigue",
+   "links": {}
+  },
+  {
+   "id": "optimization",
+   "name": "Optimization",
+   "kind": "tool",
+   "status": "workbench",
+   "description": "Lighter, stronger, cheaper within the constraints.",
+   "animation": "optimize",
+   "links": {}
+  },
+  {
+   "id": "compatibility-graph",
+   "name": "Compatibility graph",
+   "kind": "connection",
+   "status": "workbench",
+   "description": "Which parts work together, under which conditions.",
+   "animation": "graph",
+   "links": {}
+  },
+  {
+   "id": "parametric-bricks",
+   "name": "Parametric bricks",
+   "kind": "connection",
+   "status": "workbench",
+   "description": "Configurable parts that carry geometry, interfaces, physics and limits.",
+   "animation": "param",
+   "links": {}
+  },
+  {
+   "id": "engineering-evidence",
+   "name": "Engineering evidence",
+   "kind": "connection",
+   "status": "workbench",
+   "description": "Tests, results and failures that make each design better than the last.",
+   "animation": "evidence",
+   "links": {}
+  }
+ ]
+}

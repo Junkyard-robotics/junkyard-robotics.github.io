@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://junkyard-robotics.github.io/sitemap.xml
