@@ -330,6 +330,7 @@ p { margin: 0 0 1em; }
 .divider span { background: var(--bg); width: max-content; padding-right: 10px; position: relative; }
 .divider span:first-child { color: var(--live); } .divider span:last-child { color: var(--muted); }
 .dog-close { margin-top: 20px; }
+.dog-ctas { margin-top: 24px; }
 .dog-scroll.static { grid-template-columns: minmax(0, 760px); justify-content: center; }
 .dog-scroll.static .dog-steps::before { display: none; }
 .keyframe { position: relative; margin: 14px 0 0; border-radius: 12px; overflow: hidden; background: var(--bg-alt); }

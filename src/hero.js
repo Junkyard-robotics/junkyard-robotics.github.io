@@ -3,12 +3,13 @@
 // gait cycle (public/data/dog-a.json). Only the robot shell at the end is drawn here, and it is
 // labelled as an artist's impression for as long as it is visible.
 import { $, $$, svg, loop, clamp, lerp, ease, reduced, loadDog } from './util.js';
+import { buildK9 } from './k9.js';
 
 const W = 640, H = 420, GROUND = 368, S = 400, CX = 336; // side view: x forward → right, z up
 // the video card, in SVG units (matches .hero-canvas video in CSS: left 12%, top 10%, width 76%)
 const VID = { x: 76.8, y: 42, w: 486.4 };
 // timeline (s)
-const T_MORPH = 2.6, T_SKEL = 3.8, T_WALK = 4.6, T_ROBOT = 7.6, T_HOLD = 9.6, T_END = 10.4;
+const T_MORPH = 2.6, T_SKEL = 3.8, T_WALK = 4.6, T_ROBOT = 7.6, T_K9 = 9.4, T_HOLD = 13.4, T_END = 14.2;
 const CYCLE_S = 3.0; // one gait cycle, slowed down from the measured 0.70 s so the eye can follow it
 
 export const LEGS = [
@@ -18,7 +19,7 @@ export const LEGS = [
 const PAWS = ['fore_paw_l', 'hind_paw_l', 'fore_paw_r', 'hind_paw_r'];
 
 export async function initHero() {
-  const root = $('#hero-svg'), video = $('#hero-video'), badge = $('#hero-badge');
+  const root = $('#hero-svg'), video = $('#hero-video');
   const caps = $$('#hero-caption li');
   const D = await loadDog();
   const M = D.motion, N = M.samples, idx = Object.fromEntries(M.joints.map((n, i) => [n, i]));
@@ -47,6 +48,7 @@ export async function initHero() {
   const model = svg('g', { opacity: 0 }, root);
   const robotFront = svg('g', { opacity: 0 }, root);
   const sticks = svg('g', { opacity: 0 }, root);
+  const k9 = buildK9(root, defs, LEGS);
   const kpG = svg('g', {}, root);
 
   // bars: the far (left) legs first, faded; then the ghosted head/neck/tail; the trunk; the near legs
@@ -135,6 +137,7 @@ export async function initHero() {
       setShell(sh2[1], capsule(pos(phase, leg[1]), pos(phase, leg[2]), 8));
     });
     motors.forEach((m, i) => { const p = pos(phase, m.n); m.g.setAttribute('transform', `translate(${p[0]},${p[1]})`); m.rotor.setAttribute('transform', `rotate(${phase * 720 * (i % 2 ? -1 : 1)})`); });
+    k9.update((n) => pos(phase, n), GROUND);
   }
   function drawTraces(upTo) {
     PAWS.forEach((p, k) => {
@@ -185,12 +188,13 @@ export async function initHero() {
     const rb = clamp((t - T_ROBOT) / 0.6);
     // dissolve everything back to the video at the end
     const out = 1 - clamp((t - T_HOLD) / (T_END - T_HOLD));
-    opa(model, mod * out * (1 - 0.55 * rb));
-    opa(traceG, clamp((t - T_WALK) / 0.3) * out);
+    // last sequence: the futuristic robot dog takes over from the shell robot
+    const kk = ease(clamp((t - T_K9) / 0.9));
+    opa(model, mod * out * (1 - 0.55 * rb) * (1 - kk));
+    opa(traceG, clamp((t - T_WALK) / 0.3) * out * (1 - 0.6 * kk));
     if (t >= T_WALK) drawTraces(Math.min(1, (t - T_WALK) / CYCLE_S)); else drawTraces(0);
-    opa(robotBack, rb * out); opa(robotFront, rb * out);
-    // the badge shows the very moment any robot geometry is visible, and stays until it is gone
-    badge.hidden = !(rb * out > 0);
+    opa(robotBack, rb * out * (1 - kk)); opa(robotFront, rb * out * (1 - kk));
+    opa(k9.g, kk * out);
     setStage(t < T_MORPH + 0.6 ? 0 : t < T_ROBOT ? 1 : 2);
   }
 
