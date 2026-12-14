@@ -407,3 +407,5 @@ h2.wide { max-width: 30ch; }
 @media (max-width: 880px) { .jy-wave .layout { grid-template-columns: 1fr; gap: 36px; } .jy-wave .intro, .jy-wave .argument p { max-width: 650px; } .jy-wave .eco { min-height: 136px; } }
 @media (max-width: 470px) { .jy-wave .eco { padding: 12px; min-height: 164px; } .jy-wave .eco-top { gap: 6px; align-items: flex-start; } .jy-wave .eco-icon { width: 26px; height: 26px; } .jy-wave .eco h3 { font-size: 14px; } .jy-wave .eco p { font-size: 12px; } .jy-wave .eco-checks { grid-template-columns: 1fr 1fr; gap: 12px; } .jy-wave .foundation { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .jy-wave * { animation: none !important; transition: none !important; } }
+.involved-lead { font-size: clamp(20px, 2vw, 24px); font-weight: 600; color: var(--ink); max-width: 36ch; }
+.involved p { max-width: 62ch; }
