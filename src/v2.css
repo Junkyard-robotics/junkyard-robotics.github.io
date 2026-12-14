@@ -302,3 +302,4 @@
 .divider span { width: auto; max-width: max-content; }
 @media (max-width: 900px) { .dog-scroll { grid-template-columns: minmax(0, 1fr); } }
 .card header { flex-wrap: wrap; gap: 8px; }
+.result[hidden], .raw[hidden], .tabs[hidden] { display: none !important; }
