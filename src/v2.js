@@ -1,5 +1,5 @@
 // Sections added in PRD v2: market, composition, co-design, platform, capabilities (with the stairs
-// walkthrough), the real brick, the parameter slider and the with/without-Junkyard lanes.
+// walkthrough), the real brick and the parameter slider.
 // Everything illustrative is labelled as such in the page; everything else comes from library output.
 import { $, $$, svg, clamp, lerp, ease, reduced, once, onVisible, loop, typeText, sleep } from './util.js';
 import { microAnim, track, loadBricks } from './bricks.js';
@@ -303,11 +303,67 @@ export function initCodesign() {
   loop(fig, (t) => { now = t; frame(t); });
 }
 
-// ============ platform: tiers drop in ============
-export function initPlatform() {
-  const fig = $('#platform-fig');
+// ============ platform: tiers drop in; every block explains itself ============
+const APPS = {
+  agent: { name: 'Your AI agent', text: 'Any agent can call the bricks directly, over MCP, the CLI, Python or static JSON, without adopting a Junkyard application.', link: ['#agents', 'See how agents call it'] },
+  workflows: { name: 'Robotics design workflows', text: 'Design tools and pipelines can use the same knowledge and computation as one step among their own.' },
+  platforms: { name: 'Hardware design platforms', text: 'Platforms that already generate CAD or electronics can add a mechanical engineering check behind what they generate.' },
+  dog: { name: 'Our flagship: the robot dog', text: 'One application of the platform, built by us to test it. Every limitation it hits identifies a missing engineering capability.', link: ['#dog', 'See the flagship'] },
+};
+const APP_ICON = '<svg class="ba" viewBox="0 0 160 96"><g fill="none" stroke="#1F2023" stroke-width="1.5"><rect x="12" y="10" width="136" height="16" rx="5"/><rect x="12" y="36" width="40" height="22" rx="5"/><rect x="60" y="36" width="40" height="22" rx="5"/><rect x="108" y="36" width="40" height="22" rx="5"/><rect x="12" y="70" width="136" height="16" rx="5" stroke="#F39A33" stroke-width="2.5"/></g></svg>';
+
+export async function initPlatform() {
+  const wrap = $('#platform-fig'), fig = $('.platform', wrap);
+  const data = await loadBricks();
+  const byId = Object.fromEntries(data.bricks.map((b) => [b.id, b]));
+  const chips = $$('[data-brick], [data-app]', fig);
+  const anim = $('#pf-anim');
+  let current = null, auto = !reduced, k = 0, since = 0;
+  function select(el, user) {
+    if (user) auto = false;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === el)));
+    const p = el.closest('.pillar')?.dataset.p;
+    // light the path through the brick's pillar, or through all three for an application
+    $$('.pillar, .drops i', fig).forEach((x) => x.classList.toggle('lit', !p || x.dataset.p === p));
+    anim.replaceChildren();
+    current = null;
+    const link = $('#pf-link'), call = $('#pf-call');
+    link.hidden = true; call.hidden = true;
+    if (el.dataset.brick) {
+      const b = byId[el.dataset.brick];
+      $('#pf-where').textContent = `${p} · brick`;
+      $('#pf-title').textContent = b.name;
+      $('#pf-status').innerHTML = b.status === 'live' ? '<span class="chip live">Live</span>' : '<span class="chip workbench">On the workbench</span>';
+      $('#pf-text').textContent = b.description + (b.id === 'mechanisms' ? ' First brick of many.' : '') + (b.examples ? ` Examples: ${b.examples.join(', ')}.` : '');
+      if (b.agents_call_it_with) { call.hidden = false; call.textContent = `Agents call it with… ${b.agents_call_it_with}`; }
+      if (b.links?.site) { link.hidden = false; link.href = b.links.site; link.textContent = 'Open the library →'; }
+      current = { anim: microAnim(b, anim), t: 0 };
+    } else {
+      const a = APPS[el.dataset.app];
+      $('#pf-where').textContent = 'application';
+      $('#pf-title').textContent = a.name;
+      $('#pf-status').innerHTML = el.dataset.app === 'dog' ? '<span class="chip progress">In progress</span>' : '';
+      $('#pf-text').textContent = a.text;
+      if (a.link) { link.hidden = false; link.href = a.link[0]; link.textContent = `${a.link[1]} →`; }
+      anim.innerHTML = APP_ICON;
+    }
+  }
+  chips.forEach((c) => {
+    c.addEventListener('click', () => select(c, true));
+    c.addEventListener('mouseenter', () => select(c, true));
+    c.addEventListener('focus', () => select(c, true));
+  });
+  select(chips[0]);
   if (reduced) { fig.classList.add('show'); return; }
   once(fig, () => fig.classList.add('show'), 0.25);
+  // cycle through the blocks until someone interacts
+  let last = 0;
+  loop(wrap, (t) => {
+    const dt = Math.min(0.1, t - last); last = t;
+    if (current) { current.t += dt; current.anim.update(current.t); }
+    since += dt;
+    if (auto && since > 3.2) { since = 0; k = (k + 1) % chips.length; select(chips[k]); }
+  });
 }
 
 // ============ capabilities: the map and the stairs walkthrough ============
@@ -662,56 +718,4 @@ export async function initParam() {
   range.addEventListener('input', () => { val = +range.value; label(); if (reduced) draw(0.2); });
   label(); draw(0.2);
   if (!reduced) loop($('#param'), draw);
-}
-
-// ============ with / without Junkyard (benchmark planned: no results, no winner) ============
-export function initWW() {
-  const a = $('#ww-a'), b = $('#ww-b'), fig = $('#ww');
-  const start = (s) => {
-    const v = svg('g', {}, s);
-    svg('rect', { x: 10, y: 40, width: 96, height: 62, rx: 8, fill: '#2C3038' }, v);
-    svg('path', { d: 'M48,58 L70,71 L48,84 Z', fill: C.paper }, v);
-    text(s, 58, 124, 'same video', { 'text-anchor': 'middle', class: 'ww-lbl' });
-    const ag = svg('g', { transform: 'translate(160,71)' }, s);
-    svg('circle', { r: 24, fill: '#fff', stroke: C.ink, 'stroke-width': 1.6 }, ag);
-    svg('rect', { x: -12, y: -9, width: 24, height: 16, rx: 5, fill: C.ink }, ag);
-    svg('circle', { cx: -5, cy: -1, r: 2.4, fill: C.trace }, ag); svg('circle', { cx: 5, cy: -1, r: 2.4, fill: C.trace }, ag);
-    text(s, 160, 124, 'same agent', { 'text-anchor': 'middle', class: 'ww-lbl' });
-    svg('line', { x1: 112, x2: 130, y1: 71, y2: 71, stroke: C.ink, 'stroke-width': 1.6, 'marker-end': 'url(#ww-ar)' }, s);
-  };
-  for (const s of [a, b]) {
-    const d = svg('defs', {}, s), m = svg('marker', { id: 'ww-ar', viewBox: '0 0 6 6', refX: 5, refY: 3, markerWidth: 6, markerHeight: 6, orient: 'auto' }, d);
-    svg('path', { d: 'M0 0 L6 3 L0 6z', fill: C.ink }, m);
-    start(s);
-    svg('line', { x1: 190, x2: 222, y1: 71, y2: 71, stroke: C.ink, 'stroke-width': 1.6, 'marker-end': 'url(#ww-ar)' }, s);
-  }
-  // lane A: a plausible CAD shape, then the questions nobody answered
-  const shape = svg('g', { opacity: 0 }, a);
-  svg('path', { d: 'M240,62 L330,56 L346,40 L360,46 L346,66 L332,72 L246,78 Z', fill: '#E1E3E6', stroke: C.inset, 'stroke-width': 1.5 }, shape);
-  [[250, 78], [266, 78], [312, 74], [326, 72]].forEach(([x, y]) => svg('path', { d: `M${x},${y} L${x - 3},${y + 20} L${x + 2},${y + 38}`, fill: 'none', stroke: C.inset, 'stroke-width': 4, 'stroke-linecap': 'round' }, shape));
-  text(a, 300, 132, 'plausible-looking CAD', { 'text-anchor': 'middle', class: 'ww-lbl' });
-  const stamp = svg('g', { opacity: 0, transform: 'translate(420,72)' }, a);
-  svg('circle', { r: 26, fill: 'none', stroke: C.red, 'stroke-width': 3 }, stamp);
-  text(stamp, 0, 11, '?', { 'text-anchor': 'middle', class: 'ww-q' });
-  const qs = ['Does it move right?', 'Does it carry the load?', 'Can it be assembled?'].map((q, i) => text(a, 470, 46 + i * 28, q, { class: 'ww-qs', opacity: 0 }));
-  // lane B: the pipeline with checks ticking
-  const ST = ['skeleton', 'kinematics', 'mechanisms', 'parts', 'simulation', 'loop'];
-  const stages = ST.map((l, i) => {
-    const x = 236 + i * 88, g = svg('g', { opacity: 0.2 }, b);
-    svg('rect', { x, y: 50, width: 76, height: 42, rx: 10, fill: '#fff', stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': i > 1 ? '4 3' : null }, g);
-    text(g, x + 38, 76, l, { 'text-anchor': 'middle', class: 'ww-st' });
-    const tick = text(g, x + 70, 48, '', { 'text-anchor': 'middle', class: 'ww-tick' });
-    if (i) svg('line', { x1: x - 12, x2: x, y1: 71, y2: 71, stroke: C.ink, 'stroke-width': 1.4 }, g);
-    return { g, tick };
-  });
-  text(b, 236, 124, 'checks at each stage (most of them on the workbench)', { class: 'ww-lbl' });
-  const frame = (t) => {
-    const u = t % 9;
-    shape.setAttribute('opacity', clamp((u - 0.6) / 0.6));
-    stamp.setAttribute('opacity', clamp((u - 2) / 0.4)); stamp.setAttribute('transform', `translate(420,72) scale(${lerp(1.6, 1, clamp((u - 2) / 0.4))}) rotate(-10)`);
-    qs.forEach((q, i) => q.setAttribute('opacity', clamp((u - 2.6 - i * 0.4) / 0.4)));
-    stages.forEach((st, i) => { const k = clamp((u - 0.6 - i * 0.55) / 0.4); st.g.setAttribute('opacity', 0.2 + 0.8 * k); st.tick.textContent = k >= 1 ? '✓' : ''; });
-  };
-  if (reduced) { frame(8.5); return; }
-  loop(fig, frame);
 }

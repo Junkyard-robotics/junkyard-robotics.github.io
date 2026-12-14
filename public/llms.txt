@@ -1,8 +1,10 @@
 # Junkyard
 
-> Open engineering infrastructure for AI agents. Junkyard builds the engineering tools with which AI agents can design robots from human intent: mechanically functional, manufacturable machines, with the engineering checked by computation rather than by a model's opinion. Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.
+> Give AI agents the tools to engineer the physical world. Junkyard builds the engineering tools with which AI agents can design robots from human intent: mechanically functional, manufacturable machines, with the engineering checked by computation rather than by a model's opinion. Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.
 
 Everything is open: code under Apache-2.0, data and documentation under CC BY 4.0. Results are reported by kind of evidence (conceptual, kinematic-only, simulated, physically tested). No physical validation exists yet.
+
+[How agents can design physical systems that work](https://junkyard-robotics.github.io/more.html): composition, co-design, the capability map, the bricks and the design loop.
 
 ## Bricks
 
@@ -41,9 +43,9 @@ The capabilities, in workflow order, with the same status values (also in bricks
 
 Values from the library are computed kinematics. Not checked for strength, fit or manufacture.
 
-## Showcase: the robot dog
+## Flagship: from a video of a dog to a robot
 
-A showcase built in parallel, to test the platform; it consumes the infrastructure and does not define it. A with/without-Junkyard benchmark is planned; no results yet.
+A test of our own infrastructure: every limitation found along the way identifies a missing engineering capability.
 
 
 - [Biomimicry showcase](https://junkyard-robotics.github.io/biomimicry/): media to kinematics, with a fitted skeleton, a kinematic graph with confidence and provenance, and MJCF/URDF export
