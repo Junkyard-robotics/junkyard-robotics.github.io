@@ -1,6 +1,6 @@
 {
  "fetched_from": "https://junkyard-robotics.github.io/Junkyard-library/",
- "fetched_at": "2026-12-13",
+ "fetched_at": "2026-12-14",
  "library_version": "0.1.0.dev0",
  "catalog_hash": "sha256:8089964b158a14df6c4ef1db1e6f879ed6f49b74004849da8207700b1647f147",
  "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
