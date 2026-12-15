@@ -149,8 +149,10 @@ export function initLoop() {
 export async function initToday() {
   const lib = await loadLibrary().catch(() => null);
   const counts = lib?.counts;
-  const stats = $$('[data-count]');
-  if (counts) stats.forEach((b) => { const v = counts[b.dataset.count]; if (v != null) b.textContent = v; });
+  // every [data-count] on the page shows the library's figure; only the large figures count up,
+  // numbers inside sentences show their final value at once (never "0 of 0")
+  if (counts) $$('[data-count]').forEach((b) => { const v = counts[b.dataset.count]; if (v != null) b.textContent = v; });
+  const stats = $$('.stat b[data-count]');
   const countUp = () => stats.forEach((b) => {
     const to = +b.textContent, t0 = performance.now();
     const step = (now) => { const u = clamp((now - t0) / 1400); b.textContent = Math.round(to * ease(u)); if (u < 1) requestAnimationFrame(step); };
