@@ -6,6 +6,7 @@ import { $, $$, reduced, sleep, typeText, onVisible } from './util.js';
 
 let data;
 const load = () => (data ||= fetch('/data/scavenger.json').then((r) => r.json()));
+const STILLS = ['/assets/scavenger/step1.png', '/assets/scavenger/step2.png'];
 const LEVEL = { envelope: 'shape and space only', light_structural: 'light loads', structural: 'load-bearing', not_allowed: 'not allowed' };
 const BAND = (b) => (b ? `price band ${b.replace('under_', 'under ').replace('over_', 'over ').replace('_to_', '–')}` : 'price not recorded');
 const LABEL = {
@@ -30,7 +31,9 @@ export async function initScavenger() {
   const v = [1, 2, 3, 4].map((i) => $(`#scav-v${i}`));
 
   // posters before the 3D loads: Scavenger's own thumbnail
-  for (const img of $$('.scav-3d img', section)) img.src = d.step1.thumb;
+  // (card 2: the wheel, adapter and motor shaft, rendered from its own 3D view)
+  $('img', v[0]).src = d.step1.thumb;
+  $('img', v[1]).src = STILLS[1];
 
   // step 3 and 4 content (static markup, revealed by the animation)
   const s3 = d.step3;
@@ -44,12 +47,23 @@ export async function initScavenger() {
     ? `<li class="unk"><span>${esc(LABEL[x.path] || x.path)}</span><b>unknown</b><i>no source</i></li>`
     : `<li><span>${esc(LABEL[x.path] || x.path)}</span><b>${x.value} ${esc(x.unit || '')}</b><i title="${esc(x.basis)}">${esc(x.basis)} · ${esc(x.source)}</i></li>`).join('');
 
+  // Without WebGL (or if the models fail to load), cards 1 and 2 show stills rendered from these same
+  // 3D views; cards 3 and 4 never depend on them.
+  const stills = () => {
+    [[v[0], STILLS[0]], [v[1], STILLS[1]]].forEach(([el, src]) => {
+      const host = $('[data-host]', el);
+      $$('canvas', host).forEach((c) => c.remove());
+      let img = $('img', host);
+      if (!img) { img = new Image(); img.width = img.height = 480; host.prepend(img); }
+      img.src = src;
+    });
+  };
   let viewers;
   const get3d = () => (viewers ||= import('./scav3d.js').then(async (m) => {
     const one = await m.objectViewer(v[0], { model: d.step1.model, nodes: [], ports: d.step1.ports });
     const two = await m.transplantViewer(v[1], d.step2);
     return { one, two };
-  }));
+  }).catch((e) => { console.warn('[junkyard] scavenger: showing stills:', e.message); stills(); return null; }));
 
   const reset = (i) => {
     const el = v[i];
@@ -68,8 +82,8 @@ export async function initScavenger() {
   const reveal = async (items, gap) => { for (const li of items) { li.classList.add('in'); await sleep(gap); } };
 
   const PLAY = [
-    async (w) => { await typeText($('.scav-typed', v[0]), d.step1.link, 40); await sleep(300); v[0].classList.add('done'); w.one.ports(false); w.one.turn(); await sleep(900); w.one.ports(true); await sleep(5600); },
-    async (w) => { v[1].classList.add('done'); w.two.at(0); await sleep(400); await new Promise((r) => w.two.play(() => {}, r)); await sleep(1600); },
+    async (w) => { await typeText($('.scav-typed', v[0]), d.step1.link, 40); await sleep(300); v[0].classList.add('done'); w?.one.ports(false); w?.one.turn(); await sleep(900); w?.one.ports(true); await sleep(5600); },
+    async (w) => { v[1].classList.add('done'); w?.two.at(0); await sleep(400); if (w) await new Promise((r) => w.two.play(() => {}, r)); else await sleep(5200); await sleep(1600); },
     async () => { await typeText($('.scav-typed', v[2]), s3.asked, 30); await sleep(300); v[2].classList.add('done'); await reveal($$('.scav-hits li', v[2]), 380); await sleep(3200); },
     async () => { v[3].classList.add('done'); await reveal($$('.scav-rec li', v[3]), 520); await sleep(3600); },
   ];
@@ -77,7 +91,7 @@ export async function initScavenger() {
   if (reduced) {
     // Final frame of every step, no motion; the 3D still loads only near the viewport.
     steps.forEach((s) => s.classList.add('on'));
-    onVisible(section, async (vis, e) => { if (!vis) return; const w = await get3d(); [0, 1, 2, 3].forEach((i) => finish(i, w)); }, '300px');
+    onVisible(section, async (vis) => { if (!vis) return; const w = await get3d(); [0, 1].forEach((i) => finish(i, w)); }, '300px');
     [2, 3].forEach((i) => finish(i));
     return;
   }
@@ -87,11 +101,13 @@ export async function initScavenger() {
   async function run() {
     if (running) return;
     running = true;
-    const w = await get3d();
-    for (let k = 0; k < 4; k++) if (k !== current) finish(k, w);
+    // cards 3 and 4 are complete at once; cards 1 and 2 as soon as their 3D view (or still) is ready
+    for (const k of [2, 3]) if (k !== current) finish(k);
+    get3d().then((w) => { for (const k of [0, 1]) if (k !== current) finish(k, w); });
     while (visible && !document.hidden) {
       if (picked != null) { current = picked; picked = null; }
       const i = current;
+      const w = i < 2 ? await get3d() : null;
       setOn(i); reset(i);
       await PLAY[i](w);
       finish(i, w);

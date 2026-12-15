@@ -333,6 +333,8 @@ p { margin: 0 0 1em; }
 .dog-ctas { margin-top: 24px; }
 .dog-scroll.static { grid-template-columns: minmax(0, 760px); justify-content: center; }
 .dog-scroll.static .dog-steps::before { display: none; }
+.dog-scroll.static .dog-steps { padding-bottom: 0; }
+.dog-scroll.static .step { min-height: 0; margin: 0 0 30px; opacity: 1; }
 .keyframe { position: relative; margin: 14px 0 0; border-radius: 12px; overflow: hidden; background: var(--bg-alt); }
 .keyframe img { width: 100%; height: auto; }
 @media (max-width: 900px) {

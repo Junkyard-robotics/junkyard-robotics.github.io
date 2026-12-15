@@ -6,6 +6,7 @@ import { initChecks, initLoop, initToday, initPrinciples, initNav } from './sect
 import { initBricks, initGraph } from './bricks.js';
 import { initPathway, initDemo } from './agents.js';
 import { initScavenger, initScavengerToday } from './scavenger.js';
+import { dogStills } from './dogstill.js';
 import { initMarket, initComposition, initCodesign, initPlatform, initCapabilities, initRealBrick, initParam } from './v2.js';
 
 // Both pages share this bundle; each part starts only if its section is on the page.
@@ -38,8 +39,14 @@ if (dog) {
     if (!es.some((e) => e.isIntersecting)) return;
     io.disconnect();
     safe('dog', async () => {
-      const [{ initDog3D }, D] = await Promise.all([import('./dog3d.js'), loadDog()]);
-      await initDog3D(D);
+      try {
+        const [{ initDog3D }, D] = await Promise.all([import('./dog3d.js'), loadDog()]);
+        await initDog3D(D);
+      } catch (e) {
+        // no WebGL, or the model or its data did not load: one still per step instead
+        console.warn('[junkyard] dog: showing stills:', e.message);
+        dogStills();
+      }
     });
   }, { rootMargin: reduced ? '400px' : '800px' });
   io.observe(dog);

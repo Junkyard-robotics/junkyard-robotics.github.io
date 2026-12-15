@@ -6,6 +6,7 @@
 import * as T from 'three';
 import { $, $$, clamp, lerp, reduced } from './util.js';
 import { LEGS } from './hero.js';
+import { dogStills, IMPRESSION } from './dogstill.js';
 
 const SLOW = 0.4;           // playback at 40 % of the measured speed so the eye can follow the joints
 const GOLD = 0xd4a72c, RIM = 0x1a1a1a, TRACE = 0xf39a33;
@@ -280,15 +281,8 @@ export async function initDog3D(D) {
     1: ['progress', 'In progress · real footage'], 2: ['live', 'Live · real fitted motion'], 3: ['live', 'Live · real kinematic model'], 4: ['live', 'Live · real joint motion'],
     5: ['impression', "Artist's impression"], 6: ['impression', "Artist's impression"], 7: ['impression', "Artist's impression"],
   };
-  const DESC = {
-    1: 'Stage 1, real: the filmed dog with pose keypoints on every frame.',
-    2: 'Stage 2, real: the keypoints fitted to a skeleton, walking one gait cycle.',
-    3: 'Stage 3, real: the kinematic model, grey bars joined by gold bearings, walking.',
-    4: 'Stage 4, real: each joint with its live angle and observed range, foot paths in orange, gait numbers and an angle chart.',
-    5: "Stage 5, artist's impression: motors at the joints and a transmission at the knee, with torques pulsing.",
-    6: "Stage 6, artist's impression: printed parts on the skeleton with a stress map at each foot strike.",
-    7: "Stage 7, artist's impression: a complete robot dog walking, its shell fading to show the mechanism.",
-  };
+  // one description per stage, kept on the step itself (also the alt text of its still)
+  const DESC = Object.fromEntries($$('#dog-steps .step').map((li) => [li.dataset.stage, li.dataset.alt]));
   function setStage(s) {
     stage = s;
     const future = s >= 5;
@@ -422,18 +416,17 @@ export async function initDog3D(D) {
     renderer.setPixelRatio(1); renderer.setSize(KW, KH, false);
     camera.aspect = KW / KH; dist = Lref * 3.4; camera.updateProjectionMatrix();
     for (const li of steps) {
-      const s = +li.dataset.stage, fig = document.createElement('div');
+      const s = +li.dataset.stage;
+      if (s === 1) continue; // the clip's still comes from dogStills()
+      const fig = document.createElement('div');
       fig.className = 'keyframe';
       const img = new Image(); img.alt = DESC[s]; img.width = KW; img.height = KH;
-      if (s === 1) img.src = '/assets/dog/dog-video-keypoints.png';
-      else { setStage(s); frame(0.35 * G.period_s / SLOW); img.src = canvas.toDataURL('image/png'); }
+      setStage(s); frame(0.35 * G.period_s / SLOW); img.src = canvas.toDataURL('image/png');
       fig.appendChild(img);
-      if (s >= 5) fig.insertAdjacentHTML('beforeend', '<div class="hatch on"></div><div class="impression-badge">Artist\'s impression, not built yet</div>');
+      if (li.classList.contains('future')) fig.insertAdjacentHTML('beforeend', IMPRESSION);
       li.appendChild(fig);
     }
-    $('.dog-sticky').hidden = true;
-    $('#dog-scroll').classList.add('static');
-    steps.forEach((li) => li.classList.add('on'));
+    dogStills();
     return;
   }
   let visible = false, raf = 0, last = 0, t = 0;
