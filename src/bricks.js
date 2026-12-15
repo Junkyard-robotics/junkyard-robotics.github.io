@@ -304,7 +304,7 @@ export function track(el, anim) {
   ticking = true;
   let last = performance.now();
   const tick = (now) => {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
     if (!document.hidden) for (const e of running) { e.t += dt; e.anim.update(e.t); }
     requestAnimationFrame(tick);
   };
@@ -340,7 +340,7 @@ export async function initBricks() {
   // the open card's animation
   let last = performance.now(), cardRaf = 0;
   const tick = (now) => {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
     if (cardAnim) { cardAnim.t += dt; cardAnim.anim.update(cardAnim.t); cardRaf = requestAnimationFrame(tick); } else cardRaf = 0;
   };
 

@@ -437,7 +437,7 @@ export async function initDog3D(D) {
     return;
   }
   let visible = false, raf = 0, last = 0, t = 0;
-  const tick = (now) => { t += Math.min(0.1, (now - last) / 1000); last = now; frame(t); raf = requestAnimationFrame(tick); };
+  const tick = (now) => { t += Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; frame(t); raf = requestAnimationFrame(tick); };
   const sync = () => { const run = visible && !document.hidden; if (run && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; if (!video.paused) video.pause(); } else if (run && stage === 1) video.play().catch(() => {}); };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(view);
   document.addEventListener('visibilitychange', sync);

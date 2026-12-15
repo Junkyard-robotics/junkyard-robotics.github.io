@@ -34,6 +34,7 @@ export function initPathway() {
 
   const CYCLE = 5.2;
   function frame(t) {
+    t = Math.max(0, t);
     const n = Math.floor(t / CYCLE), u = (t % CYCLE) / CYCLE, door = n % 5, brick = 0; // the mechanism brick is the live one
     const dy = 63 + door * 32;
     const path = [[150, 115], [230, 115], [246, dy], [374, dy], [390, 115], [470, 115], [600, 115], [680 + 29, 61]];
@@ -54,7 +55,9 @@ export function initPathway() {
     bricks.forEach((b, i) => b.classList.toggle('on', i === brick && u > 0.5 && u < 0.7));
     lbl.textContent = u > 0.5 && u < 0.75 ? 'Mechanisms (live)' : '';
   }
-  if (reduced) { frame(CYCLE * 2 + CYCLE * 0.52); return; }
+  // a complete first frame, so the diagram is whole even if the animation never runs
+  frame(CYCLE * 0.52);
+  if (reduced) return;
   loop($('.pathway'), frame);
 }
 

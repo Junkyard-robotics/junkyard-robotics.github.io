@@ -70,7 +70,7 @@ function play(ms, f, done = () => {}) {
   if (still.matches) return f(1), done();
   const start = performance.now();
   const step = (now) => {
-    const t = Math.min(1, (now - start) / ms);
+    const t = Math.min(1, Math.max(0, (now - start) / ms));
     f(t);
     t < 1 ? requestAnimationFrame(step) : done();
   };

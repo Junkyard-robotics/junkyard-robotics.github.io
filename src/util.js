@@ -35,7 +35,7 @@ export function once(el, cb, threshold = 0.3) {
 export function loop(el, fn) {
   let visible = false, raf = 0, last = 0, t = 0;
   const tick = (now) => {
-    t += Math.min(0.1, (now - last) / 1000); last = now;
+    t += Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; // the first timestamp can be earlier than performance.now()
     fn(t);
     raf = requestAnimationFrame(tick);
   };
