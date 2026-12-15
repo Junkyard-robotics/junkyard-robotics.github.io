@@ -404,8 +404,21 @@ export async function initDog3D(D) {
 
   // ---------- drive: stage from scroll, frames while visible ----------
   const steps = $$('#dog-steps .step');
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setStage(+e.target.dataset.stage); }), { rootMargin: '-45% 0px -50% 0px' });
+  // Wide screens: a step is active while it crosses the middle of the viewport.
+  // Phones: the model covers the top half, so a step becomes active only while its whole card is visible
+  // below the model, and keeps it until another card is.
+  const phone = matchMedia('(max-width: 900px)'), sticky = $('.dog-sticky');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !phone.matches) setStage(+e.target.dataset.stage); }), { rootMargin: '-45% 0px -50% 0px' });
   steps.forEach((s) => io.observe(s));
+  let pending = 0;
+  const pickPhone = () => {
+    pending = 0;
+    if (!phone.matches || sticky.hidden) return;
+    const below = sticky.getBoundingClientRect().bottom;
+    const li = steps.find((s) => { const r = s.getBoundingClientRect(); return r.top >= below && r.bottom <= innerHeight; });
+    if (li && +li.dataset.stage !== stage) setStage(+li.dataset.stage);
+  };
+  addEventListener('scroll', () => { if (!pending) pending = requestAnimationFrame(pickPhone); }, { passive: true });
   setStage(1);
   $('#dog-loading').remove();
 
