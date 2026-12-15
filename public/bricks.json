@@ -10,7 +10,7 @@
    "name": "Mechanisms",
    "kind": "knowledge",
    "status": "live",
-   "description": "Functions, motion, alternatives and limits of mechanisms, compliant ones included.",
+   "description": "Functions, motion, alternatives and limits of mechanisms, flexible (compliant) ones included.",
    "animation": "fourbar",
    "links": {
     "site": "https://junkyard-robotics.github.io/Junkyard-library/",

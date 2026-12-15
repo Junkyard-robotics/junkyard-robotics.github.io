@@ -305,10 +305,10 @@ export function initCodesign() {
 
 // ============ platform: tiers drop in; every block explains itself ============
 const APPS = {
-  agent: { name: 'Your AI agent', text: 'Any agent can call the bricks directly, over MCP, the CLI, Python or static JSON, without adopting a Junkyard application.', link: ['#agents', 'See how agents call it'] },
+  agent: { name: 'Your AI agent', text: 'Any agent can call the libraries and tools directly, over MCP, the CLI, Python or static JSON, without adopting a Junkyard application.', link: ['#agents', 'See how agents call it'] },
   workflows: { name: 'Robotics design workflows', text: 'Design tools and pipelines can use the same knowledge and computation as one step among their own.' },
   platforms: { name: 'Hardware design platforms', text: 'Platforms that already generate CAD or electronics can add a mechanical engineering check behind what they generate.' },
-  dog: { name: 'Our flagship: the robot dog', text: 'One application of the platform, built by us to test it. Every limitation it hits identifies a missing engineering capability.', link: ['#dog', 'See the flagship'] },
+  dog: { name: 'Our test project: the robot dog', text: 'One application of the platform, built by us to test it. Every limitation it hits identifies a missing engineering capability.', link: ['#dog', 'See the test project'] },
 };
 const APP_ICON = '<svg class="ba" viewBox="0 0 160 96"><g fill="none" stroke="#1F2023" stroke-width="1.5"><rect x="12" y="10" width="136" height="16" rx="5"/><rect x="12" y="36" width="40" height="22" rx="5"/><rect x="60" y="36" width="40" height="22" rx="5"/><rect x="108" y="36" width="40" height="22" rx="5"/><rect x="12" y="70" width="136" height="16" rx="5" stroke="#F39A33" stroke-width="2.5"/></g></svg>';
 
@@ -331,10 +331,10 @@ export async function initPlatform() {
     link.hidden = true; call.hidden = true;
     if (el.dataset.brick) {
       const b = byId[el.dataset.brick];
-      $('#pf-where').textContent = `${p} · brick`;
+      $('#pf-where').textContent = p;
       $('#pf-title').textContent = b.name;
       $('#pf-status').innerHTML = b.status === 'live' ? '<span class="chip live">Live</span>' : '<span class="chip workbench">On the workbench</span>';
-      $('#pf-text').textContent = b.description + (b.id === 'mechanisms' ? ' First brick of many.' : '') + (b.examples ? ` Examples: ${b.examples.join(', ')}.` : '');
+      $('#pf-text').textContent = b.description + (b.examples ? ` Examples: ${b.examples.join(', ')}.` : '');
       if (b.agents_call_it_with) { call.hidden = false; call.textContent = `Agents call it with… ${b.agents_call_it_with}`; }
       if (b.links?.site) { link.hidden = false; link.href = b.links.site; link.textContent = 'Open the library →'; }
       current = { anim: microAnim(b, anim), t: 0 };
@@ -347,6 +347,17 @@ export async function initPlatform() {
       if (a.link) { link.hidden = false; link.href = a.link[0]; link.textContent = `${a.link[1]} →`; }
       anim.innerHTML = APP_ICON;
     }
+  }
+  // phones: each pillar shows its live blocks; the planned ones open with "Show planned (n)"
+  for (const pillar of $$('.pillar', fig)) {
+    const n = $$('.pchip:not(.live)', pillar).length;
+    if (!n) continue;
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'pf-more'; more.setAttribute('aria-expanded', 'false');
+    const label = (open) => (more.textContent = open ? 'Hide planned' : `Show planned (${n})`);
+    label(false);
+    more.addEventListener('click', () => { const open = !pillar.classList.contains('open'); pillar.classList.toggle('open', open); more.setAttribute('aria-expanded', String(open)); label(open); });
+    pillar.appendChild(more);
   }
   chips.forEach((c) => {
     c.addEventListener('click', () => select(c, true));
@@ -362,7 +373,12 @@ export async function initPlatform() {
     const dt = Math.min(0.1, t - last); last = t;
     if (current) { current.t += dt; current.anim.update(current.t); }
     since += dt;
-    if (auto && since > 3.2) { since = 0; k = (k + 1) % chips.length; select(chips[k]); }
+    if (auto && since > 3.2) {
+      since = 0;
+      // skip blocks that are folded away on phones
+      for (let n = 0; n < chips.length; n++) { k = (k + 1) % chips.length; if (chips[k].offsetParent) break; }
+      select(chips[k]);
+    }
   });
 }
 

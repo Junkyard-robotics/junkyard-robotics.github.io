@@ -48,10 +48,12 @@ const strip = part(/<nav class="strip"[\s\S]*?<\/nav>/, 'sub-hero strip');
 const scav = part(/<section id="scavenger"[\s\S]*?<\/section>/, '#scavenger');
 const todayCard = part(/<article class="card" id="scav-today">[\s\S]*?<\/article>/, 'Scavenger card in #today');
 const scavData = JSON.parse(await readFile(join(DIST, 'data/scavenger.json'), 'utf8'));
-// hero: the new sentence, three buttons in order before "Contribute on GitHub"
-if (!text(html).includes('We want to enable AI agents to design mechanically functional, manufacturable and physically validated machines, using what already exists first and making only what is missing.')) fail('hero: subheadline');
+// hero (clarity pass): the lede, with the library's count in a <span data-count>, and exactly two buttons
+const hero = part(/<section id="top"[\s\S]*?<\/section>/, '#top');
+if (!/An open-source library of \d+ mechanisms your AI agent can search and simulate\. It computes motion only: no strength checks yet\./.test(text(hero))) fail('hero: subheadline');
+if (!/<p class="lede">An open-source library of <span data-count="ready">\d+<\/span> mechanisms/.test(hero)) fail('hero: the count must be <span data-count="ready">');
 const ctas = [...(html.match(/<section id="top"[\s\S]*?<div class="ctas">([\s\S]*?)<\/div>/) || [, ''])[1].matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
-if (ctas.slice(0, 3).join('|') !== 'Explore the mechanism library|Meet Scavenger|See the flagship') fail(`hero buttons: ${ctas.join('|')}`);
+if (ctas.join('|') !== 'Explore the mechanism library|See an agent use it') fail(`hero buttons: ${ctas.join('|')}`);
 // strip: four cards, order and links, the "Coming next" line
 const cards = [...strip.matchAll(/<a href="([^"]+)"><b>([^<]+)<\/b>/g)].map((m) => `${m[2]}>${m[1]}`).join('\n');
 const wantCards = ['Literature study>https://github.com/Junkyard-robotics/Litterature-study', 'Scavenger>https://github.com/Junkyard-robotics/Scavenger', 'Mechanism library>https://junkyard-robotics.github.io/Junkyard-library/', 'Biomimicry>https://github.com/Junkyard-robotics/biomimicry'].join('\n');

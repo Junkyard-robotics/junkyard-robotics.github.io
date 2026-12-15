@@ -132,6 +132,12 @@
 [data-tip] { cursor: help; }
 [data-tip]:hover::after, [data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); background: var(--ink); color: #fff; font: 500 13px var(--sans); padding: 7px 10px; border-radius: 8px; white-space: nowrap; z-index: 5; box-shadow: 0 6px 18px -6px #0006; }
 .platform-legend { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.pf-more { display: none; }
+@media (max-width: 760px) {
+  .pillar:not(.open) li:has(> .pchip:not(.live)) { display: none; }
+  .pf-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 14px; border-radius: 10px; border: 1.5px dashed #a9a8a2; background: transparent; font: 600 14px var(--sans); color: var(--ink); cursor: pointer; }
+  .pf-more:focus-visible { outline: 3px solid var(--trace); outline-offset: 2px; }
+}
 .platform-cap { margin-top: 24px; }
 
 /* capabilities */
@@ -418,6 +424,15 @@ h2.wide { max-width: 30ch; }
 .jy-wave .eco-checks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; border-top: 1px solid #F1C998; padding-top: 13px; }
 .jy-wave .eco-check { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.25; font-weight: 600; color: var(--ink); }
 .jy-wave .eco-check svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* status: Motion is live, the other three are on the workbench (same look as the status chips) */
+.jy-wave .eco-check { flex-wrap: wrap; align-content: flex-start; padding: 7px 8px; border-radius: 8px; }
+.jy-wave .eco-check small { flex-basis: 100%; display: flex; align-items: center; gap: 5px; font: 600 10px/1.2 var(--mono); color: var(--muted); }
+.jy-wave .eco-check small::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--workbench); flex: none; }
+.jy-wave .eco-check.live { background: #fff; border: 1.5px solid var(--ink); }
+.jy-wave .eco-check.live small { color: var(--ink); }
+.jy-wave .eco-check.live small::before { background: var(--live); }
+.jy-wave .eco-check.workbench { border: 1.5px dashed #a9a8a2; color: #4d4e50; }
+.jy-wave h2 + .argument { border-top: 0; padding-top: 0; margin-top: 8px; }
 .jy-wave figcaption { color: var(--muted); font-size: 10.5px; line-height: 1.55; margin-top: 12px; }
 .jy-wave .eco { animation: jy-in .48s both; animation-delay: var(--delay, 0ms); }
 .jy-wave .foundation { animation: jy-in .55s .32s both; }

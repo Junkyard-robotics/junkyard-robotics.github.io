@@ -48,14 +48,12 @@
 <!-- 1 · HERO -------------------------------------------------------------->
 <section id="top" class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">Open engineering infrastructure for AI agents</p>
-    <h1>Give AI agents the tools to engineer the physical world.</h1>
-    <p class="lede">We want to enable AI agents to design mechanically functional, manufacturable and physically validated machines, using what already exists first and making only what is missing.</p>
+    <p class="eyebrow">Open-source tools for AI agents that design machines</p>
+    <h1>AI can draw machines. Junkyard helps it choose mechanisms that actually move.</h1>
+    <p class="lede">An open-source library of <span data-count="ready">156</span> mechanisms your AI agent can search and simulate. It computes motion only: no strength checks yet.</p>
     <div class="ctas">
       <a class="btn primary" href="https://junkyard-robotics.github.io/Junkyard-library/">Explore the mechanism library</a>
-      <a class="btn" href="#scavenger">Meet Scavenger</a>
-      <a class="btn" href="#dog">See the flagship</a>
-      <a class="btn" href="https://github.com/Junkyard-robotics">Contribute on GitHub</a>
+      <a class="btn" href="#demo">See an agent use it</a>
     </div>
   </div>
   <figure class="hero-stage" aria-describedby="hero-desc">
@@ -64,7 +62,7 @@
       <svg id="hero-svg" viewBox="0 0 640 420" aria-hidden="true"></svg>
     </div>
     <figcaption>
-      <div class="stage-row"><span class="stage-label">Flagship:</span>
+      <div class="stage-row"><span class="stage-label">Test project:</span>
       <ol class="stage-caption" id="hero-caption">
         <li data-s="0">Video (real)</li>
         <li data-s="1">Kinematic model (real)</li>
@@ -90,13 +88,11 @@
   <div class="wrap">
   <div class="layout">
     <div class="narrative">
-      <p class="kicker"><i class="dot"></i>The wave is already here</p>
-      <h2 id="jy-wave-title">Hardware and CAD are already being democratized.</h2>
-      <p class="intro">A new generation of AI-native platforms is emerging to simplify hardware development, from electronics and embedded systems to CAD and robotics.</p>
+      <p class="kicker"><i class="dot"></i>Why Junkyard</p>
+      <h2 id="jy-wave-title">A generated design is not an engineered machine.</h2>
       <div class="argument">
-        <h3>But a generated design is not an engineered machine.</h3>
-        <p>AI is already making CAD more accessible, but CAD generation alone does not solve mechanical engineering. A generated shape does not establish that the mechanism performs its intended function, carries the required loads, can be assembled, or survives the operating environment.</p>
-        <p><strong>Junkyard is building reusable mechanical intelligence for AI agents to close that gap.</strong></p>
+        <p>AI tools can already draw parts, design circuits and control robots. But a generated shape does not tell you whether the machine moves as intended, carries the load, can be assembled, or lasts.</p>
+        <p><strong>Junkyard gives AI agents the mechanical knowledge to close that gap. Motion works today. Strength, assembly and durability are still to be built.</strong></p>
         <a class="cta" href="/more.html">Explore how it works <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -129,11 +125,11 @@
         <div class="foundation-header"><span class="foundation-label">02 / The layer we're building</span><a class="jy-brand" href="#platform"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6l7-4ZM3 6l7 4 7-4M10 10v8"/></svg>Junkyard</a></div>
         <h3>Mechanical engineering</h3>
         <p>From design intent to physically viable systems.</p>
-        <div class="eco-checks" aria-label="Engineering questions Junkyard aims to address">
-          <span class="eco-check"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2"/><path d="M4 13a7 7 0 0 1 10-9l2 2m-4 0h4V2M16 7a7 7 0 0 1-10 9l-2-2m4 0H4v4"/></svg>Motion</span>
-          <span class="eco-check"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15h14M5 15V9h10v6M10 2v5M7 4l3 3 3-3"/></svg>Strength</span>
-          <span class="eco-check"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h6v3h3v6H8v3H2V4ZM18 4h-4v3h-2m6-3v12h-4v-3h-2"/></svg>Assembly</span>
-          <span class="eco-check"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 5v5c0 4-4 7-7 8-3-1-7-4-7-8V5l7-3Z"/><path d="m7 10 2 2 4-4"/></svg>Durability</span>
+        <div class="eco-checks" aria-label="Engineering questions Junkyard aims to address, with their status">
+          <span class="eco-check live"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2"/><path d="M4 13a7 7 0 0 1 10-9l2 2m-4 0h4V2M16 7a7 7 0 0 1-10 9l-2-2m4 0H4v4"/></svg>Motion<small>Live</small></span>
+          <span class="eco-check workbench"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15h14M5 15V9h10v6M10 2v5M7 4l3 3 3-3"/></svg>Strength<small>On the workbench</small></span>
+          <span class="eco-check workbench"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h6v3h3v6H8v3H2V4ZM18 4h-4v3h-2m6-3v12h-4v-3h-2"/></svg>Assembly<small>On the workbench</small></span>
+          <span class="eco-check workbench"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 5v5c0 4-4 7-7 8-3-1-7-4-7-8V5l7-3Z"/><path d="m7 10 2 2 4-4"/></svg>Durability<small>On the workbench</small></span>
         </div>
       </div>
       <figcaption>Selected ecosystem examples; no affiliation or endorsement implied. Connections illustrate a shared challenge, not technical dependencies.</figcaption>
@@ -146,10 +142,10 @@
 <section id="platform" class="band alt">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>What Junkyard is</p>
-    <h2 class="wide">Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.</h2>
+    <h2 class="wide">We're building the tools, not the robot.</h2>
     <div class="pf" id="platform-fig">
       <figure class="platform" aria-describedby="pf-desc">
-        <div class="tier top"><h3>The platform</h3><p>Machine-readable mechanical knowledge + computational engineering capabilities + the knowledge of how components work together</p></div>
+        <div class="tier top"><h3>The platform</h3><p>What exists (knowledge), what checks it (tools), and what fits together (composition).</p></div>
         <div class="drops" aria-hidden="true"><i data-p="knowledge"></i><i data-p="tools"></i><i data-p="composition"></i></div>
         <div class="pillars">
           <div class="pillar" data-p="knowledge"><h3>Knowledge</h3><ul>
@@ -179,9 +175,9 @@
           <li><button type="button" class="achip" data-app="agent">your AI agent</button></li>
           <li><button type="button" class="achip" data-app="workflows">robotics design workflows</button></li>
           <li><button type="button" class="achip" data-app="platforms">hardware design platforms</button></li>
-          <li><button type="button" class="achip show" data-app="dog">our flagship: the robot dog</button></li></ul></div>
-        <p class="platform-legend"><span class="chip live">Live</span> solid · <span class="chip workbench">On the workbench</span> outlined · select any block to see what it is</p>
-        <p id="pf-desc" class="sr-only">A diagram in three tiers: the platform at the top; three pillars below it, knowledge, tools and composition, each listing its bricks; and applications at the bottom. Mechanisms and kinematics are live; every other brick is on the workbench. Selecting a block shows its description beside the diagram.</p>
+          <li><button type="button" class="achip show" data-app="dog">our test project: the robot dog</button></li></ul></div>
+        <p class="platform-legend"><span class="chip live">Live</span> available now · <span class="chip workbench">On the workbench</span> planned, not released · Select any block to see what it is</p>
+        <p id="pf-desc" class="sr-only">A diagram in three tiers: the platform at the top; three pillars below it, knowledge, tools and composition, each listing its libraries and tools; and applications at the bottom. Mechanisms, everyday objects, kinematics and search by robot role are live; every other block is on the workbench. Selecting a block shows its description beside the diagram.</p>
       </figure>
       <aside class="pf-detail" id="pf-detail" aria-live="polite">
         <div class="pf-anim" id="pf-anim" aria-hidden="true"></div>
