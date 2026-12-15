@@ -225,8 +225,26 @@
 .tabs button { all: unset; cursor: pointer; font: 600 13px var(--mono); padding: 6px 12px; border-radius: 8px 8px 0 0; color: #bbb; background: #2a2b2f; }
 .tabs button[aria-selected='true'] { background: #fff; color: var(--ink); }
 .tabs button:focus-visible { outline: 3px solid var(--trace); }
-.raw { background: #fff; border-radius: 0 12px 12px 12px; padding: 12px; }
-.raw pre { margin: 0; max-height: 360px; overflow: auto; font-size: 12px; background: #F7F5F0; padding: 10px; border-radius: 8px; }
+/* the demo keeps its final height from the first paint (B1): typed text sits over an invisible copy of
+   its final state, the result and tabs are only made visible, the raw JSON scrolls inside the result's box */
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; min-width: 0; }
+.stack > .ghost { visibility: hidden; }
+.bubble.stack > .ghost::after { content: '▍'; }
+/* a half-typed line can wrap differently from the finished one: only the finished copy sets the height */
+.term.stack { position: relative; overflow: hidden; }
+.term.stack > code:not(.ghost) { position: absolute; inset: 0; } /* the grid area is its containing block */
+.demo .tabs { visibility: hidden; }
+.demo.done .tabs { visibility: visible; }
+.demo-panels { position: relative; margin: 0 14px 14px; }
+.demo-panels .result { margin: 0; }
+.result:not(.in), .result.off { visibility: hidden; }
+.raw { position: absolute; inset: 0; overflow: auto; background: #fff; border-radius: 0 12px 12px 12px; padding: 12px; }
+.raw pre { margin: 0; font-size: 12px; background: #F7F5F0; padding: 10px; border-radius: 8px; }
+.demo-more summary { cursor: pointer; font: 600 12.5px var(--mono); margin: 4px 0 6px; }
+@media (min-width: 901px) { .demo-more summary { display: none; } }
+#demo-replay { margin-top: 4px; }
+#demo-replay:disabled { opacity: .45; cursor: default; transform: none; }
 .raw-note { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
 .param { margin: 32px 0 28px; background: var(--bg-alt); border-radius: 20px; padding: 22px; }
 .param header { display: flex; gap: 12px; align-items: center; }

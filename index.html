@@ -209,18 +209,21 @@
     <figure class="demo" id="demo" aria-describedby="demo-desc">
       <div class="demo-chat">
         <span class="who">You</span>
-        <div class="bubble big"><span class="type" id="demo-need" data-text="Convert continuous rotation into intermittent motion."></span></div>
+        <div class="bubble big stack"><span class="ghost" aria-hidden="true">Convert continuous rotation into intermittent motion.</span><span class="type" id="demo-need" data-text="Convert continuous rotation into intermittent motion."></span></div>
         <p class="foot">The agent didn't need to know the name ‘Geneva mechanism’. It searched by what it needed.</p>
+        <button type="button" class="btn small" id="demo-replay">Replay</button>
       </div>
       <div class="demo-term">
         <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>junkyard · MCP</span></div>
-        <pre class="term"><code id="demo-cmd"></code></pre>
-        <div class="tabs" role="tablist" aria-label="How to read the answer" id="demo-tabs" hidden>
+        <pre class="term stack"><code class="ghost" id="demo-cmd-size" aria-hidden="true"></code><code id="demo-cmd"></code></pre>
+        <div class="tabs" role="tablist" aria-label="How to read the answer" id="demo-tabs">
           <button type="button" role="tab" aria-selected="true" aria-controls="demo-result" id="tab-card">Result</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="demo-raw" id="tab-raw">Raw result</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="demo-raw" id="tab-raw" tabindex="-1">Raw result</button>
         </div>
-        <div class="result" id="demo-result" role="tabpanel" aria-labelledby="tab-card" hidden></div>
-        <div class="raw" id="demo-raw" role="tabpanel" aria-labelledby="tab-raw" hidden><p class="raw-note">The exact JSON the agent receives, from a real call.</p><pre tabindex="0"><code id="demo-raw-code"></code></pre></div>
+        <div class="demo-panels">
+          <div class="result" id="demo-result" role="tabpanel" aria-labelledby="tab-card"></div>
+          <div class="raw" id="demo-raw" role="tabpanel" aria-labelledby="tab-raw" hidden><p class="raw-note">The exact JSON the agent receives, from a real call.</p><pre tabindex="0"><code id="demo-raw-code"></code></pre></div>
+        </div>
       </div>
       <p id="demo-desc" class="sr-only">A chat bubble types a need: convert continuous rotation into intermittent motion. A terminal types the matching call to the library's MCP tool search_mechanisms. A ranked result card slides in with the library's real answer.</p>
     </figure>

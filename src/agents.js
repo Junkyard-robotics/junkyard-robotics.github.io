@@ -1,7 +1,7 @@
 // Section 5: how an agent reaches the bricks. The pathway diagram, then a live demo whose command and
 // answer are real: public/data/agent-demo.json is the library's own answer to the query, recorded with
 // scripts/record-agent-demo.sh (the MCP tool search_mechanisms and `junkyard search --json` agree).
-import { $, svg, loop, once, clamp, lerp, ease, reduced, sleep, typeText, loadLibrary } from './util.js';
+import { $, svg, loop, once, clamp, lerp, reduced, sleep, loadLibrary } from './util.js';
 
 export function initPathway() {
   const s = $('#path-svg');
@@ -73,46 +73,71 @@ export async function initDemo() {
   const human = (m) => m.replace(/_/g, ' ');
   const call = data.call;
   const callHTML = `<span class="c"># MCP tool call. CLI: ${esc(data.cli)}</span>\n<span class="k">${call.tool}</span>(\n  query=<span class="s">"${esc(call.arguments.query)}"</span>,\n  limit=${call.arguments.limit}\n)\n<span class="c"># read as: ${esc(data.resolution.motions.input.join(', '))} → ${esc(data.resolution.motions.output.join(', '))}</span>`;
+  const more = alts.length || other.length;
   res.innerHTML = `
     <div class="plate">${plate ? `<img src="/${plate}" alt="${esc(top.canonical_name)}: computed motion" width="120" height="120">` : ''}</div>
     <div>
       <span class="rank">#1 · match ${esc(top.match)} (${top.match_percent}%)</span>
       <h3>${esc(top.canonical_name)}</h3>
       <p class="why">${esc(top.summary)}<br><small>${esc(human(top.input_motion))} → ${esc(human(top.output_motion))}</small></p>
+      ${more ? `<details class="demo-more"><summary>Other results (${alts.length + other.length})</summary>
       <ul class="alts">${alts.map((a) => `<li><b>#${a.rank} ${esc(a.canonical_name)}</b> · ${esc(a.match)} (${a.match_percent}%) — ${esc(a.summary)}</li>`).join('')}</ul>
       ${other.length ? `<p class="why"><small>Ranks ${other.map((o) => o.rank).join(', ')} (${esc([...new Set(other.map((o) => o.canonical_name))].join(', '))}) turn rotation into ${esc(human(other[0].output_motion))} motion, not steps: the match level tells the agent how far to trust each answer.</small></p>` : ''}
+      </details>` : ''}
     </div>
     <p class="disc">${esc(data.disclaimer)} · ${esc(data.recorded_from.split(',')[0])}</p>`;
+  // Wide screens show every result; phones show the top one and keep the rest behind "Other results".
+  const details = $('.demo-more', res), wide = matchMedia('(min-width: 901px)');
+  const syncMore = () => { if (details) details.open = wide.matches; };
+  syncMore(); wide.addEventListener('change', syncMore);
   // "Raw result": the exact payload the CLI printed (same function as the MCP tool), not a mock-up
   if (data.raw) $('#demo-raw-code').textContent = JSON.stringify(data.raw, null, 2);
   else tRaw.hidden = true; // never show a payload that wasn't recorded
-  let pinned = false; // once someone opens a tab, the demo stops replaying
+  // Every part keeps its final size from the first paint: the typed text has an invisible copy of its
+  // final state behind it, and the result and tabs are only made visible. Nothing below moves.
+  const plain = callHTML.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  $('#demo-cmd-size').innerHTML = callHTML;
+  const replay = $('#demo-replay');
   const show = (which) => {
-    pinned = true;
     const isRaw = which === 'raw';
     tCard.setAttribute('aria-selected', String(!isRaw)); tRaw.setAttribute('aria-selected', String(isRaw));
-    res.hidden = isRaw; raw.hidden = !isRaw;
-    if (!isRaw) res.classList.add('in');
+    tCard.tabIndex = isRaw ? -1 : 0; tRaw.tabIndex = isRaw ? 0 : -1;
+    res.classList.toggle('off', isRaw); raw.hidden = !isRaw;
   };
-  tCard.addEventListener('click', () => show('card'));
-  tRaw.addEventListener('click', () => show('raw'));
-  tabs.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const r = tRaw.getAttribute('aria-selected') !== 'true'; show(r ? 'raw' : 'card'); (r ? tRaw : tCard).focus(); } });
-  const run = async () => {
-    while (!pinned) {
-      res.classList.remove('in'); res.hidden = true; tabs.hidden = true; cmd.innerHTML = ''; need.textContent = '';
-      await typeText(need, need.dataset.text, 26);
-      await sleep(400);
-      // type the call as plain text, then swap in the highlighted version
-      const plain = callHTML.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-      for (let i = 1; i <= plain.length; i += 2) { cmd.textContent = plain.slice(0, i); await sleep(14); }
-      cmd.innerHTML = callHTML;
-      await sleep(500);
-      res.hidden = false; tabs.hidden = false; await sleep(30); res.classList.add('in');
-      if (reduced) return;
-      await sleep(9000);
-      if (pinned) return;
-    }
+  let token = 0;
+  const finish = () => {
+    token++;
+    need.textContent = need.dataset.text; need.classList.add('done');
+    cmd.innerHTML = callHTML;
+    demo.classList.add('done'); res.classList.add('in');
+    replay.disabled = false;
   };
-  if (reduced) { need.textContent = need.dataset.text; need.classList.add('done'); cmd.innerHTML = callHTML; res.hidden = false; tabs.hidden = false; res.classList.add('in'); return; }
-  once(demo, run, 0.35);
+  const pick = (which) => { if (!demo.classList.contains('done')) finish(); show(which); };
+  tCard.addEventListener('click', () => pick('card'));
+  tRaw.addEventListener('click', () => pick('raw'));
+  tabs.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const r = tRaw.getAttribute('aria-selected') !== 'true' && !tRaw.hidden;
+    pick(r ? 'raw' : 'card'); (r ? tRaw : tCard).focus();
+  });
+  // Plays once when the demo comes into view, then keeps the finished result. "Replay" plays it again.
+  const play = async () => {
+    const my = ++token, live = () => my === token;
+    replay.disabled = true;
+    show('card');
+    demo.classList.remove('done'); res.classList.remove('in');
+    cmd.textContent = ''; need.textContent = ''; need.classList.remove('done');
+    for (let i = 1; i <= need.dataset.text.length && live(); i++) { need.textContent = need.dataset.text.slice(0, i); await sleep(1000 / 26); }
+    if (!live()) return;
+    need.classList.add('done');
+    await sleep(400);
+    for (let i = 1; i <= plain.length && live(); i += 2) { cmd.textContent = plain.slice(0, i); await sleep(14); }
+    if (!live()) return;
+    await sleep(300);
+    if (live()) finish();
+  };
+  replay.addEventListener('click', () => { if (reduced) finish(); else play(); });
+  if (reduced) { finish(); return; }
+  replay.disabled = true;
+  once(demo, play, 0.35);
 }
