@@ -5,6 +5,7 @@ import { initHero } from './hero.js';
 import { initChecks, initLoop, initToday, initPrinciples, initNav } from './sections.js';
 import { initBricks, initGraph } from './bricks.js';
 import { initPathway, initDemo } from './agents.js';
+import { initScavenger, initScavengerToday } from './scavenger.js';
 import { initMarket, initComposition, initCodesign, initPlatform, initCapabilities, initRealBrick, initParam } from './v2.js';
 
 // Both pages share this bundle; each part starts only if its section is on the page.
@@ -23,6 +24,8 @@ safe('graph', initGraph, '#graph');
 safe('realbrick', initRealBrick, '#realbrick');
 safe('pathway', initPathway, '#path-svg');
 safe('demo', initDemo, '#demo');
+safe('scavenger', initScavenger, '#scavenger');
+safe('scavenger-today', initScavengerToday, '#scav-today');
 safe('param', initParam, '#param');
 safe('loop', initLoop, '#loop-svg');
 safe('today', initToday, '#today');

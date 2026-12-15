@@ -1,0 +1,290 @@
+{
+ "source": {
+  "repository": "https://github.com/Junkyard-robotics/Scavenger",
+  "commit": "b60e6a2",
+  "version": "0.1.0",
+  "catalog_hash": "sha256:fbdcc522845bcfc5c6e8c300abb4fc87fc86bba38db874ee24c9ec004a10a5b6",
+  "disclaimer": "Digital record. Nothing here has been physically tested. Check fit and strength on your own unit before relying on it."
+ },
+ "step1": {
+  "id": "obj.wheel.inline_84mm",
+  "name": "Inline skate wheel, 84 mm",
+  "link": "https://www.pololu.com/product/3275",
+  "model": "/data/scavenger/models/obj.wheel.inline_84mm.glb",
+  "thumb": "/data/scavenger/thumbs/obj.wheel.inline_84mm.png",
+  "caption": "obj.wheel.inline_84mm · sha256:fbdcc522845b · rendered from Scavenger geometry",
+  "ports": [
+   {
+    "name": "seat_left",
+    "origin": [
+     0.0,
+     0.012,
+     0.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "open": false
+   },
+   {
+    "name": "seat_right",
+    "origin": [
+     0.0,
+     -0.012,
+     0.0
+    ],
+    "z": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "open": false
+   },
+   {
+    "name": "axle",
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "open": false
+   }
+  ]
+ },
+ "step2": {
+  "title": "A skate wheel becomes a drive wheel",
+  "story": "The bearings come out. A printed hub fills both seats and grips the motor shaft.",
+  "caption": "obj.wheel.inline_84mm · sha256:fbdcc522845b · rendered from Scavenger geometry; robot side schematic",
+  "object": "/data/scavenger/models/obj.wheel.inline_84mm.glb",
+  "adapter": "/data/scavenger/adapters/inline_84mm__motor_shaft_6mm_d/placed.glb",
+  "robot": "/data/scavenger/adapters/inline_84mm__motor_shaft_6mm_d/context.glb",
+  "toward": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "leave": []
+ },
+ "step3": {
+  "asked": "something that rolls and carries 5 kg",
+  "call": {
+   "tool": "find_for_role",
+   "role": "something that rolls",
+   "where": {
+    "payload_kg_min": 5
+   }
+  },
+  "interpretation": {
+   "asked": "something that rolls",
+   "roles": [
+    "drive_wheel",
+    "idler_wheel",
+    "caster",
+    "mobile_base"
+   ],
+   "how": "alias: something that rolls"
+  },
+  "order": "allowed-use level, then your preferences, then fewest unknowns, then id",
+  "results": [
+   {
+    "id": "obj.structure.ikea_raskog",
+    "name": "IKEA RÅSKOG trolley, 35 x 45 x 77 cm",
+    "role": "caster",
+    "price_band": "30_to_100",
+    "allowed_use": "envelope",
+    "unknowns": [
+     "archetype_params.caster_d_mm",
+     "shimmy at speed",
+     "swivel friction"
+    ],
+    "missing": [],
+    "checks": [
+     {
+      "constraint": "payload_kg_min",
+      "status": "pass",
+      "note": "18 kg published, ÷ 3 (provisional) = 6 kg"
+     }
+    ],
+    "matched": true,
+    "thumb": "/data/scavenger/thumbs/obj.structure.ikea_raskog.png"
+   }
+  ],
+  "not_evaluated": [
+   {
+    "id": "obj.motor.hoverboard_hub_motor",
+    "name": "Hoverboard hub-motor wheel, 6.5 inch",
+    "role": "drive_wheel",
+    "price_band": "over_100",
+    "allowed_use": "envelope",
+    "unknowns": [
+     "grip on wet floor",
+     "wear life",
+     "torque the hub can take"
+    ],
+    "missing": [
+     "ratings.load_total_kg"
+    ],
+    "checks": [
+     {
+      "constraint": "payload_kg_min",
+      "status": "not_evaluated",
+      "note": "ratings.load_total_kg"
+     }
+    ],
+    "matched": false,
+    "thumb": "/data/scavenger/thumbs/obj.motor.hoverboard_hub_motor.png"
+   },
+   {
+    "id": "obj.motor.robot_vacuum_base",
+    "name": "Robot vacuum base",
+    "role": "mobile_base",
+    "price_band": null,
+    "allowed_use": "envelope",
+    "unknowns": [
+     "payload on top",
+     "battery condition"
+    ],
+    "missing": [
+     "ratings.load_total_kg"
+    ],
+    "checks": [
+     {
+      "constraint": "payload_kg_min",
+      "status": "not_evaluated",
+      "note": "ratings.load_total_kg"
+     }
+    ],
+    "matched": false,
+    "thumb": "/data/scavenger/thumbs/obj.motor.robot_vacuum_base.png"
+   },
+   {
+    "id": "obj.wheel.bicycle_wheel_622",
+    "name": "Bicycle front wheel, 622 mm rim (700C)",
+    "role": "idler_wheel",
+    "price_band": null,
+    "allowed_use": "light_structural",
+    "unknowns": [
+     "archetype_params.outer_diameter_mm",
+     "rolling resistance",
+     "wear life"
+    ],
+    "missing": [
+     "ratings.load_total_kg"
+    ],
+    "checks": [
+     {
+      "constraint": "payload_kg_min",
+      "status": "not_evaluated",
+      "note": "ratings.load_total_kg"
+     }
+    ],
+    "matched": false,
+    "thumb": "/data/scavenger/thumbs/obj.wheel.bicycle_wheel_622.png"
+   },
+   {
+    "id": "obj.wheel.inline_84mm",
+    "name": "Inline skate wheel, 84 mm",
+    "role": "drive_wheel",
+    "price_band": "under_10",
+    "allowed_use": "light_structural",
+    "unknowns": [
+     "grip on wet floor",
+     "wear life",
+     "torque the hub can take"
+    ],
+    "missing": [
+     "ratings.load_total_kg"
+    ],
+    "checks": [
+     {
+      "constraint": "payload_kg_min",
+      "status": "not_evaluated",
+      "note": "ratings.load_total_kg"
+     }
+    ],
+    "matched": false,
+    "thumb": "/data/scavenger/thumbs/obj.wheel.inline_84mm.png"
+   }
+  ]
+ },
+ "step4": {
+  "id": "obj.wheel.inline_84mm",
+  "name": "Inline skate wheel, 84 mm",
+  "values": [
+   {
+    "path": "archetype_params.outer_diameter_mm",
+    "value": 84.0,
+    "unit": "mm",
+    "basis": "manufacturer",
+    "source": "pololu.com"
+   },
+   {
+    "path": "archetype_params.width_mm",
+    "value": 24.0,
+    "unit": "mm",
+    "basis": "manufacturer",
+    "source": "pololu.com"
+   },
+   {
+    "path": "mass_g",
+    "value": 90.0,
+    "unit": "g",
+    "basis": "manufacturer",
+    "source": "pololu.com"
+   },
+   {
+    "path": "ports.seat_left.od_mm",
+    "value": 22.0,
+    "unit": "mm",
+    "basis": "manufacturer",
+    "source": "pololu.com"
+   },
+   {
+    "path": "ports.axle.axle_d_mm",
+    "value": 8.0,
+    "unit": "mm",
+    "basis": "manufacturer",
+    "source": "docs.rs-online.com"
+   },
+   {
+    "path": "ports.axle.hub_width_mm",
+    "value": null,
+    "unit": "mm",
+    "basis": null,
+    "source": null
+   }
+  ]
+ },
+ "today": {
+  "objects": 30,
+  "complete": 3,
+  "reviewed": 0,
+  "how": {
+   "objects": "catalog.json counts.objects",
+   "complete": "records with geometry.status built, at least one port, a role that passes, and an adapter with status ok in build-report.json",
+   "reviewed": "records whose review_status is not draft"
+  }
+ }
+}

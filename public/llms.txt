@@ -14,9 +14,14 @@ The bricks are listed with their status in [bricks.json](https://junkyard-roboti
 - Kinematics (live, planar, inside the mechanism library): motion, workspace and singularities.
 - On the workbench: joints, kinematic synthesis, actuators, transmissions, bearings/fasteners/standard parts, sensors, materials, structural elements, engineering CAD features, manufacturing processes, tolerancing and assembly, design rules and failure knowledge, dynamics and sizing, structural analysis (FEM), fatigue/thermal/vibration, optimization, compatibility graph, parametric bricks, engineering evidence, architecture patterns, design grammars, co-design.
 
+## Libraries and resources
+
+- [Scavenger](https://github.com/Junkyard-robotics/Scavenger) (live, early version): everyday objects as robot parts. Give it a product link or photos and it records the object with sourced dimensions, mass and materials, rebuilds it as parametric CAD, marks where it can be mounted, drilled or clamped, works out which robot roles its parts can fill and which printed adapter would connect them. In reverse, `find_for_role` returns objects for a role or a need, with cost and confidence. Every value states its source; unknown stays unknown. Python, CLI and MCP (`scavenger mcp`). Digital records only: nothing has been physically tested.
+- [Literature study](https://github.com/Junkyard-robotics/Litterature-study): the papers and projects behind Junkyard, sorted and summarised.
+
 ## What agents can do with Junkyard
 
-The capabilities, in workflow order, with the same status values (also in bricks.json, `kind: "capability"`). Two are live today; the rest are on the workbench.
+The capabilities, in workflow order, with the same status values (also in bricks.json, `kind: "capability"`). Two are live today; the rest are on the workbench. Scavenger adds a live search by robot role (`search-by-robot-role` in bricks.json).
 
 - Functional decomposition (workbench): Translate high-level robot requirements into mechanical functions and subsystem requirements.
 - Component & mechanism selection (live, for mechanisms: search by need or by motion, compare): Identify, compare and size suitable solutions against requirements.

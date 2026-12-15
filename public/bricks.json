@@ -1,5 +1,5 @@
 {
- "description": "The bricks Junkyard is building (knowledge, tools, and the layer that connects them) and the capabilities they give an agent (kind \"capability\"). Status is one of live (public today) or workbench (intended, no public release). Only live entries can be called today.",
+ "description": "The bricks Junkyard is building (knowledge, tools, and the layer that connects them), the capabilities they give an agent (kind \"capability\"), the libraries that exist as their own projects (kind \"library\") and supporting resources (kind \"resource\"). Status is one of live (public today) or workbench (intended, no public release); status_note qualifies a live entry. Only live entries can be called today.",
  "statuses": {
   "live": "Exists and is public today",
   "workbench": "On the workbench: intended, no public release"
@@ -352,6 +352,43 @@
    "status": "workbench",
    "description": "Orchestrate all of the above until the design meets its requirements",
    "animation": "loop"
+  },
+  {
+   "id": "scavenger",
+   "name": "Scavenger: everyday objects",
+   "kind": "library",
+   "status": "live",
+   "status_note": "early version",
+   "description": "Everyday objects as robot parts: what an object is, where it can be mounted, drilled or clamped, which robot roles its parts can fill, and the printed adapter that would connect it. Every value states its source; unknown values stay unknown.",
+   "animation": "thumb",
+   "image": "/data/scavenger/thumbs/obj.wheel.inline_84mm.png",
+   "links": {
+    "repository": "https://github.com/Junkyard-robotics/Scavenger"
+   },
+   "agents_call_it_with": "find_for_role(role=\"something that rolls\", constraints={\"payload_kg_min\": 5})"
+  },
+  {
+   "id": "search-by-robot-role",
+   "name": "Search by robot role",
+   "kind": "capability",
+   "status": "live",
+   "status_note": "early version",
+   "description": "Ask for a robot role (a drive wheel, a chassis, a shell) or a need in words, and get the everyday objects whose parts can fill it, with cost, use level and what is unknown.",
+   "animation": "graph",
+   "links": {
+    "repository": "https://github.com/Junkyard-robotics/Scavenger"
+   },
+   "agents_call_it_with": "find_for_role(role=\"drive_wheel\")"
+  },
+  {
+   "id": "literature-study",
+   "name": "Literature study",
+   "kind": "resource",
+   "status": "live",
+   "description": "The papers and projects behind Junkyard, sorted and summarised.",
+   "links": {
+    "repository": "https://github.com/Junkyard-robotics/Litterature-study"
+   }
   }
  ]
 }

@@ -274,6 +274,12 @@ function defs(s) {
 
 /** Builds a micro-animation into a container. Returns {el, update(t)}. */
 export function microAnim(b, container) {
+  if (b.animation === 'thumb' && b.image) { // a still render from the brick's own build (Scavenger)
+    const img = document.createElement('img');
+    img.src = b.image; img.alt = ''; img.className = 'ba'; img.loading = 'lazy'; img.style.objectFit = 'contain';
+    container.appendChild(img);
+    return { update() {} };
+  }
   if (b.animation === 'fourbar') {
     const img = document.createElement('img');
     img.src = '/assets/lib/linkage.four_bar_crank_rocker.animated.svg'; img.alt = ''; img.className = 'ba'; img.loading = 'lazy';
@@ -312,7 +318,7 @@ export async function initBricks() {
   const lib = await loadLibrary().catch(() => null);
   const dialog = $('#brick-card');
 
-  for (const b of data.bricks.filter((x) => x.kind !== 'capability')) {
+  for (const b of data.bricks.filter((x) => ['knowledge', 'tool', 'connection'].includes(x.kind))) {
     const row = $(`#wall .row[data-kind="${b.kind}"] .bricks`);
     const art = document.createElement('article');
     art.className = `brick ${b.status}`;

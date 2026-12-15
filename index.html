@@ -32,6 +32,7 @@
       <li><a href="#market">Why</a></li>
       <li><a href="#platform">Platform</a></li>
       <li><a href="#agents">Agents</a></li>
+      <li><a href="#scavenger">Scavenger</a></li>
       <li><a href="#dog">Flagship</a></li>
       <li><a href="#today">Today</a></li>
       <li><a href="/more.html">Find out more</a></li>
@@ -47,9 +48,10 @@
   <div class="hero-copy">
     <p class="eyebrow">Open engineering infrastructure for AI agents</p>
     <h1>Give AI agents the tools to engineer the physical world.</h1>
-    <p class="lede">We want to enable AI agents to design mechanically functional, manufacturable and physically validated machines.</p>
+    <p class="lede">We want to enable AI agents to design mechanically functional, manufacturable and physically validated machines, using what already exists first and making only what is missing.</p>
     <div class="ctas">
       <a class="btn primary" href="https://junkyard-robotics.github.io/Junkyard-library/">Explore the mechanism library</a>
+      <a class="btn" href="#scavenger">Meet Scavenger</a>
       <a class="btn" href="#dog">See the flagship</a>
       <a class="btn" href="https://github.com/Junkyard-robotics">Contribute on GitHub</a>
     </div>
@@ -70,6 +72,15 @@
       <p id="hero-desc" class="sr-only">A real video of a walking dog with orange pose keypoints. The keypoints lift off the frame and become the fitted kinematic skeleton, grey bars joined by gold bearings, which walks one gait cycle while its feet draw orange traces. The bars then fill out into a stylised robot dog, which becomes a futuristic robot dog with white panelled shells, black joint hubs with glowing orange rings, a segmented neck and tail and a visor head, walking with the real dog's gait.</p>
     </figcaption>
   </figure>
+  <nav class="strip" aria-label="Junkyard projects">
+    <ul>
+      <li><a href="https://github.com/Junkyard-robotics/Litterature-study"><b>Literature study</b><span>The papers and projects behind Junkyard, sorted and summarised.</span></a></li>
+      <li><a href="https://github.com/Junkyard-robotics/Scavenger"><b>Scavenger</b><span>Which everyday object can do this job?</span></a></li>
+      <li><a href="https://junkyard-robotics.github.io/Junkyard-library/"><b>Mechanism library</b><span>Which mechanism produces this motion?</span></a></li>
+      <li><a href="https://github.com/Junkyard-robotics/biomimicry"><b>Biomimicry</b><span>From a video of an animal to a kinematic model.</span></a></li>
+    </ul>
+    <p class="strip-next">Coming next: libraries for joints, actuators, transmissions, materials and structural elements.</p>
+  </nav>
 </section>
 
 <!-- 2 · THE WAVE IS ALREADY HERE (the only section where market names appear) ---->
@@ -141,6 +152,7 @@
         <div class="pillars">
           <div class="pillar" data-p="knowledge"><h3>Knowledge</h3><ul>
             <li><button type="button" class="pchip live" data-brick="mechanisms">mechanisms <b>Live</b></button></li>
+            <li><button type="button" class="pchip live" data-brick="scavenger">everyday objects <b>Live</b></button></li>
             <li><button type="button" class="pchip" data-brick="joints">joints</button></li>
             <li><button type="button" class="pchip" data-brick="actuators">actuators</button></li>
             <li><button type="button" class="pchip" data-brick="transmissions">transmissions</button></li>
@@ -149,6 +161,7 @@
             <li><button type="button" class="pchip" data-brick="manufacturing">manufacturing</button></li></ul></div>
           <div class="pillar" data-p="tools"><h3>Tools</h3><ul>
             <li><button type="button" class="pchip live" data-brick="kinematics">kinematics <b>Live</b></button></li>
+            <li><button type="button" class="pchip live" data-brick="search-by-robot-role">search by robot role <b>Live</b></button></li>
             <li><button type="button" class="pchip" data-brick="dynamics">dynamics &amp; sizing</button></li>
             <li><button type="button" class="pchip" data-brick="fem">FEM</button></li>
             <li><button type="button" class="pchip" data-brick="fatigue-thermal">fatigue</button></li>
@@ -230,7 +243,59 @@
   </div>
 </section>
 
-<!-- 5 · FLAGSHIP: FROM A VIDEO OF A DOG TO A ROBOT ------------------------>
+<!-- 5 · SCAVENGER (the only section where object and product names appear) ---->
+<section id="scavenger" class="band alt">
+  <div class="wrap">
+    <p class="kicker"><i class="dot"></i>Scavenger</p>
+    <h2 class="wide">Scavenger: everyday objects as robot parts</h2>
+    <p class="measure scav-lead">Scavenger is an open-source Junkyard library and engine that turns everyday objects into robot parts.</p>
+    <ol class="scav-steps" id="scav-steps">
+      <li class="scav-step" data-step="1">
+        <div class="scav-vis" id="scav-v1" aria-hidden="true">
+          <div class="scav-url"><i></i><span class="scav-typed" data-text=""></span></div>
+          <div class="scav-3d" data-host><img alt="" width="480" height="480" loading="lazy"><div class="labels" hidden></div></div>
+        </div>
+        <h3><span>1</span>Show it an object</h3>
+        <p>Give it a product link or a few photos and it identifies the object, pulls its published dimensions, weight and materials, rebuilds it as clean parametric CAD, and marks where it can be mounted, drilled or clamped.</p>
+      </li>
+      <li class="scav-step" data-step="2">
+        <div class="scav-vis" id="scav-v2" aria-hidden="true">
+          <div class="scav-3d wide" data-host><img alt="" width="480" height="480" loading="lazy"></div>
+          <p class="scav-key"><span><i class="k-obj"></i>object</span><span><i class="k-ad"></i>printed adapter</span><span><i class="k-rb"></i>robot side</span></p>
+        </div>
+        <h3><span>2</span>It finds what each part can become</h3>
+        <p>It then works out which robot roles each part can fill (a skate wheel as a drive wheel, an IKEA cart as a chassis, a bike helmet as a shell) and which small printed adapter would connect it.</p>
+      </li>
+      <li class="scav-step" data-step="3">
+        <div class="scav-vis" id="scav-v3" aria-hidden="true">
+          <div class="scav-ask"><span class="scav-typed" data-text=""></span></div>
+          <code class="scav-call"></code>
+          <ul class="scav-hits"></ul>
+        </div>
+        <h3><span>3</span>Or start from the need</h3>
+        <p>It also works in reverse: ask for "something that rolls and carries 5 kg" and it returns matching objects with cost and confidence.</p>
+      </li>
+      <li class="scav-step" data-step="4">
+        <div class="scav-vis" id="scav-v4" aria-hidden="true">
+          <p class="scav-rec-name"></p>
+          <ul class="scav-rec"></ul>
+        </div>
+        <h3><span>4</span>Nothing is guessed</h3>
+        <p>Every value states where it came from, and anything unknown stays marked unknown.</p>
+      </li>
+    </ol>
+    <p class="scav-close">The library is queryable by AI agents, so a robot design can use existing hardware and repurposed objects first and print only what is missing.</p>
+    <p class="scav-note">Records are digital. Check fit and strength on your own unit before relying on them.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://github.com/Junkyard-robotics/Scavenger">Open Scavenger on GitHub</a>
+      <a class="btn" href="https://github.com/Junkyard-robotics/Scavenger/blob/main/docs/contributing-an-object.md">Add an object</a>
+      <a class="btn" href="https://github.com/Junkyard-robotics/Scavenger/blob/main/docs/agents.md">Use it with an agent</a>
+    </div>
+    <p class="sr-only">Four illustrations from Scavenger's own renders: a product link becomes a 3D model of an inline skate wheel with its two bearing seats and axle marked; the wheel moves onto a motor shaft and a printed hub appears in amber between them; a request for something that rolls and carries 5 kg returns a trolley's casters, while other wheels are listed as not evaluated because their load is not published; the wheel's record lists each value with its source, and the hub width as unknown.</p>
+  </div>
+</section>
+
+<!-- 6 · FLAGSHIP: FROM A VIDEO OF A DOG TO A ROBOT ------------------------>
 <section id="dog" class="band dog">
   <span id="showcase" class="alias" aria-hidden="true"></span>
   <div class="wrap">
@@ -275,7 +340,7 @@
   </div>
 </section>
 
-<!-- 6 · WHAT EXISTS TODAY ------------------------------------------------->
+<!-- 7 · WHAT EXISTS TODAY ------------------------------------------------->
 <section id="today" class="band alt">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>What exists today</p>
@@ -337,13 +402,28 @@
         <p class="modes-src">From the <a href="https://github.com/Junkyard-robotics/biomimicry#capture-modes">biomimicry README</a>.</p>
         <a class="link" href="https://junkyard-robotics.github.io/biomimicry/">Open the showcase →</a>
       </article>
+      <article class="card" id="scav-today">
+        <header><h3>Scavenger</h3><span class="chip live">Live · early version</span></header>
+        <div class="stats">
+          <div class="stat"><b data-scav="objects">–</b><span>objects recorded</span></div>
+          <div class="stat"><b data-scav="complete">–</b><span>with a complete 3D view, mounting points, roles and adapter</span></div>
+        </div>
+        <p class="reviewed"><b><span data-scav="reviewed">–</span> of <span data-scav="objects">–</span></b> records reviewed by a person.</p>
+        <h4>What works</h4>
+        <ul class="bullets"><li>Search by robot role</li><li>Draft record from a product link</li><li>Access for agents: MCP, CLI, Python</li></ul>
+        <h4>Not yet</h4>
+        <ul class="bullets"><li>Adapters beyond a few connections</li><li>Shells from photos</li><li>Any physical test</li></ul>
+        <p class="limits">No object has been physically tested. Stiffness, joint play, fatigue and dynamic loads are not evaluated.</p>
+        <p class="modes-src" id="scav-src"></p>
+        <a class="link" href="https://github.com/Junkyard-robotics/Scavenger">Open the repository →</a>
+      </article>
     </div>
     <h3 class="carousel-title">From the library <small>animated from its own computed kinematics</small></h3>
     <div class="carousel" id="carousel"></div>
   </div>
 </section>
 
-<!-- 7 · PRINCIPLES -------------------------------------------------------->
+<!-- 8 · PRINCIPLES -------------------------------------------------------->
 <section id="principles" class="band">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>Principles</p>
@@ -387,6 +467,7 @@
         <li><a href="/">Home</a> · <a href="/more.html">How agents can design physical systems that work</a></li>
         <li><a href="https://junkyard-robotics.github.io/Junkyard-library/">Mechanism library</a> · <a href="https://github.com/Junkyard-robotics/Junkyard-library">repo</a></li>
         <li><a href="https://junkyard-robotics.github.io/biomimicry/">Biomimicry showcase</a> · <a href="https://github.com/Junkyard-robotics/biomimicry">repo</a></li>
+        <li><a href="https://github.com/Junkyard-robotics/Scavenger">Scavenger</a> · <a href="https://github.com/Junkyard-robotics/Litterature-study">Literature study</a></li>
         <li><a href="https://github.com/Junkyard-robotics/Junkyard-library/discussions">Discussions</a> · <a href="https://github.com/Junkyard-robotics/Junkyard-library/issues">Issues</a></li>
         <li><a href="/llms.txt">llms.txt</a> · <a href="/bricks.json">bricks.json</a></li>
       </ul>

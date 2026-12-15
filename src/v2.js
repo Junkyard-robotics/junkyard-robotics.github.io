@@ -396,7 +396,7 @@ const STEPS = [
 
 export async function initCapabilities() {
   const data = await loadBricks();
-  const caps = data.bricks.filter((b) => b.kind === 'capability').sort((a, b) => a.order - b.order);
+  const caps = data.bricks.filter((b) => b.kind === 'capability' && b.order != null).sort((a, b) => a.order - b.order);
   const byId = Object.fromEntries(caps.map((c) => [c.id, c]));
   const grid = $('#cap-grid'), mini = $('#walk-mini');
   const chip = (c) => (c.status === 'live' ? `<span class="chip live">Live${c.live_scope ? ` · ${esc(c.live_scope)}` : ''}</span>` : '<span class="chip workbench">On the workbench</span>');
