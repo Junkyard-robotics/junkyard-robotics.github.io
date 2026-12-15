@@ -197,18 +197,13 @@
 <section id="agents" class="band">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>What agents can do with Junkyard</p>
-    <h2>Integrate once. Use it from any agent.</h2>
-    <p class="measure">SDK, CLI, API, MCP and agent skills expose the same capabilities; none carries its own engineering logic.</p>
-    <figure class="pathway" aria-describedby="path-desc">
-      <span class="chip live fig-chip">Live (mechanism library)</span>
-      <svg viewBox="0 0 960 260" id="path-svg" aria-hidden="true"></svg>
-      <p id="path-desc" class="sr-only">A request packet travels from your agent through one of five doors (Python, CLI, MCP server, static JSON and llms.txt) to one core, lights up the matching brick, and returns as a typed result with values, units, assumptions and evidence. Ghosted doors behind stand for the other bricks, which will follow the same pattern.</p>
-    </figure>
+    <h2>Ask for a motion. Get a mechanism.</h2>
+    <p class="measure">Connect through Python, the command line, an MCP server or plain files. One library behind all of them.</p>
     <figure class="demo" id="demo" aria-describedby="demo-desc">
       <div class="demo-chat">
         <span class="who">You</span>
         <div class="bubble big stack"><span class="ghost" aria-hidden="true">Convert continuous rotation into intermittent motion.</span><span class="type" id="demo-need" data-text="Convert continuous rotation into intermittent motion."></span></div>
-        <p class="foot">The agent didn't need to know the name ‘Geneva mechanism’. It searched by what it needed.</p>
+        <p class="foot">The agent described what it needed. It didn't have to know the name “Geneva drive”.</p>
         <button type="button" class="btn small" id="demo-replay">Replay</button>
       </div>
       <div class="demo-term">
@@ -233,14 +228,19 @@
         <div class="param-side">
           <label for="param-range">Crank length <output id="param-val">27.5 mm</output></label>
           <input type="range" id="param-range" min="0" max="15" step="0.01" value="7.5">
-          <dl class="param-out"><dt>Rocker swing</dt><dd id="param-swing">–</dd><dt>Gates</dt><dd id="param-gates">–</dd></dl>
+          <dl class="param-out"><dt>Rocker swing</dt><dd id="param-swing">–</dd><dt>Checks</dt><dd id="param-gates">–</dd></dl>
           <p class="param-note">Computed by the Junkyard kinematics core: <code id="param-call"></code> at <span id="param-n">16</span> crank lengths, interpolated between them. <span id="param-from"></span></p>
         </div>
       </div>
       <p id="param-desc" class="sr-only">An interactive four-bar linkage. A slider sets the crank length; the linkage animates and its coupler point draws a closed curve that changes shape as the crank gets longer. The rocker's swing angle is shown.</p>
     </figure>
+    <figure class="pathway" aria-describedby="path-desc">
+      <span class="chip live fig-chip">Live (mechanism library)</span>
+      <svg viewBox="0 0 960 260" id="path-svg" aria-hidden="true"></svg>
+      <p id="path-desc" class="sr-only">A request travels from your agent through one of five ways to connect (Python, CLI, MCP server, static JSON and llms.txt) to one core, lights up the matching library, and returns as a structured answer with values, units, assumptions and evidence. Ghosted boxes behind stand for the other libraries and tools, which will follow the same pattern.</p>
+    </figure>
     <p class="authority">“A model should be able to propose a candidate; engineering tools must evaluate it.”</p>
-    <div class="ctas more-cta"><a class="btn primary" href="/more.html#capabilities">Find out more about the bricks →</a></div>
+    <div class="ctas more-cta"><a class="btn primary" href="/more.html#capabilities">See how it works in detail →</a></div>
   </div>
 </section>
 

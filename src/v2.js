@@ -716,7 +716,7 @@ export async function initParam() {
     const swing = lerp(r.a.rocker_max_deg - r.a.rocker_min_deg, r.b.rocker_max_deg - r.b.rocker_min_deg, r.k);
     $('#param-swing').textContent = `${swing.toFixed(1)}°`;
     const ok = r.a.passed && r.b.passed;
-    $('#param-gates').textContent = ok ? 'all passed at the neighbouring solved values' : 'a gate fails here';
+    $('#param-gates').textContent = ok ? 'all passed at the neighbouring solved values' : 'a check fails here';
     range.setAttribute('aria-valuetext', `crank ${r.crank.toFixed(1)} millimetres, rocker swing ${swing.toFixed(1)} degrees`);
     const cv = r.a.coupler_curve.map((q, j) => lerpPt(q, r.b.coupler_curve[j] || q, r.k));
     curve.setAttribute('d', cv.map((q, j) => `${j ? 'L' : 'M'}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join('') + 'Z');

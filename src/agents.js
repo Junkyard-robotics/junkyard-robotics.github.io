@@ -9,10 +9,10 @@ export function initPathway() {
   const txt = (x, y, t, cls = 'p-txt', anchor = 'middle') => { const e = svg('text', { x, y, class: cls, 'text-anchor': anchor }, s); e.textContent = t; return e; };
   // agent
   box(20, 80, 130, 70); txt(85, 112, 'Your agent'); txt(85, 132, 'any LLM or tool', 'p-small');
-  // doors: ghosted copies behind for other bricks, then the five real ones
+  // ways to connect: ghosted copies behind for the other libraries and tools, then the five real ones
   for (let k = 3; k >= 1; k--) box(230 + k * 8, 18 - k * 6, 160, 200, 'p-ghost', 14);
   box(230, 18, 160, 200, 'p-box', 14);
-  txt(310, 40, 'Doors', 'p-small');
+  txt(310, 40, 'Ways to connect', 'p-small');
   const doorNames = ['Python', 'CLI', 'MCP server', 'static JSON', 'llms.txt'];
   const doors = doorNames.map((n, i) => { const r = box(246, 50 + i * 32, 128, 26, 'p-door', 7); txt(310, 68 + i * 32, n, 'p-mono'); return r; });
   // core
@@ -20,14 +20,15 @@ export function initPathway() {
   // bricks
   const bricks = [];
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) bricks.push(svg('rect', { x: 680 + c * 66, y: 40 + r * 52, width: 58, height: 42, rx: 6, class: 'p-brick' }, s));
-  txt(810, 30, 'Bricks', 'p-small');
-  const lbl = svg('text', { x: 680, y: 22, class: 'p-small' }, s);
+  // the group's name on the left, the lit library's name on the right, so they never overlap
+  txt(680, 30, 'Libraries and tools', 'p-small', 'start');
+  const lbl = svg('text', { x: 938, y: 30, class: 'p-small', 'text-anchor': 'end' }, s);
   // wires
   svg('path', { d: 'M150 115 H230', class: 'p-line' }, s);
   svg('path', { d: 'M390 115 H470', class: 'p-line' }, s);
   svg('path', { d: 'M600 115 H672', class: 'p-line' }, s);
   svg('path', { d: 'M810 200 V236 H85 V156', class: 'p-ret' }, s);
-  txt(450, 252, 'typed result: values, units, assumptions, evidence', 'p-mono');
+  txt(450, 252, 'structured answer: values, units, assumptions, evidence', 'p-mono');
   const packet = svg('circle', { r: 8, class: 'p-packet' }, s);
   const card = svg('g', { opacity: 0 }, s); svg('rect', { x: -26, y: -16, width: 52, height: 32, rx: 5, fill: '#fff', stroke: '#F39A33', 'stroke-width': 2 }, card);
   svg('line', { x1: -16, x2: 16, y1: -5, y2: -5, stroke: '#1F2023', 'stroke-width': 2 }, card); svg('line', { x1: -16, x2: 6, y1: 5, y2: 5, stroke: '#6B6D70', 'stroke-width': 2 }, card);
@@ -81,6 +82,7 @@ export async function initDemo() {
     <div class="plate">${plate ? `<img src="/${plate}" alt="${esc(top.canonical_name)}: computed motion" width="120" height="120">` : ''}</div>
     <div>
       <span class="rank">#1 · match ${esc(top.match)} (${top.match_percent}%)</span>
+      <small class="match-note">Match: how closely this mechanism fits the request.</small>
       <h3>${esc(top.canonical_name)}</h3>
       <p class="why">${esc(top.summary)}<br><small>${esc(human(top.input_motion))} → ${esc(human(top.output_motion))}</small></p>
       ${more ? `<details class="demo-more"><summary>Other results (${alts.length + other.length})</summary>
