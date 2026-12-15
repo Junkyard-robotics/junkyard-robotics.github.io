@@ -188,4 +188,15 @@ export function initNav() {
   const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a === map.get(e.target.id))); }), { rootMargin: '-45% 0px -50% 0px' });
   for (const id of map.keys()) { const el = document.getElementById(id); if (el) io.observe(el); }
+
+  // phones: the section links open from a menu button next to GitHub
+  const bar = $('#nav'), btn = $('.nav-menu', bar);
+  if (!btn) return;
+  const set = (open) => { bar.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+  const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+  btn.addEventListener('click', () => set(!isOpen()));
+  links.forEach((a) => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (isOpen() && !bar.contains(e.target)) set(false); });
+  matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) set(false); });
 }

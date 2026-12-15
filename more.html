@@ -27,7 +27,9 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1A1A1A"/><circle cx="12" cy="12" r="6.2" fill="#D4A72C"/><circle cx="12" cy="12" r="2" fill="#1A1A1A"/></svg>
     Junkyard
   </a>
-  <nav aria-label="Sections">
+  <!-- before the links so Tab goes from the button into the open menu; shown after GitHub -->
+  <button type="button" class="nav-menu" aria-expanded="false" aria-controls="nav-sections"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Menu</button>
+  <nav aria-label="Sections" id="nav-sections">
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="#composition">Composition</a></li>

@@ -39,7 +39,20 @@ p { margin: 0 0 1em; }
 .nav nav a { text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: 15px; color: var(--muted); }
 .nav nav a:hover, .nav nav a.on { color: var(--ink); background: var(--bg-alt); }
 .nav-gh { margin-left: auto; font-size: 15px; text-decoration: none; border: 1px solid var(--ink); padding: 6px 14px; border-radius: 99px; }
-@media (max-width: 900px) { .nav nav { display: none; } }
+.nav-menu { display: none; }
+@media (max-width: 900px) {
+  .nav { gap: 10px; }
+  .nav nav { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--grid);
+    padding: 8px clamp(16px, 4vw, 48px) 14px; box-shadow: 0 16px 28px -18px #0004; }
+  .nav.open nav { display: block; }
+  .nav.open nav ul { flex-direction: column; gap: 2px; }
+  .nav.open nav a { display: flex; align-items: center; min-height: 44px; font-size: 17px; color: var(--ink); }
+  .nav-gh, .nav-menu { min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-gh { order: 2; } .nav-menu { order: 3; }
+  .nav-menu { gap: 8px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--ink); background: transparent; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+  .nav-menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .nav-menu[aria-expanded='true'] { background: var(--ink); color: var(--bg); }
+}
 
 /* ---------- shared ---------- */
 .band { padding: clamp(72px, 10vw, 140px) 0; position: relative; }
