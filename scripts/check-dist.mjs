@@ -30,7 +30,7 @@ for await (const f of walk(DIST)) {
 const html = await readFile(join(DIST, 'index.html'), 'utf8');
 const more = await readFile(join(DIST, 'more.html'), 'utf8');
 const order = (page) => [...page.matchAll(/<section id="([a-z]+)"/g)].map((m) => m[1]).join();
-const want = { index: 'top,market,platform,agents,scavenger,dog,today,principles', more: 'why,composition,codesign,capabilities,bricks,loop' };
+const want = { index: 'top,market,platform,agents,scavenger,dog,today,principles', more: 'why,composition,codesign,capabilities,bricks,loop,evidence' };
 if (order(html) !== want.index) { console.error(`index.html section order: ${order(html)}`); bad++; }
 if (order(more) !== want.more) { console.error(`more.html section order: ${order(more)}`); bad++; }
 if (!/Illustrative walkthrough — how an agent would use Junkyard\. Not real output\./.test(more)) { console.error('more.html: missing walkthrough badge'); bad++; }

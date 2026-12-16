@@ -158,11 +158,15 @@ export async function initToday() {
     const step = (now) => { const u = clamp((now - t0) / 1400); b.textContent = Math.round(to * ease(u)); if (u < 1) requestAnimationFrame(step); };
     if (!reduced) requestAnimationFrame(step);
   });
-  once($('.stats'), countUp, 0.5);
+  // the home page has the figures and the carousel, more.html#evidence the figures and the benchmark:
+  // each part runs only if its element is on the page
+  const statsEl = $('.stats');
+  if (statsEl) once(statsEl, countUp, 0.5);
   const bench = $('#bench');
-  if (reduced) bench.classList.add('show'); else once(bench, () => bench.classList.add('show'), 0.5);
+  if (bench) { if (reduced) bench.classList.add('show'); else once(bench, () => bench.classList.add('show'), 0.5); }
 
   const car = $('#carousel');
+  if (!car) return;
   for (const m of lib?.featured ?? []) {
     const a = document.createElement('a');
     a.className = 'mech'; a.href = m.page;

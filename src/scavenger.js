@@ -20,7 +20,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 export async function initScavengerToday() {
   const d = await load();
   for (const el of $$('[data-scav]')) el.textContent = d.today[el.dataset.scav];
-  $('#scav-src').innerHTML = `Counted from Scavenger's build output at <a href="${d.source.repository}/commit/${d.source.commit}"><code>${d.source.commit}</code></a>, catalog <code>${d.source.catalog_hash.slice(7, 19)}</code>.`;
+  const src = $('#scav-src'); // on more.html#evidence
+  if (src) src.innerHTML = `Counted from Scavenger's build output at <a href="${d.source.repository}/commit/${d.source.commit}"><code>${d.source.commit}</code></a>, catalog <code>${d.source.catalog_hash.slice(7, 19)}</code>.`;
 }
 
 // ---------- #scavenger ----------

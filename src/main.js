@@ -26,10 +26,10 @@ safe('realbrick', initRealBrick, '#realbrick');
 safe('pathway', initPathway, '#path-svg');
 safe('demo', initDemo, '#demo');
 safe('scavenger', initScavenger, '#scavenger');
-safe('scavenger-today', initScavengerToday, '#scav-today');
+safe('scavenger-today', initScavengerToday, '[data-scav], #scav-src');
 safe('param', initParam, '#param');
 safe('loop', initLoop, '#loop-svg');
-safe('today', initToday, '#today');
+safe('today', initToday, '#today, #evidence');
 safe('principles', initPrinciples, '.principles');
 
 // Three.js and the 3D dog load only when the test-project section comes near the viewport.

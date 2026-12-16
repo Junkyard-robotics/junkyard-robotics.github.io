@@ -342,62 +342,23 @@
 <section id="today" class="band alt">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>What exists today</p>
-    <h2>Proof, not promises.</h2>
+    <h2>What works today, and what doesn't yet.</h2>
     <div class="today-grid">
       <article class="card">
         <header><h3>Mechanism library</h3><span class="chip live">Live</span></header>
         <div class="stats">
-          <div class="stat"><b data-count="ready">156</b><span>mechanisms that pass every build gate</span></div>
+          <div class="stat"><b data-count="ready">156</b><span>mechanisms</span></div>
           <div class="stat"><b data-count="families_with_mechanisms">13</b><span>families</span></div>
-          <div class="stat"><b data-count="compliant">28</b><span>compliant mechanisms</span></div>
+          <div class="stat"><b>86.4%</b><span>right mechanism in the top 3, over 162 test questions</span></div>
         </div>
-        <details class="gates" id="gates">
-          <summary>What the build gates are <small>all blocking: a mechanism that fails one is not published</small></summary>
-          <ul id="gate-list">
-            <li><code>mobility</code> the joints leave exactly the declared degrees of freedom, on every frame</li>
-            <li><code>closure</code> every loop closes: the largest joint error stays below a tolerance set by the mechanism's size</li>
-            <li><code>continuity</code> no sudden change of direction between frames (a sign of a jump to another assembly)</li>
-            <li><code>cycle</code> the cycle closes: after one input cycle every body looks as it did at the start</li>
-            <li><code>closed_form</code> computed values match the textbook formulas declared in the record, and exact ratios</li>
-            <li><code>frame</code> nothing flies off: the swept motion stays in the plate frame</li>
-            <li><code>contact</code> cam followers touch the synthesised cam profile on every frame</li>
-            <li><code>text</code> the written description has every section, no banned words and no source information</li>
-          </ul>
-          <p class="gates-src">Defined in <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/kin/gates.py"><code>src/junkyard/kin/gates.py</code></a> and, for <code>text</code>, <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/build/mechanism.py"><code>build/mechanism.py</code></a>.</p>
-        </details>
-        <p class="reviewed"><b>0 of <span data-count="ready">156</span></b> have been human-reviewed so far. Every published record says <code>review_status: unreviewed</code>.</p>
-        <div class="bench" id="bench">
-          <p><b>Need-to-mechanism benchmark.</b> Given a description of a need, does search return the expected mechanism? 162 held-out questions, written separately from the search and never used to tune it: where the expected mechanism ranks.</p>
-          <!-- Benchmark values: strategy repository baseline, 13 Dec 2026 (the library does not publish its benchmark report as static JSON). -->
-          <div class="bar"><span>1st</span><i style="--v:67.3"></i><b>67.3%</b></div>
-          <div class="bar"><span>top 3</span><i style="--v:86.4"></i><b>86.4%</b></div>
-          <div class="bar"><span>top 10</span><i style="--v:94.4"></i><b>94.4%</b></div>
-          <p class="bench-links"><a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/benchmarks/need_to_mechanism_held_out.yaml">Questions</a> · <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/benchmark.py">Scoring script</a> · Baselines to come.</p>
-        </div>
-        <dl class="facts">
-          <dt>Interfaces</dt><dd>Python · CLI · MCP server · static JSON · <code>llms.txt</code></dd>
-          <dt>Kinematics core</dt><dd>planar constraint solver, gear trains, cams, clutches and ratchets, belts, flexure hinges and elastic beams</dd>
-          <dt>Honest limits</dt><dd>Computed kinematics only: no strength, fit or manufacturing verification yet. Planar today.</dd>
-        </dl>
+        <p class="works"><b>Works</b> Search by need, compute planar motion.</p>
+        <p class="notyet"><b>Not yet</b> Strength, fit and manufacturing checks. <span class="reviewed"><b>0 of <span data-count="ready">156</span></b> reviewed by a person.</span></p>
         <a class="link" href="https://junkyard-robotics.github.io/Junkyard-library/">Open the library →</a>
       </article>
       <article class="card">
-        <header><h3>Biomimicry</h3><span class="chip live">Live · flagship</span></header>
-        <ul class="bullets">
-          <li>Media-to-kinematics, steps 1–3</li>
-          <li>Fitted skeleton and motion, a kinematic graph with confidence and provenance, and MJCF/URDF export</li>
-        </ul>
-        <div class="bio-split">
-          <div class="bio-group"><h4>On synthetic test projects <span class="chip live">Live</span></h4><p>Six projects (two subjects, three capture modes each) pass all blocking gates.</p></div>
-          <div class="bio-group real"><h4>On real footage <span class="chip progress">In progress</span></h4><p>The filmed dog: one complete gait cycle so far; new footage is needed.</p></div>
-        </div>
-        <h4 class="modes-title">Three capture modes</h4>
-        <ol class="modes">
-          <li><svg viewBox="0 0 80 48" aria-hidden="true"><rect x="6" y="14" width="22" height="16" rx="3"/><path d="M28 18 L36 14 V30 L28 26Z"/><path class="ray" d="M38 22 H72"/><circle class="subj" cx="66" cy="22" r="7"/></svg><b>A · one side view</b><span>Sagittal motion; depth from the template, tagged <code>synthetic</code>.</span></li>
-          <li><svg viewBox="0 0 80 48" aria-hidden="true"><circle class="subj" cx="40" cy="24" r="7"/><rect x="2" y="6" width="14" height="10" rx="2"/><rect x="64" y="6" width="14" height="10" rx="2"/><rect x="33" y="36" width="14" height="10" rx="2"/><path class="ray" d="M14 13 L34 21 M66 13 L46 21 M40 36 V31"/><path class="sync" d="M9 4 H71"/></svg><b>B · several synchronised, calibrated views</b><span>3D per frame.</span></li>
-          <li><svg viewBox="0 0 80 48" aria-hidden="true"><circle class="subj" cx="40" cy="24" r="7"/><rect x="4" y="30" width="14" height="10" rx="2" transform="rotate(-12 11 35)"/><rect x="60" y="4" width="14" height="10" rx="2" transform="rotate(18 67 9)"/><path class="ray q" d="M17 32 L33 27 M61 13 L46 20"/><text x="8" y="14">?</text><text x="66" y="44">?</text></svg><b>C · several separate views, cameras unknown</b><span>Including AI-generated views. One shared 3D cycle; cameras and phase solved together.</span></li>
-        </ol>
-        <p class="modes-src">From the <a href="https://github.com/Junkyard-robotics/biomimicry#capture-modes">biomimicry README</a>.</p>
+        <header><h3>Biomimicry</h3><span class="chip live">Live</span></header>
+        <p class="works"><b>Works</b> Video to moving skeleton and mechanical model, with robot-simulator export (MJCF/URDF).</p>
+        <p class="notyet"><b>Not yet</b> Real footage is in progress: one complete walking cycle so far.</p>
         <a class="link" href="https://junkyard-robotics.github.io/biomimicry/">Open the showcase →</a>
       </article>
       <article class="card" id="scav-today">
@@ -406,16 +367,12 @@
           <div class="stat"><b data-scav="objects">–</b><span>objects recorded</span></div>
           <div class="stat"><b data-scav="complete">–</b><span>with a complete 3D view, mounting points, roles and adapter</span></div>
         </div>
-        <p class="reviewed"><b><span data-scav="reviewed">–</span> of <span data-scav="objects">–</span></b> records reviewed by a person.</p>
-        <h4>What works</h4>
-        <ul class="bullets"><li>Search by robot role</li><li>Draft record from a product link</li><li>Access for agents: MCP, CLI, Python</li></ul>
-        <h4>Not yet</h4>
-        <ul class="bullets"><li>Adapters beyond a few connections</li><li>Shells from photos</li><li>Any physical test</li></ul>
-        <p class="limits">No object has been physically tested. Stiffness, joint play, fatigue and dynamic loads are not evaluated.</p>
-        <p class="modes-src" id="scav-src"></p>
+        <p class="works"><b>Works</b> Search by robot role, draft a record from a product link.</p>
+        <p class="notyet"><b>Not yet</b> Physical tests, shells from photos, most adapters. <span class="reviewed"><b><span data-scav="reviewed">–</span> of <span data-scav="objects">–</span></b> records reviewed by a person.</span></p>
         <a class="link" href="https://github.com/Junkyard-robotics/Scavenger">Open the repository →</a>
       </article>
     </div>
+    <p class="evidence-link"><a class="link" href="/more.html#evidence">See the evidence in detail →</a></p>
     <h3 class="carousel-title">From the library <small>animated from its own computed kinematics</small></h3>
     <div class="carousel" id="carousel"></div>
   </div>
@@ -427,8 +384,8 @@
     <p class="kicker"><i class="dot"></i>Principles</p>
     <h2>How we work, and what we don't claim.</h2>
     <ul class="principles">
-      <li><span class="icon i-agent" aria-hidden="true"></span><h3>Agent-first.</h3><p>“Each core capability must expose documented machine-readable inputs, outputs, errors, assumptions, evidence and versioning; an external agent should be able to invoke it without the Junkyard UI.”</p></li>
-      <li><span class="icon i-compute" aria-hidden="true"></span><h3>Computation decides.</h3><p>“The authority for numerical constraints should remain with validated computation and physical measurements.”</p></li>
+      <li><span class="icon i-agent" aria-hidden="true"></span><h3>Agent-first.</h3><p>Every tool documents its inputs, outputs, errors, assumptions and evidence, so an agent can use it without our website.</p></li>
+      <li><span class="icon i-compute" aria-hidden="true"></span><h3>Computation decides.</h3><p>Numbers come from calculation and measurement, not from a model's opinion.</p></li>
       <li><span class="icon i-honest" aria-hidden="true"></span><h3>Honest about evidence.</h3><p>Conceptual, kinematic-only, simulated and physically tested results are reported separately. <strong>No physical validation exists yet.</strong></p></li>
       <li><span class="icon i-open" aria-hidden="true"></span><h3>Open.</h3><p>Code is Apache-2.0; data and documentation are CC BY 4.0.</p></li>
     </ul>
