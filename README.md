@@ -20,7 +20,8 @@ npm run preview
 | `public/data/library.json`, `public/assets/lib/*.svg` | The mechanism library's published static files (`catalog.json`, `api/v1/mechanisms/{id}.json`, animated plates) | Automatic at every build (`scripts/fetch-data.mjs`); the committed snapshot is kept if the fetch fails |
 | `public/data/dog-a.json` | The filmed dog in the biomimicry showcase: kinematic graph, fitted motion, gait and video keypoints | `npm run bake-dog` |
 | `public/assets/dog/dog-a-side.mp4` | The showcase's clip of the filmed dog | copy from `biomimicry/dog-a/media/side_right.mp4` |
-| `public/data/agent-demo.json` | The library's real answer to the demo query (`search_mechanisms`) | `scripts/record-agent-demo.sh /path/to/Junkyard-library` |
+| `public/data/workflow-turntable.json` | The worked example: every call and answer, recorded through the library's MCP server | `uv run --project /path/to/Junkyard-library python scripts/record-workflow.py /path/to/Junkyard-library` |
+| `public/data/evidence.json` | Record quality counts and the search baselines (random, BM25 keyword search, Junkyard search) on the held-out questions | `uv run --project /path/to/Junkyard-library python scripts/bake-evidence.py /path/to/Junkyard-library` |
 | `public/bricks.json` | The brick wall, for people and agents alike | edit by hand |
 | `public/llms.txt` | Plain-text description for agents | edit by hand |
 

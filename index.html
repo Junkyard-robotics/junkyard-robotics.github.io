@@ -86,51 +86,58 @@
 <!-- 2 · WORKED EXAMPLE: WHAT AN AGENT CAN DO WITH JUNKYARD TODAY -------->
 <section id="agents" class="band">
   <div class="wrap">
-    <p class="kicker"><i class="dot"></i>What agents can do with Junkyard</p>
-    <h2>Ask for a motion. Get a mechanism.</h2>
-    <p class="measure">Connect through Python, the command line, an MCP server or plain files. One library behind all of them.</p>
-    <figure class="demo" id="demo" aria-describedby="demo-desc">
-      <div class="demo-chat">
-        <span class="who">You</span>
-        <div class="bubble big stack"><span class="ghost" aria-hidden="true">Convert continuous rotation into intermittent motion.</span><span class="type" id="demo-need" data-text="Convert continuous rotation into intermittent motion."></span></div>
-        <p class="foot">The agent described what it needed. It didn't have to know the name “Geneva drive”.</p>
-        <button type="button" class="btn small" id="demo-replay">Replay</button>
+    <p class="kicker"><i class="dot"></i>Worked example</p>
+    <h2>What can an AI agent do with Junkyard today?</h2>
+    <p class="measure">One real request, from the need to a computed answer. The tool calls and results are recorded from the library. The explanations between them are ours.</p>
+    <!-- WORKED-EXAMPLE: written at build time from public/data/workflow-turntable.json (scripts/workflow-html.mjs) -->
+
+    <div class="try" id="try">
+      <h3>Try it yourself</h3>
+      <div class="route">
+        <h4>Route 1. No install, about a minute.</h4>
+        <p>Give your agent this prompt:</p>
+        <div class="copybox"><pre><code id="try-prompt">Read https://junkyard-robotics.github.io/Junkyard-library/llms.txt
+I need to index a turntable through six stations. The motor turns continuously.
+The table must start and stop gently, stay locked between moves, and stand still
+for at least 60% of each motor turn. Compare the best candidates using their JSON
+records. Say what is computed, what is only described, and what is not checked.</code></pre><button type="button" class="btn small copy" data-copy="try-prompt">Copy</button></div>
+        <p class="wx-small">Works with agents that can open web pages. It reads published records, but cannot compute new values.</p>
       </div>
-      <div class="demo-term">
-        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>junkyard · MCP</span></div>
-        <pre class="term stack"><code class="ghost" id="demo-cmd-size" aria-hidden="true"></code><code id="demo-cmd"></code></pre>
-        <div class="tabs" role="tablist" aria-label="How to read the answer" id="demo-tabs">
-          <button type="button" role="tab" aria-selected="true" aria-controls="demo-result" id="tab-card">Result</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="demo-raw" id="tab-raw" tabindex="-1">Raw result</button>
-        </div>
-        <div class="demo-panels">
-          <div class="result" id="demo-result" role="tabpanel" aria-labelledby="tab-card"></div>
-          <div class="raw" id="demo-raw" role="tabpanel" aria-labelledby="tab-raw" hidden><p class="raw-note">The exact JSON the agent receives, from a real call.</p><pre tabindex="0"><code id="demo-raw-code"></code></pre></div>
-        </div>
+      <!-- Route 2 stays behind "For developers" until the library's first-run fix
+           (Junkyard-library fix/first-run: first search 0.9 s on a clean clone) is on its main branch. -->
+      <div class="route">
+        <details>
+          <summary>For developers: Route 2. Run it locally.</summary>
+          <p>The first run builds the whole library and can take more than 25 minutes.</p>
+          <p>Clone and install:</p>
+          <pre><code>git clone https://github.com/Junkyard-robotics/Junkyard-library
+cd Junkyard-library && uv sync</code></pre>
+          <p>Connect the MCP server to your agent (stdio):</p>
+          <pre><code>{
+  "mcpServers": {
+    "junkyard": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/Junkyard-library", "junkyard", "mcp"]
+    }
+  }
+}</code></pre>
+          <p>Then paste the same request. Commands from the library's <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/docs/agents.md">docs/agents.md</a>.</p>
+        </details>
       </div>
-      <p id="demo-desc" class="sr-only">A chat bubble types a need: convert continuous rotation into intermittent motion. A terminal types the matching call to the library's MCP tool search_mechanisms. A ranked result card slides in with the library's real answer.</p>
-    </figure>
-    <figure class="param" id="param" aria-describedby="param-desc">
-      <header><h3>Change a parameter</h3><span class="chip live">Live</span></header>
-      <p class="param-sub">A real mechanism from the library, the <a id="param-link" href="https://junkyard-robotics.github.io/Junkyard-library/mechanisms/linkage.four_bar_crank_rocker/">crank-rocker four-bar</a>. Move the crank length: the motion and the coupler curve are redrawn from the library's own solution.</p>
-      <div class="param-body">
-        <svg id="param-svg" viewBox="0 0 520 300" aria-hidden="true"></svg>
-        <div class="param-side">
-          <label for="param-range">Crank length <output id="param-val">27.5 mm</output></label>
-          <input type="range" id="param-range" min="0" max="15" step="0.01" value="7.5">
-          <dl class="param-out"><dt>Rocker swing</dt><dd id="param-swing">–</dd><dt>Checks</dt><dd id="param-gates">–</dd></dl>
-          <p class="param-note">Computed by the Junkyard kinematics core: <code id="param-call"></code> at <span id="param-n">16</span> crank lengths, interpolated between them. <span id="param-from"></span></p>
-        </div>
-      </div>
-      <p id="param-desc" class="sr-only">An interactive four-bar linkage. A slider sets the crank length; the linkage animates and its coupler point draws a closed curve that changes shape as the crank gets longer. The rocker's swing angle is shown.</p>
-    </figure>
-    <figure class="pathway" aria-describedby="path-desc">
-      <span class="chip live fig-chip">Live (mechanism library)</span>
-      <svg viewBox="0 0 960 260" id="path-svg" aria-hidden="true"></svg>
-      <p id="path-desc" class="sr-only">A request travels from your agent through one of five ways to connect (Python, CLI, MCP server, static JSON and llms.txt) to one core, lights up the matching library, and returns as a structured answer with values, units, assumptions and evidence. Ghosted boxes behind stand for the other libraries and tools, which will follow the same pattern.</p>
-    </figure>
-    <p class="authority">“A model should be able to propose a candidate; engineering tools must evaluate it.”</p>
-    <div class="ctas more-cta"><a class="btn primary" href="/more.html#capabilities">See how it works in detail →</a></div>
+    </div>
+
+    <nav class="next" aria-labelledby="next-title">
+      <h3 id="next-title">Choose your next step</h3>
+      <ul>
+        <li><a href="https://junkyard-robotics.github.io/Junkyard-library/"><b>Browse the mechanisms</b><span>The library site</span></a></li>
+        <li><a href="https://junkyard-robotics.github.io/Junkyard-library/mechanisms/cam_intermittent.geneva_drive/"><b>Compute a motion</b><span>Every mechanism page has sliders. Start with the Geneva drive.</span></a></li>
+        <li><a href="https://junkyard-robotics.github.io/Junkyard-library/docs/agents/"><b>Connect my AI agent</b><span>Python, command line or the MCP server</span></a><a class="sub" href="/more.html#connect">What works with what →</a></li>
+        <li><a href="https://junkyard-robotics.github.io/Junkyard-library/catalog.json"><b>Download the data</b><span><code>catalog.json</code> on the library site</span></a></li>
+        <li><a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/docs/authoring-a-mechanism.md"><b>Add or review a mechanism</b><span>How to write one, in the library repo</span></a></li>
+        <li class="lic"><b>Use it in a commercial project</b><span>Allowed. Code is <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/LICENSE">Apache-2.0</a>. Data and text are <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/LICENSE-DATA">CC BY 4.0</a>, so credit is required.</span></li>
+      </ul>
+    </nav>
+    <p class="more-link"><a class="link" href="/more.html#capabilities">See how it works in detail →</a></p>
   </div>
 </section>
 
@@ -322,16 +329,18 @@
         <div class="stats">
           <div class="stat"><b data-count="ready">156</b><span>mechanisms</span></div>
           <div class="stat"><b data-count="families_with_mechanisms">13</b><span>families</span></div>
-          <div class="stat"><b>86.4%</b><span>right mechanism in the top 3, over 162 test questions</span></div>
+          <div class="stat"><b data-count="reviewed">0</b><span>reviewed by a person</span></div>
         </div>
-        <p class="works"><b>Works</b> Search by need, compute planar motion.</p>
-        <p class="notyet"><b>Not yet</b> Strength, fit and manufacturing checks. <span class="reviewed"><b>0 of <span data-count="ready">156</span></b> reviewed by a person.</span></p>
+        <p class="facts-line">All <span data-count="ready">156</span> pass the automatic motion checks. <strong><span data-count="reviewed">0</span> reviewed by a person.</strong></p>
+        <p class="works"><b>Works</b> Search by need, read records, compute planar motion.</p>
+        <p class="notyet"><b>Not yet</b> Strength, fit and manufacturing checks.</p>
         <a class="link" href="https://junkyard-robotics.github.io/Junkyard-library/">Open the library →</a>
       </article>
       <article class="card">
         <header><h3>Biomimicry</h3><span class="chip live">Live</span></header>
+        <p class="facts-line">One complete walking cycle from real video.</p>
         <p class="works"><b>Works</b> Video to moving skeleton and mechanical model, with robot-simulator export (MJCF/URDF).</p>
-        <p class="notyet"><b>Not yet</b> Real footage is in progress: one complete walking cycle so far.</p>
+        <p class="notyet"><b>Not yet</b> More real footage, other animals on real video.</p>
         <a class="link" href="https://junkyard-robotics.github.io/biomimicry/">Open the showcase →</a>
       </article>
       <article class="card" id="scav-today">

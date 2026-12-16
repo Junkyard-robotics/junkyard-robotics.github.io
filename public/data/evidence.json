@@ -1,0 +1,96 @@
+{
+ "about": "Computed by scripts/bake-evidence.py from a full Junkyard-library build. Do not edit by hand.",
+ "computed_on": "2026-12-16",
+ "library": {
+  "version": "0.1.0.dev0",
+  "commit": "fa35594",
+  "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d"
+ },
+ "records": {
+  "record_count": 156,
+  "all_checks_passed_count": 156,
+  "textbook_formula_count": 156,
+  "complete_count": 156,
+  "reviewed_count": 0
+ },
+ "search": {
+  "question_count": 162,
+  "no_answer_count": 15,
+  "skipped_count": 0,
+  "random": {
+   "first": {
+    "percent": 0.9,
+    "interval_95": null
+   },
+   "top3": {
+    "percent": 2.7,
+    "interval_95": null
+   },
+   "top10": {
+    "percent": 8.8,
+    "interval_95": null
+   }
+  },
+  "keyword": {
+   "first": {
+    "percent": 63.6,
+    "interval_95": [
+     55.9,
+     70.6
+    ]
+   },
+   "top3": {
+    "percent": 85.8,
+    "interval_95": [
+     79.6,
+     90.3
+    ]
+   },
+   "top10": {
+    "percent": 93.8,
+    "interval_95": [
+     89.0,
+     96.6
+    ]
+   }
+  },
+  "junkyard": {
+   "first": {
+    "percent": 67.3,
+    "interval_95": [
+     59.7,
+     74.0
+    ]
+   },
+   "top3": {
+    "percent": 86.4,
+    "interval_95": [
+     80.3,
+     90.9
+    ]
+   },
+   "top10": {
+    "percent": 94.4,
+    "interval_95": [
+     89.8,
+     97.1
+    ]
+   }
+  },
+  "no_answer_flagged_weak_percent": 93.3,
+  "first_answer_by_match": {
+   "strong": {
+    "answer_count": 33,
+    "first_right_percent": 97.0
+   },
+   "partial": {
+    "answer_count": 76,
+    "first_right_percent": 71.1
+   },
+   "weak": {
+    "answer_count": 53,
+    "first_right_percent": 43.4
+   }
+  }
+ }
+}

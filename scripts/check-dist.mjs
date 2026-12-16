@@ -5,7 +5,7 @@ import { join, extname } from 'node:path';
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const BANNED = [/shovel/i, /\bP[012]\b/, /mozilla/i, /fellowship/i, /\bhosted\b/i, /pricing/i, /target_count/];
 const TEXT = new Set(['.html', '.js', '.css', '.txt', '.json', '.xml', '.svg']);
-const REQUIRED = ['index.html', 'more.html', '404.html', 'llms.txt', 'bricks.json', 'og.png', 'sitemap.xml', 'data/library.json', 'data/dog-a.json', 'data/agent-demo.json', 'data/brick-jansen.json', 'data/fourbar-sweep.json', 'data/scavenger.json'];
+const REQUIRED = ['index.html', 'more.html', '404.html', 'llms.txt', 'bricks.json', 'og.png', 'sitemap.xml', 'data/library.json', 'data/dog-a.json', 'data/workflow-turntable.json', 'data/evidence.json', 'data/brick-jansen.json', 'data/fourbar-sweep.json', 'data/scavenger.json'];
 // Market names may appear only inside #market (PRD v2 §1)
 const MARKET = [/LeRobot/, /Hugging Face/, /GR00T/, /Isaac Lab/, /\bROS\b/, /SO-10[01]/, /Schematik/, /\bFlux\b/, /Quilter/, /\bZoo\b/, /\bAdam\b/, /NEOCAD/i, /Hestus/, /NVIDIA/i];
 
@@ -30,7 +30,7 @@ for await (const f of walk(DIST)) {
 const html = await readFile(join(DIST, 'index.html'), 'utf8');
 const more = await readFile(join(DIST, 'more.html'), 'utf8');
 const order = (page) => [...page.matchAll(/<section id="([a-z]+)"/g)].map((m) => m[1]).join();
-const want = { index: 'top,agents,market,platform,scavenger,dog,today,principles', more: 'why,composition,codesign,capabilities,bricks,loop,evidence' };
+const want = { index: 'top,agents,market,platform,scavenger,dog,today,principles', more: 'why,composition,codesign,capabilities,bricks,connect,loop,evidence' };
 if (order(html) !== want.index) { console.error(`index.html section order: ${order(html)}`); bad++; }
 if (order(more) !== want.more) { console.error(`more.html section order: ${order(more)}`); bad++; }
 if (!/Illustrative walkthrough — how an agent would use Junkyard\. Not real output\./.test(more)) { console.error('more.html: missing walkthrough badge'); bad++; }
@@ -44,12 +44,13 @@ if (!/No physical validation exists yet/.test(html)) { console.error('index.html
 for await (const f of walk(DIST)) {
   if (!f.endsWith('dist/index.html') && !(f.includes('/assets/') && extname(f) === '.js')) continue;
   const s = await readFile(f, 'utf8');
-  for (const w of ['loads OK', 'Proof, not promises']) if (s.includes(w)) { console.error(`${f.replace(DIST, '')}: retired copy "${w}"`); bad++; }
+  for (const w of ['loads OK', 'Proof, not promises', 'Use it from any agent']) if (s.includes(w)) { console.error(`${f.replace(DIST, '')}: retired copy "${w}"`); bad++; }
 }
 // more.html#evidence keeps the full detail moved out of the home page
 const evidence = (more.match(/<section id="evidence"[\s\S]*?<\/section>/) || [''])[0];
 if (!/id="gate-list"/.test(evidence) || !/<code>mobility<\/code>/.test(evidence)) { console.error('more.html#evidence: missing the checks list'); bad++; }
-if (!/id="bench"/.test(evidence) || !/86\.4%/.test(evidence)) { console.error('more.html#evidence: missing the benchmark'); bad++; }
+if (!/id="ev-records"/.test(evidence) || !/Reviewed by a person/.test(evidence)) { console.error('more.html#evidence: missing the record-quality block'); bad++; }
+if (!/id="ev-search"/.test(evidence) || !/Random choice/.test(evidence) || !/Keyword search/.test(evidence) || !/Junkyard search/.test(evidence)) { console.error('more.html#evidence: missing the search baselines'); bad++; }
 
 // ---------- PRD v3.1 (Scavenger) ----------
 const fail = (m) => { console.error(m); bad++; };
@@ -101,6 +102,35 @@ for (const f of [scavData.step1.model, scavData.step1.thumb, scavData.step2.adap
 if (!bricks.some((b) => b.id === 'scavenger' && b.kind === 'library') || !bricks.some((b) => b.id === 'literature-study' && b.kind === 'resource')) fail('bricks.json: Scavenger or literature study entry');
 const llms = await readFile(join(DIST, 'llms.txt'), 'utf8');
 if (!/github\.com\/Junkyard-robotics\/Scavenger/.test(llms) || !/Litterature-study/.test(llms)) fail('llms.txt: Scavenger or literature study entry');
+
+// ---------- v2: the worked example (#agents) matches its recording ----------
+// Values are read straight from the recorded answers here, not through scripts/workflow-html.mjs.
+{
+  const W = JSON.parse(await readFile(join(DIST, 'data/workflow-turntable.json'), 'utf8'));
+  const ex = part(/<section id="agents"[\s\S]*?<\/section>/, '#agents');
+  const t = text(ex);
+  const nSteps = (ex.match(/class="wx-step"/g) || []).length;
+  if (nSteps !== 7) fail(`worked example: ${nSteps} steps, want 7`);
+  const sims = W.steps.filter((s) => s.tool === 'simulate_mechanism' && !s.answer.error);
+  const slots = sims.map((s) => s.arguments.params.slots_count).join();
+  if (slots !== '3,4,5,6,7,8') fail(`worked example: recorded slot counts ${slots}`);
+  const g = (n) => sims.find((s) => s.arguments.params.slots_count === n).answer.computed.genevas[0];
+  const want = [
+    `${+g(4).step_deg.toFixed(1)}° per turn`, `${+g(6).step_deg.toFixed(1)}°`,
+    `${(100 * (1 - g(6).motion_fraction)).toFixed(1)}% of each turn`,
+    ...W.steps[0].answer.results.slice(0, 5).map((r) => `${r.canonical_name}`),
+    ...W.steps[0].answer.results.slice(0, 5).map((r) => `${r.match} · ${r.match_percent}%`),
+    W.steps.find((s) => s.answer.error).answer.error.code, W.library.commit, W.recorded_on,
+  ];
+  for (const v of want) if (!t.includes(v)) fail(`worked example: "${v}" from the recording is not on the page`);
+  const perStep = [3, 4, 5, 6, 7, 8].map((n) => +g(n).step_deg.toFixed(1)).join();
+  if (perStep !== '120,90,72,60,51.4,45') fail(`worked example: degrees per step ${perStep}`);
+  if (/passed[^.]{0,40}requirement met/i.test(t)) fail('worked example: "passed" labelled as "requirement met"');
+  // the library snapshot refreshes on its own, so a different catalog is a warning, not an error
+  const lib = JSON.parse(await readFile(join(DIST, 'data/library.json'), 'utf8'));
+  const libHash = lib.catalog_hash || lib.source?.catalog_hash;
+  if (libHash && libHash !== W.library.catalog_hash) console.warn(`check-dist: warning: worked example recorded from catalog ${W.library.catalog_hash}, library snapshot is ${libHash}`);
+}
 
 if (bad) { console.error(`check-dist: ${bad} problem(s)`); process.exit(1); }
 console.log('check-dist: ok');

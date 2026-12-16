@@ -13,7 +13,7 @@ const out = new URL('public/data/library.json', root);
 
 // Fallback values: the strategy repository baseline, 13 Dec 2026. Used only when no snapshot exists
 // and the library cannot be reached.
-const FALLBACK = { ready: 156, families_with_mechanisms: 13, compliant: 28 };
+const FALLBACK = { ready: 156, families_with_mechanisms: 13, compliant: 28, reviewed: 0 };
 
 async function get(path, type = 'json') {
   const res = await fetch(LIB + path, { signal: AbortSignal.timeout(20000) });
@@ -46,7 +46,7 @@ try {
     library_version: cat.library_version,
     catalog_hash: cat.catalog_hash,
     disclaimer: cat.disclaimer,
-    counts: { ready: cat.counts.ready, families_with_mechanisms: cat.counts.families_with_mechanisms, compliant: cat.counts.compliant },
+    counts: { ready: cat.counts.ready, families_with_mechanisms: cat.counts.families_with_mechanisms, compliant: cat.counts.compliant, reviewed: cat.counts.reviewed },
     // family labels and counts of what is published (no targets: the site shows what exists)
     families: cat.families.filter((f) => f.ready_count > 0).map((f) => ({ id: f.id, label: f.label, ready_count: f.ready_count })),
     featured,

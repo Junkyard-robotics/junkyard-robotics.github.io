@@ -36,6 +36,7 @@
       <li><a href="#codesign">Co-design</a></li>
       <li><a href="#capabilities">Capabilities</a></li>
       <li><a href="#bricks">Bricks</a></li>
+      <li><a href="#connect">Connect</a></li>
       <li><a href="#loop">Loop</a></li>
       <li><a href="#evidence">Evidence</a></li>
     </ul>
@@ -50,7 +51,7 @@
     <p class="kicker"><i class="dot"></i>Find out more</p>
     <h1>How can we give agents the capability to design physical systems that work?</h1>
     <p class="lede">What it takes, beyond generating a shape: knowing how components work together, resolving choices across the whole robot, the capabilities an agent calls on, the bricks behind them (bricks: the libraries and tools an agent can call), and the loop that ties them together.</p>
-    <nav class="toc" aria-label="On this page"><a href="#why">A shape is not a machine</a><a href="#composition">Composition</a><a href="#codesign">Co-design</a><a href="#capabilities">Capabilities</a><a href="#bricks">The bricks</a><a href="#loop">The loop</a><a href="#evidence">The evidence</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="#why">A shape is not a machine</a><a href="#composition">Composition</a><a href="#codesign">Co-design</a><a href="#capabilities">Capabilities</a><a href="#bricks">The bricks</a><a href="#connect">Connect</a><a href="#loop">The loop</a><a href="#evidence">The evidence</a></nav>
   </div>
 </header>
 
@@ -191,6 +192,20 @@
       </div>
       <p id="rb-desc" class="sr-only">Three linked panes: the library's animated drawing of the Jansen walking leg; its source record from the repository, with the function, alternatives (prefer when, trade off) and kinematic check fields highlighted; and the list of build gates it passed.</p>
     </figure>
+    <figure class="param" id="param" aria-describedby="param-desc">
+      <header><h3>Change a parameter</h3><span class="chip live">Live</span></header>
+      <p class="param-sub">A real mechanism from the library, the <a id="param-link" href="https://junkyard-robotics.github.io/Junkyard-library/mechanisms/linkage.four_bar_crank_rocker/">crank-rocker four-bar</a>. Move the crank length: the motion and the coupler curve are redrawn from the library's own solution.</p>
+      <div class="param-body">
+        <svg id="param-svg" viewBox="0 0 520 300" aria-hidden="true"></svg>
+        <div class="param-side">
+          <label for="param-range">Crank length <output id="param-val">27.5 mm</output></label>
+          <input type="range" id="param-range" min="0" max="15" step="0.01" value="7.5">
+          <dl class="param-out"><dt>Rocker swing</dt><dd id="param-swing">–</dd><dt>Checks</dt><dd id="param-gates">–</dd></dl>
+          <p class="param-note">Computed by the Junkyard kinematics core: <code id="param-call"></code> at <span id="param-n">16</span> crank lengths, interpolated between them. <span id="param-from"></span></p>
+        </div>
+      </div>
+      <p id="param-desc" class="sr-only">An interactive four-bar linkage. A slider sets the crank length; the linkage animates and its coupler point draws a closed curve that changes shape as the crank gets longer. The rocker's swing angle is shown.</p>
+    </figure>
   </div>
   <dialog class="brick-card" id="brick-card" aria-labelledby="bc-title">
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
@@ -203,8 +218,35 @@
   </dialog>
 </section>
 
+<!-- CONNECT: the ways in, and what has been tried with what ------------------>
+<section id="connect" class="band">
+  <div class="wrap">
+    <p class="kicker"><i class="dot"></i>Connect</p>
+    <h2>Ways to connect an agent</h2>
+    <p class="measure">The mechanism library answers the same questions through Python, the command line, an MCP server and published JSON files. Here is how a request travels, and what has been tried so far.</p>
+    <figure class="pathway" aria-describedby="path-desc">
+      <span class="chip live fig-chip">Live (mechanism library)</span>
+      <svg viewBox="0 0 960 260" id="path-svg" aria-hidden="true"></svg>
+      <p id="path-desc" class="sr-only">A request travels from your agent through one of five ways to connect (Python, CLI, MCP server, static JSON and llms.txt) to one core, lights up the matching library, and returns as a structured answer with values, units, assumptions and evidence. Ghosted boxes behind stand for the other libraries and tools, which will follow the same pattern.</p>
+    </figure>
+    <h3 class="connect-title">What we have tried, 16 December 2026</h3>
+    <div class="table-scroll">
+    <table class="connect-table">
+      <thead><tr><th>Way to connect</th><th>Operations</th><th>Tried with</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>MCP server (<code>junkyard mcp</code>, stdio)</td><td>All 7 tools</td><td>The Python <code>mcp</code> client 2.3.0</td><td>Connects and lists 7 tools. Every call of the worked example on the home page was recorded this way.</td></tr>
+        <tr><td>MCP server (<code>junkyard mcp</code>, stdio)</td><td>Search, simulate</td><td>Claude Code 2.1.348</td><td>Found the same top two candidates and computed 60° per step and a motion fraction of 0.333333 for 6 slots, as recorded.</td></tr>
+        <tr><td>Published records and <code>llms.txt</code></td><td>Read only</td><td>Claude Code 2.1.348, web pages only</td><td>Read <code>llms.txt</code> and five records and recommended the 6-slot Geneva drive. It could not compute new values, so it worked out the 6-slot numbers by hand from the record's formulas.</td></tr>
+        <tr><td>Command line (<code>junkyard simulate … --json</code>)</td><td>Simulate</td><td>The library's own measurement</td><td>Answers in 1.8 s on a clean checkout of the library's first-run branch, not yet on its main branch.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="wx-small">Other agents and clients have not been tried. If you try one, tell us what happened in an issue on the library's repository.</p>
+  </div>
+</section>
+
 <!-- THE LOOP -------------------------------------------------------------->
-<section id="loop" class="band">
+<section id="loop" class="band alt">
   <div class="wrap loop-wrap">
     <div>
       <p class="kicker"><i class="dot"></i>The loop</p>
@@ -221,7 +263,7 @@
 </section>
 
 <!-- THE EVIDENCE IN DETAIL: moved from the home page's "today" section, nothing left out -->
-<section id="evidence" class="band alt">
+<section id="evidence" class="band">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>Evidence</p>
     <h2>The evidence in detail</h2>
@@ -249,14 +291,7 @@
           <p class="gates-src">Defined in <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/kin/gates.py"><code>src/junkyard/kin/gates.py</code></a> and, for <code>text</code>, <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/build/mechanism.py"><code>build/mechanism.py</code></a>.</p>
         </details>
         <p class="reviewed"><b>0 of <span data-count="ready">156</span></b> have been reviewed by a person so far. Every published record says <code>review_status: unreviewed</code>.</p>
-        <div class="bench" id="bench">
-          <p><b>Need-to-mechanism benchmark.</b> Given a description of a need, does search return the expected mechanism? 162 held-out questions, written separately from the search and never used to tune it: where the expected mechanism ranks.</p>
-          <!-- Benchmark values: strategy repository baseline, 13 Dec 2026 (the library does not publish its benchmark report as static JSON). -->
-          <div class="bar"><span>1st</span><i style="--v:67.3"></i><b>67.3%</b></div>
-          <div class="bar"><span>top 3</span><i style="--v:86.4"></i><b>86.4%</b></div>
-          <div class="bar"><span>top 10</span><i style="--v:94.4"></i><b>94.4%</b></div>
-          <p class="bench-links"><a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/benchmarks/need_to_mechanism_held_out.yaml">Questions</a> · <a href="https://github.com/Junkyard-robotics/Junkyard-library/blob/main/src/junkyard/benchmark.py">Scoring script</a> · Baselines to come.</p>
-        </div>
+        <!-- EVIDENCE-BLOCKS: written at build time from public/data/evidence.json (scripts/evidence-html.mjs) -->
         <dl class="facts">
           <dt>Interfaces</dt><dd>Python · CLI · MCP server · static JSON · <code>llms.txt</code></dd>
           <dt>Kinematics core</dt><dd>planar constraint solver, gear trains, cams, clutches and ratchets, belts, flexure hinges and elastic beams</dd>
