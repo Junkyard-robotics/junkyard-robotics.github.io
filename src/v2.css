@@ -562,3 +562,14 @@ h2.wide { max-width: 30ch; }
   .ladder.collapsible:not(.open) li.planned { display: none; }
   .ladder-more:not([hidden]) { display: inline-flex; margin-top: 12px; min-height: 44px; align-items: center; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; font: 600 15px var(--sans); color: var(--ink); cursor: pointer; }
 }
+
+/* ---------- v2: what the dog project has shown ---------- */
+.shown { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin: 0 0 18px; max-width: 900px; }
+@media (max-width: 640px) { .shown { grid-template-columns: minmax(0, 1fr); } }
+.shown > div { border-radius: 14px; padding: 14px 16px; }
+.shown h3 { margin: 0 0 6px; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.shown p { margin: 0; font-size: 15px; }
+.shown-yes { background: var(--bg-alt); box-shadow: inset 3px 0 0 var(--live); }
+.shown-yes h3 { color: var(--live); }
+.shown-no { box-shadow: inset 0 0 0 1.5px var(--grid); }
+.shown-no h3 { color: var(--muted); }
