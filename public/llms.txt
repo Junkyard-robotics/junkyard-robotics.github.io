@@ -1,6 +1,6 @@
 # Junkyard
 
-> Give AI agents the tools to engineer the physical world. Junkyard builds the engineering tools with which AI agents can design robots from human intent: mechanically functional, manufacturable machines, with the engineering checked by computation rather than by a model's opinion. Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.
+> AI can draw machines. Junkyard helps it choose mechanisms that actually move. Junkyard builds open-source libraries and tools that AI agents can call to design robots from human intent: mechanically functional, manufacturable machines, with the engineering checked by computation rather than by a model's opinion. Our goal is not to build a robot. It is to provide the tools with which an agent can build a robot.
 
 Everything is open: code under Apache-2.0, data and documentation under CC BY 4.0. Results are reported by kind of evidence (conceptual, kinematic-only, simulated, physically tested). No physical validation exists yet.
 
@@ -8,7 +8,7 @@ Everything is open: code under Apache-2.0, data and documentation under CC BY 4.
 
 ## Bricks
 
-The bricks are listed with their status in [bricks.json](https://junkyard-robotics.github.io/bricks.json). Status `live` means public today and callable; `workbench` means intended, with no public release.
+Bricks are the libraries and tools an agent can call. They are listed with their status in [bricks.json](https://junkyard-robotics.github.io/bricks.json). Status `live` means public today and callable; `workbench` means intended, with no public release.
 
 - Mechanisms (live): functions, motion, alternatives and limits of mechanisms, compliant ones included.
 - Kinematics (live, planar, inside the mechanism library): motion, workspace and singularities.
@@ -48,9 +48,9 @@ The capabilities, in workflow order, with the same status values (also in bricks
 
 Values from the library are computed kinematics. Not checked for strength, fit or manufacture.
 
-## Flagship: from a video of a dog to a robot
+## Test project: from a dog video to a robot
 
-A test of our own infrastructure: every limitation found along the way identifies a missing engineering capability.
+We filmed a real dog, measured how it walks and turned that into a mechanical model. The robot itself doesn't exist yet. This project shows us which engineering tools are still missing: every limitation found along the way identifies a missing engineering capability.
 
 
 - [Biomimicry showcase](https://junkyard-robotics.github.io/biomimicry/): media to kinematics, with a fitted skeleton, a kinematic graph with confidence and provenance, and MJCF/URDF export

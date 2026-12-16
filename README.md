@@ -29,7 +29,7 @@ Featured mechanisms (carousel and brick card): Jansen walking leg, planetary gea
 ## Honesty rules the code enforces
 
 - Every figure carries a status chip: Live, In progress, On the workbench or Artist's impression.
-- Placeholder geometry (hero robot, dog stages 5–7) is always drawn with the dashed outline, the hatch and the "Artist's impression, not built yet" badge, which is shown for exactly as long as the placeholder is visible.
+- Placeholder geometry (hero robot, the dog's step 4, the robot) is always drawn with the dashed outline, the hatch and the "Artist's impression, not built yet" badge, which is shown for exactly as long as the placeholder is visible.
 - `scripts/check-dist.mjs` fails the build if banned words ship (roadmap, funding and pricing terms) or if "No physical validation exists yet" is missing.
 
 Code: Apache-2.0. Data, text and images: CC BY 4.0.

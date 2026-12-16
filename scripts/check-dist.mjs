@@ -39,6 +39,17 @@ const bricks = JSON.parse(await readFile(join(DIST, 'bricks.json'), 'utf8')).bri
 const liveCaps = bricks.filter((b) => b.kind === 'capability' && b.status === 'live').map((b) => b.id).sort().join();
 if (liveCaps !== 'component-selection,search-by-robot-role,simulation') { console.error(`live capabilities: ${liveCaps}`); bad++; }
 if (!/No physical validation exists yet/.test(html)) { console.error('index.html: missing "No physical validation exists yet"'); bad++; }
+// clarity pass: retired copy must not come back, in the home page or any script it loads (dog3d-* included,
+// which the banned-word scan above skips as library code)
+for await (const f of walk(DIST)) {
+  if (!f.endsWith('dist/index.html') && !(f.includes('/assets/') && extname(f) === '.js')) continue;
+  const s = await readFile(f, 'utf8');
+  for (const w of ['loads OK', 'Proof, not promises']) if (s.includes(w)) { console.error(`${f.replace(DIST, '')}: retired copy "${w}"`); bad++; }
+}
+// more.html#evidence keeps the full detail moved out of the home page
+const evidence = (more.match(/<section id="evidence"[\s\S]*?<\/section>/) || [''])[0];
+if (!/id="gate-list"/.test(evidence) || !/<code>mobility<\/code>/.test(evidence)) { console.error('more.html#evidence: missing the checks list'); bad++; }
+if (!/id="bench"/.test(evidence) || !/86\.4%/.test(evidence)) { console.error('more.html#evidence: missing the benchmark'); bad++; }
 
 // ---------- PRD v3.1 (Scavenger) ----------
 const fail = (m) => { console.error(m); bad++; };
