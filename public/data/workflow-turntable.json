@@ -1,0 +1,3213 @@
+{
+ "about": "Recorded by scripts/record-workflow.py through the library's MCP server. Do not edit by hand.",
+ "request": "Index a turntable through six stations. The motor turns continuously. The table must start and stop gently, stay locked between moves, and stand still for at least 60% of each motor turn.",
+ "recorded_on": "2026-12-16",
+ "library": {
+  "version": "0.1.0.dev0",
+  "commit": "fa35594",
+  "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d"
+ },
+ "client": {
+  "name": "mcp (Python)",
+  "version": "2.3.0",
+  "transport": "stdio"
+ },
+ "steps": [
+  {
+   "tool": "search_mechanisms",
+   "arguments": {
+    "query": "index a turntable through six stations and hold it still between moves, motor turns continuously",
+    "limit": 5
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "query": "index a turntable through six stations and hold it still between moves, motor turns continuously",
+    "resolution": {
+     "functions": [
+      "rotary_large_diameter_bearing"
+     ],
+     "motions": {
+      "either": [
+       "steps",
+       "rotation"
+      ]
+     },
+     "filters": {},
+     "words": [
+      "index",
+      "turntabl",
+      "through",
+      "six",
+      "station",
+      "hold",
+      "still",
+      "between",
+      "mov",
+      "motor",
+      "turn",
+      "continuously"
+     ]
+    },
+    "total": 156,
+    "results": [
+     {
+      "id": "cam_intermittent.intermittent_gearing",
+      "score": 14.74,
+      "match": "partial",
+      "match_percent": 66,
+      "matched": [
+       "word index",
+       "word turntabl",
+       "word six",
+       "word station (as intermittent)",
+       "word hold (as fix)",
+       "word still",
+       "word between",
+       "word mov",
+       "word motor (as driv)",
+       "word turn",
+       "phrase 'still between' in summary",
+       "motion steps",
+       "motion rotation"
+      ],
+      "canonical_name": "Intermittent gearing",
+      "summary": "A gear with teeth over only part of its rim turns a full gear while those teeth mesh and leaves it standing for the rest of each turn.",
+      "family": "cam_intermittent",
+      "input_motion": "rotary_continuous",
+      "output_motion": "rotary_intermittent"
+     },
+     {
+      "id": "cam_intermittent.geneva_drive",
+      "score": 12.71,
+      "match": "partial",
+      "match_percent": 58,
+      "matched": [
+       "word index",
+       "word turntabl",
+       "word through",
+       "word station (as intermittent)",
+       "word hold",
+       "word still",
+       "word between",
+       "word mov",
+       "word motor",
+       "word turn",
+       "motion steps",
+       "motion rotation"
+      ],
+      "canonical_name": "Geneva drive",
+      "summary": "A pin on a steadily turning crank enters a slotted wheel, turns it one step, and leaves it locked until the next turn.",
+      "family": "cam_intermittent",
+      "input_motion": "rotary_continuous",
+      "output_motion": "rotary_intermittent"
+     },
+     {
+      "id": "cam_intermittent.ratchet_and_pawl",
+      "score": 10.59,
+      "match": "partial",
+      "match_percent": 48,
+      "matched": [
+       "word index",
+       "word turntabl",
+       "word station (as intermittent)",
+       "word hold",
+       "word between",
+       "word mov (as motion)",
+       "word motor (as driv)",
+       "word turn",
+       "motion steps",
+       "motion rotation"
+      ],
+      "canonical_name": "Ratchet and pawl feed",
+      "summary": "A rocking arm carries a pawl that pushes a saw-toothed wheel forward by whole teeth, while a second pawl stops the wheel from turning back.",
+      "family": "cam_intermittent",
+      "input_motion": "rotary_oscillating",
+      "output_motion": "rotary_intermittent"
+     },
+     {
+      "id": "coupling_guide.roller_ramp_clutch",
+      "score": 7.1,
+      "match": "weak",
+      "match_percent": 38,
+      "matched": [
+       "word index",
+       "word six",
+       "word station (as index)",
+       "word hold",
+       "word between",
+       "word mov (as motion)",
+       "word motor (as driv)",
+       "word turn",
+       "motion steps",
+       "motion rotation"
+      ],
+      "canonical_name": "Roller overrunning clutch",
+      "summary": "Rollers in wedge-shaped gaps between a ramped hub and a round race lock the two together when the race turns one way and let it run free the other way.",
+      "family": "coupling_guide",
+      "input_motion": "rotary_oscillating",
+      "output_motion": "rotary_intermittent"
+     },
+     {
+      "id": "linkage.six_bar_dwell_coupler_curve",
+      "score": 6.98,
+      "match": "weak",
+      "match_percent": 33,
+      "matched": [
+       "word index (as step)",
+       "word six",
+       "word station (as step)",
+       "word still",
+       "word mov",
+       "word motor (as driv)",
+       "word turn",
+       "motion rotation"
+      ],
+      "canonical_name": "Coupler-curve dwell linkage (single dwell six-bar)",
+      "summary": "A four-bar moves a coupler point along a nearly straight line for half a crank turn; a slotted lever pivoted on that line stays almost still meanwhile, then swings out and back.",
+      "family": "linkage",
+      "input_motion": "rotary_continuous",
+      "output_motion": "rotary_oscillating"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_mechanism",
+   "arguments": {
+    "id": "cam_intermittent.intermittent_gearing"
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "id": "cam_intermittent.intermittent_gearing",
+    "canonical_name": "Intermittent gearing",
+    "aliases": {
+     "en": [
+      "intermittent gearing",
+      "mutilated gear",
+      "intermittent gear",
+      "partial gear drive",
+      "segment gear indexer"
+     ],
+     "fr": [
+      "engrenage intermittent",
+      "roue dentée partielle",
+      "engrenage à secteur denté"
+     ],
+     "de": [
+      "Lückenzahnrad",
+      "Teilzahnrad",
+      "Zahnlückengetriebe"
+     ]
+    },
+    "family": "cam_intermittent",
+    "subfamily": "indexing",
+    "functions": [
+     "index_intermittent_rotation"
+    ],
+    "input_motion": "rotary_continuous",
+    "output_motion": "rotary_intermittent",
+    "dof": 1,
+    "compliant": "none",
+    "solver": "event",
+    "summary": "A gear with teeth over only part of its rim turns a full gear while those teeth mesh and leaves it standing for the rest of each turn.",
+    "params": [
+     {
+      "name": "mesh_teeth_count",
+      "unit": "count",
+      "default": 6.0,
+      "range": [
+       3.0,
+       12.0
+      ],
+      "description": "Teeth on the driver's toothed arc; each turn moves the driven gear by as many of its 24 teeth."
+     },
+     {
+      "name": "module_mm",
+      "unit": "mm",
+      "default": 2.0,
+      "range": [
+       1.0,
+       3.0
+      ],
+      "description": "Tooth size of both gears."
+     }
+    ],
+    "hero_params": [
+     "mesh_teeth_count",
+     "module_mm"
+    ],
+    "traits": {
+     "backlash": true,
+     "backdrivable": false,
+     "self_locking": null,
+     "actuator_count": 1,
+     "part_count": 3,
+     "monolithic": false
+    },
+    "alternatives": [
+     {
+      "target": "cam_intermittent.geneva_drive",
+      "prefer_when": "The driven wheel must start and stop gently and be locked between steps.",
+      "trade_off": "Smooth acceleration and positive locking, but a fixed number of stations and a larger wheel."
+     }
+    ],
+    "variant_of": null,
+    "composed_of": [],
+    "bio_analogues": [],
+    "scale_classes": [
+     "desktop",
+     "mid",
+     "industrial"
+    ],
+    "former_ids": [],
+    "review_status": "unreviewed",
+    "updated_at": "2026-12-10",
+    "family_label": "Cams and intermittent motion",
+    "function_labels": {
+     "index_intermittent_rotation": "Intermittent indexing"
+    },
+    "readme": {
+     "What it does": "Turns steady rotation into a step of a fixed angle once per turn, with the output standing still in between. With six teeth on the driver and 24 on the driven gear, each turn indexes the output a quarter turn.",
+     "How it works": "The driver is an ordinary gear with most of its teeth cut away, leaving a toothed arc. The arc is cut from a gear of 24 teeth, so while it is in mesh the two gears turn at the same speed, the driven one the opposite way. When the last tooth leaves, the driven gear stops and the bare part of the driver's rim goes past without touching it. In a working drive a smooth locking arc on the driver bears on a matching hollow in the driven gear during the dwell, so the output cannot drift; this drawing leaves the locking arcs out. The first tooth of the arc is often shortened so it enters the mesh without striking a tip.",
+     "Typical uses": "Counters and odometers, film advances, simple indexing tables, toys and automata and packaging feeds.",
+     "Choosing parameters": "The step is 360 degrees times the teeth on the arc divided by the teeth of the driven gear. The dwell is the rest of the driver's turn, so a short arc gives a long pause.",
+     "Strengths": "Cheap to make from standard gear blanks, any step in whole teeth, steady speed during the move.",
+     "Watch out for": "The output starts and stops at full speed, so every step is a shock; it suits light loads and slow drives. Without locking arcs the output can be nudged during the dwell, and the first tooth can clash if the parts are out of position.",
+     "Alternatives": "A Geneva drive accelerates the output smoothly and locks it; a cam indexer gives any motion law but costs more to make."
+    },
+    "checks": [
+     {
+      "quantity": "outputs.driven_turn_deg.net_per_cycle",
+      "formula": "-360 * mesh_teeth_count / 24",
+      "tolerance_percent": 0.5,
+      "note": "Each turn of the driver moves the driven gear, the other way, by the teeth on its toothed arc."
+     },
+     {
+      "quantity": "outputs.driven_turn_deg.stroke",
+      "formula": "360 * mesh_teeth_count / 24",
+      "tolerance_percent": 0.5,
+      "note": "The driven gear never turns back, so its range over a cycle equals its step."
+     }
+    ],
+    "check_symbols": {},
+    "computed": {
+     "mobility": 1,
+     "grubler_count": 1,
+     "redundant_constraints": 0,
+     "cycle": {
+      "input": "driver_turn_deg",
+      "unit": "deg",
+      "from": 0.0,
+      "to": 360.0,
+      "mode": "rotate",
+      "frames": 120
+     },
+     "outputs": {
+      "driven_turn_deg": {
+       "unit": "deg",
+       "min": -90.0,
+       "max": 0.0,
+       "stroke": 90.0,
+       "at_min": 90.0,
+       "at_max": 0.0,
+       "net_per_cycle": -90.0,
+       "velocity_ratio": {
+        "unit": "deg/deg",
+        "min": -1.0,
+        "max": 0.0,
+        "start": -1.0,
+        "mean": -0.25
+       },
+       "dwell_fraction": 0.75,
+       "mechanical_advantage": {
+        "unit": "ratio",
+        "min": 1.0,
+        "max": null,
+        "note": "ideal, without friction; max is null where the output stops while the input moves"
+       }
+      },
+      "driver_turn_deg": {
+       "unit": "deg",
+       "min": 0.0,
+       "max": 360.0,
+       "stroke": 360.0,
+       "at_min": 0.0,
+       "at_max": 360.0,
+       "net_per_cycle": 360.0,
+       "velocity_ratio": {
+        "unit": "deg/deg",
+        "min": 1.0,
+        "max": 1.0,
+        "start": 1.0,
+        "mean": 1.0
+       },
+       "dwell_fraction": 0.0,
+       "mechanical_advantage": {
+        "unit": "ratio",
+        "min": 1.0,
+        "max": 1.0,
+        "note": "ideal, without friction; max is null where the output stops while the input moves"
+       }
+      }
+     },
+     "primary_output": "driven_turn_deg",
+     "singular_inputs": {
+      "unit": "deg",
+      "at": []
+     }
+    },
+    "motion_signature": {
+     "input": "rotary_continuous",
+     "output": "rotary_intermittent",
+     "paths": {},
+     "profiles": {
+      "driven_turn_deg": [
+       0.66193,
+       0.66193,
+       0.33119,
+       0.0,
+       0.07368,
+       -0.07368,
+       0.0,
+       0.0,
+       0.02662,
+       0.02662,
+       0.03707,
+       0.0,
+       0.01366,
+       -0.01366,
+       -0.0,
+       -0.0
+      ]
+     }
+    },
+    "gates": [
+     {
+      "gate": "mobility",
+      "passed": true,
+      "detail": "1 degree(s) of freedom on every frame",
+      "variants_checked": 10
+     },
+     {
+      "gate": "closure",
+      "passed": true,
+      "detail": "largest joint error 7.1e-15 mm over 120 frames",
+      "variants_checked": 10
+     },
+     {
+      "gate": "continuity",
+      "passed": true,
+      "detail": "solved by continuation; direction test skipped for stepping or multi-input motion",
+      "variants_checked": 10
+     },
+     {
+      "gate": "cycle",
+      "passed": true,
+      "detail": "full 360 deg rotation completed; every body and traced path closes",
+      "variants_checked": 10
+     },
+     {
+      "gate": "closed_form",
+      "passed": true,
+      "detail": "outputs.driven_turn_deg.net_per_cycle within 0%; outputs.driven_turn_deg.stroke within 0%",
+      "variants_checked": 10
+     },
+     {
+      "gate": "frame",
+      "passed": true,
+      "detail": "swept extent 100.0 mm fits the plate",
+      "variants_checked": 10
+     },
+     {
+      "gate": "contact",
+      "passed": true,
+      "detail": "no cam in this mechanism",
+      "variants_checked": 10
+     },
+     {
+      "gate": "text",
+      "passed": true,
+      "detail": "all sections present, 296 words, no banned words, no source information",
+      "variants_checked": 1
+     }
+    ],
+    "variants": [
+     {
+      "name": "default",
+      "params": {
+       "mesh_teeth_count": 6.0,
+       "module_mm": 2.0
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/default.json"
+     },
+     {
+      "name": "mesh_teeth_count-0",
+      "params": {
+       "mesh_teeth_count": 3.0,
+       "module_mm": 2.0
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/mesh_teeth_count-0.json"
+     },
+     {
+      "name": "mesh_teeth_count-1",
+      "params": {
+       "mesh_teeth_count": 5.0,
+       "module_mm": 2.0
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/mesh_teeth_count-1.json"
+     },
+     {
+      "name": "mesh_teeth_count-2",
+      "params": {
+       "mesh_teeth_count": 8.0,
+       "module_mm": 2.0
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/mesh_teeth_count-2.json"
+     },
+     {
+      "name": "mesh_teeth_count-3",
+      "params": {
+       "mesh_teeth_count": 10.0,
+       "module_mm": 2.0
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/mesh_teeth_count-3.json"
+     },
+     {
+      "name": "mesh_teeth_count-4",
+      "params": {
+       "mesh_teeth_count": 12.0,
+       "module_mm": 2.0
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/mesh_teeth_count-4.json"
+     },
+     {
+      "name": "module_mm-0",
+      "params": {
+       "mesh_teeth_count": 6.0,
+       "module_mm": 1.0
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/module_mm-0.json"
+     },
+     {
+      "name": "module_mm-1",
+      "params": {
+       "mesh_teeth_count": 6.0,
+       "module_mm": 1.5
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/module_mm-1.json"
+     },
+     {
+      "name": "module_mm-3",
+      "params": {
+       "mesh_teeth_count": 6.0,
+       "module_mm": 2.5
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/module_mm-3.json"
+     },
+     {
+      "name": "module_mm-4",
+      "params": {
+       "mesh_teeth_count": 6.0,
+       "module_mm": 3.0
+      },
+      "motion": "motion/cam_intermittent.intermittent_gearing/module_mm-4.json"
+     }
+    ],
+    "assets": {
+     "plate_svg": "plates/cam_intermittent.intermittent_gearing.svg",
+     "animated_svg": "plates/cam_intermittent.intermittent_gearing.animated.svg",
+     "model_glb": "models/cam_intermittent.intermittent_gearing.glb",
+     "thumbnail_png": "thumbs/cam_intermittent.intermittent_gearing.png",
+     "motion": "motion/cam_intermittent.intermittent_gearing/default.json"
+    },
+    "links": {
+     "html": "mechanisms/cam_intermittent.intermittent_gearing/",
+     "json": "api/v1/mechanisms/cam_intermittent.intermittent_gearing.json",
+     "markdown": "md/cam_intermittent.intermittent_gearing.md"
+    }
+   }
+  },
+  {
+   "tool": "get_mechanism",
+   "arguments": {
+    "id": "cam_intermittent.geneva_drive"
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "id": "cam_intermittent.geneva_drive",
+    "canonical_name": "Geneva drive",
+    "aliases": {
+     "en": [
+      "Geneva mechanism",
+      "Geneva wheel",
+      "Maltese cross mechanism",
+      "external Geneva"
+     ],
+     "fr": [
+      "croix de Malte",
+      "mécanisme à croix de Malte"
+     ],
+     "de": [
+      "Malteserkreuzgetriebe",
+      "Malteserkreuz"
+     ]
+    },
+    "family": "cam_intermittent",
+    "subfamily": "geneva",
+    "functions": [
+     "index_intermittent_rotation"
+    ],
+    "input_motion": "rotary_continuous",
+    "output_motion": "rotary_intermittent",
+    "dof": 1,
+    "compliant": "none",
+    "solver": "event",
+    "summary": "A pin on a steadily turning crank enters a slotted wheel, turns it one step, and leaves it locked until the next turn.",
+    "params": [
+     {
+      "name": "slots_count",
+      "unit": "count",
+      "default": 4.0,
+      "range": [
+       3.0,
+       8.0
+      ],
+      "description": "Number of slots, which is the number of steps per turn of the wheel."
+     },
+     {
+      "name": "crank_mm",
+      "unit": "mm",
+      "default": 30.0,
+      "range": [
+       20.0,
+       40.0
+      ],
+      "description": "Distance from the crank shaft to the driving pin."
+     }
+    ],
+    "hero_params": [
+     "slots_count",
+     "crank_mm"
+    ],
+    "traits": {
+     "backlash": null,
+     "backdrivable": false,
+     "self_locking": null,
+     "actuator_count": 1,
+     "part_count": 3,
+     "monolithic": false
+    },
+    "alternatives": [],
+    "variant_of": null,
+    "composed_of": [],
+    "bio_analogues": [],
+    "scale_classes": [
+     "micro",
+     "desktop",
+     "mid",
+     "industrial"
+    ],
+    "former_ids": [],
+    "review_status": "unreviewed",
+    "updated_at": "2026-12-09",
+    "family_label": "Cams and intermittent motion",
+    "function_labels": {
+     "index_intermittent_rotation": "Intermittent indexing"
+    },
+    "readme": {
+     "What it does": "Turns continuous rotation into rotation in equal steps with a rest between them, holding the output still during each rest.",
+     "How it works": "The driving crank carries a pin and a locking disc. The driven wheel has radial slots. Once per turn the pin enters a slot, swings the wheel through one step, and leaves. The geometry is chosen so the pin enters and leaves along the line of the slot, which starts and stops the wheel without a blow. For the rest of the turn the curved rim of the locking disc sits in a matching hollow of the wheel and holds it.",
+     "Typical uses": "Film projectors, indexing tables, bottle filling and assembly lines, tool changers, counters and watch winding stops.",
+     "Choosing parameters": "The number of slots sets the step: four slots give quarter turns. It also fixes the timing: the wheel moves for one half minus one over the slot count of each crank turn. The centre distance follows from the crank radius and the slot count. More slots give a gentler motion.",
+     "Strengths": "Exact steps with positive locking at rest and no stops or sensors. Compact, and made of two flat parts.",
+     "Watch out for": "Speed peaks at the middle of each step, with an acceleration peak just before and just after it; both rise sharply with few slots, and three-slot wheels are harsh. The dwell time cannot be chosen freely. Wear of the pin and slot adds play at rest.",
+     "Alternatives": "A ratchet steps by any small angle but does not lock both ways. An indexing cam gives chosen dwell and smoother motion. A stepper motor indexes in software."
+    },
+    "checks": [
+     {
+      "quantity": "genevas.0.step_deg",
+      "formula": "360 / slots_count",
+      "tolerance_percent": 0.5,
+      "note": "The wheel advances one slot per turn of the crank."
+     },
+     {
+      "quantity": "genevas.0.motion_fraction",
+      "formula": "0.5 - 1 / slots_count",
+      "tolerance_percent": 0.5,
+      "note": "Fraction of the crank turn during which the wheel moves."
+     },
+     {
+      "quantity": "outputs.wheel_angle_deg.stroke",
+      "formula": "360 / slots_count",
+      "tolerance_percent": 0.5,
+      "note": "Net turn of the wheel in one crank turn."
+     }
+    ],
+    "check_symbols": {},
+    "computed": {
+     "mobility": 1,
+     "grubler_count": 1,
+     "redundant_constraints": 0,
+     "cycle": {
+      "input": "crank_angle_deg",
+      "unit": "deg",
+      "from": 0.0,
+      "to": 360.0,
+      "mode": "rotate",
+      "frames": 120
+     },
+     "outputs": {
+      "wheel_angle_deg": {
+       "unit": "deg",
+       "min": -90.0,
+       "max": 0.0,
+       "stroke": 90.0,
+       "at_min": 225.0,
+       "at_max": 0.0,
+       "net_per_cycle": -90.0,
+       "velocity_ratio": {
+        "unit": "deg/deg",
+        "min": -2.41421,
+        "max": 0.0,
+        "start": 0.0,
+        "mean": -0.25
+       },
+       "dwell_fraction": 0.758333,
+       "mechanical_advantage": {
+        "unit": "ratio",
+        "min": 0.414214,
+        "max": null,
+        "note": "ideal, without friction; max is null where the output stops while the input moves"
+       }
+      }
+     },
+     "primary_output": "wheel_angle_deg",
+     "singular_inputs": {
+      "unit": "deg",
+      "at": []
+     },
+     "genevas": [
+      {
+       "joint": "slot",
+       "slots": 4,
+       "step_deg": 90.0,
+       "motion_fraction": 0.25,
+       "wheel_radius_mm": 30.0
+      }
+     ]
+    },
+    "motion_signature": {
+     "input": "rotary_continuous",
+     "output": "rotary_intermittent",
+     "paths": {},
+     "profiles": {
+      "wheel_angle_deg": [
+       0.0,
+       -0.87973,
+       -0.0,
+       0.39393,
+       0.0,
+       -0.21821,
+       -0.0,
+       0.12601,
+       0.0,
+       -0.07196,
+       -0.0,
+       0.03997,
+       -0.0,
+       -0.02184,
+       0.0,
+       0.01229
+      ]
+     }
+    },
+    "gates": [
+     {
+      "gate": "mobility",
+      "passed": true,
+      "detail": "1 degree(s) of freedom on every frame",
+      "variants_checked": 9
+     },
+     {
+      "gate": "closure",
+      "passed": true,
+      "detail": "largest joint error 8e-15 mm over 120 frames",
+      "variants_checked": 9
+     },
+     {
+      "gate": "continuity",
+      "passed": true,
+      "detail": "no jump between consecutive frames (2 step halvings)",
+      "variants_checked": 9
+     },
+     {
+      "gate": "cycle",
+      "passed": true,
+      "detail": "full 360 deg rotation completed; every body and traced path closes",
+      "variants_checked": 9
+     },
+     {
+      "gate": "closed_form",
+      "passed": true,
+      "detail": "genevas.0.step_deg within 0%; genevas.0.motion_fraction within 0%; outputs.wheel_angle_deg.stroke within 0%",
+      "variants_checked": 9
+     },
+     {
+      "gate": "frame",
+      "passed": true,
+      "detail": "swept extent 105.2 mm fits the plate",
+      "variants_checked": 9
+     },
+     {
+      "gate": "contact",
+      "passed": true,
+      "detail": "no cam in this mechanism",
+      "variants_checked": 9
+     },
+     {
+      "gate": "text",
+      "passed": true,
+      "detail": "all sections present, 261 words, no banned words, no source information",
+      "variants_checked": 1
+     }
+    ],
+    "variants": [
+     {
+      "name": "default",
+      "params": {
+       "slots_count": 4.0,
+       "crank_mm": 30.0
+      },
+      "motion": "motion/cam_intermittent.geneva_drive/default.json"
+     },
+     {
+      "name": "slots_count-0",
+      "params": {
+       "slots_count": 3.0,
+       "crank_mm": 30.0
+      },
+      "motion": "motion/cam_intermittent.geneva_drive/slots_count-0.json"
+     },
+     {
+      "name": "slots_count-2",
+      "params": {
+       "slots_count": 6.0,
+       "crank_mm": 30.0
+      },
+      "motion": "motion/cam_intermittent.geneva_drive/slots_count-2.json"
+     },
+     {
+      "name": "slots_count-3",
+      "params": {
+       "slots_count": 7.0,
+       "crank_mm": 30.0
+      },
+      "motion": "motion/cam_intermittent.geneva_drive/slots_count-3.json"
+     },
+     {
+      "name": "slots_count-4",
+      "params": {
+       "slots_count": 8.0,
+       "crank_mm": 30.0
+      },
+      "motion": "motion/cam_intermittent.geneva_drive/slots_count-4.json"
+     },
+     {
+      "name": "crank_mm-0",
+      "params": {
+       "slots_count": 4.0,
+       "crank_mm": 20.0
+      },
+      "motion": "motion/cam_intermittent.geneva_drive/crank_mm-0.json"
+     },
+     {
+      "name": "crank_mm-1",
+      "params": {
+       "slots_count": 4.0,
+       "crank_mm": 25.0
+      },
+      "motion": "motion/cam_intermittent.geneva_drive/crank_mm-1.json"
+     },
+     {
+      "name": "crank_mm-3",
+      "params": {
+       "slots_count": 4.0,
+       "crank_mm": 35.0
+      },
+      "motion": "motion/cam_intermittent.geneva_drive/crank_mm-3.json"
+     },
+     {
+      "name": "crank_mm-4",
+      "params": {
+       "slots_count": 4.0,
+       "crank_mm": 40.0
+      },
+      "motion": "motion/cam_intermittent.geneva_drive/crank_mm-4.json"
+     }
+    ],
+    "assets": {
+     "plate_svg": "plates/cam_intermittent.geneva_drive.svg",
+     "animated_svg": "plates/cam_intermittent.geneva_drive.animated.svg",
+     "model_glb": "models/cam_intermittent.geneva_drive.glb",
+     "thumbnail_png": "thumbs/cam_intermittent.geneva_drive.png",
+     "motion": "motion/cam_intermittent.geneva_drive/default.json"
+    },
+    "links": {
+     "html": "mechanisms/cam_intermittent.geneva_drive/",
+     "json": "api/v1/mechanisms/cam_intermittent.geneva_drive.json",
+     "markdown": "md/cam_intermittent.geneva_drive.md"
+    }
+   }
+  },
+  {
+   "tool": "simulate_mechanism",
+   "arguments": {
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 3
+    },
+    "trajectory": true
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 3.0,
+     "crank_mm": 30.0
+    },
+    "gates": [
+     {
+      "gate": "mobility",
+      "passed": true,
+      "detail": "1 degree(s) of freedom on every frame"
+     },
+     {
+      "gate": "closure",
+      "passed": true,
+      "detail": "largest joint error 1.4e-14 mm over 120 frames"
+     },
+     {
+      "gate": "continuity",
+      "passed": true,
+      "detail": "no jump between consecutive frames (15 step halvings)"
+     },
+     {
+      "gate": "cycle",
+      "passed": true,
+      "detail": "full 360 deg rotation completed; every body and traced path closes"
+     },
+     {
+      "gate": "closed_form",
+      "passed": true,
+      "detail": "genevas.0.step_deg within 0%; genevas.0.motion_fraction within 0.0002%; outputs.wheel_angle_deg.stroke within 0%"
+     },
+     {
+      "gate": "contact",
+      "passed": true,
+      "detail": "no cam in this mechanism"
+     },
+     {
+      "gate": "frame",
+      "passed": true,
+      "detail": "swept extent 84.6 mm fits the plate"
+     }
+    ],
+    "passed": true,
+    "computed": {
+     "mobility": 1,
+     "grubler_count": 1,
+     "redundant_constraints": 0,
+     "cycle": {
+      "input": "crank_angle_deg",
+      "unit": "deg",
+      "from": 0.0,
+      "to": 360.0,
+      "mode": "rotate",
+      "frames": 120
+     },
+     "outputs": {
+      "wheel_angle_deg": {
+       "unit": "deg",
+       "min": -120.0,
+       "max": 0.0,
+       "stroke": 120.0,
+       "at_min": 210.0,
+       "at_max": 0.0,
+       "net_per_cycle": -120.0,
+       "velocity_ratio": {
+        "unit": "deg/deg",
+        "min": -6.4641,
+        "max": 0.0,
+        "start": 0.0,
+        "mean": -0.333333
+       },
+       "dwell_fraction": 0.858333,
+       "mechanical_advantage": {
+        "unit": "ratio",
+        "min": 0.154701,
+        "max": null,
+        "note": "ideal, without friction; max is null where the output stops while the input moves"
+       }
+      }
+     },
+     "primary_output": "wheel_angle_deg",
+     "singular_inputs": {
+      "unit": "deg",
+      "at": []
+     },
+     "genevas": [
+      {
+       "joint": "slot",
+       "slots": 3,
+       "step_deg": 120.0,
+       "motion_fraction": 0.166667,
+       "wheel_radius_mm": 17.3205
+      }
+     ]
+    },
+    "motion_signature": {
+     "input": "rotary_continuous",
+     "output": "rotary_intermittent",
+     "paths": {},
+     "profiles": {
+      "wheel_angle_deg": [
+       0.0,
+       -0.84075,
+       -0.0,
+       0.40564,
+       0.0,
+       -0.25492,
+       -0.0,
+       0.1762,
+       0.0,
+       -0.12715,
+       -0.0,
+       0.09371,
+       0.0,
+       -0.06983,
+       -0.0,
+       0.0524
+      ]
+     }
+    },
+    "trajectory": {
+     "inputs": [
+      0.0,
+      3.0,
+      6.0,
+      9.0,
+      12.0,
+      15.0,
+      18.0,
+      21.0,
+      24.0,
+      27.0,
+      30.0,
+      33.0,
+      36.0,
+      39.0,
+      42.0,
+      45.0,
+      48.0,
+      51.0,
+      54.0,
+      57.0,
+      60.0,
+      63.0,
+      66.0,
+      69.0,
+      72.0,
+      75.0,
+      78.0,
+      81.0,
+      84.0,
+      87.0,
+      90.0,
+      93.0,
+      96.0,
+      99.0,
+      102.0,
+      105.0,
+      108.0,
+      111.0,
+      114.0,
+      117.0,
+      120.0,
+      123.0,
+      126.0,
+      129.0,
+      132.0,
+      135.0,
+      138.0,
+      141.0,
+      144.0,
+      147.0,
+      150.0,
+      153.0,
+      156.0,
+      159.0,
+      162.0,
+      165.0,
+      168.0,
+      171.0,
+      174.0,
+      177.0,
+      180.0,
+      183.0,
+      186.0,
+      189.0,
+      192.0,
+      195.0,
+      198.0,
+      201.0,
+      204.0,
+      207.0,
+      210.0,
+      213.0,
+      216.0,
+      219.0,
+      222.0,
+      225.0,
+      228.0,
+      231.0,
+      234.0,
+      237.0,
+      240.0,
+      243.0,
+      246.0,
+      249.0,
+      252.0,
+      255.0,
+      258.0,
+      261.0,
+      264.0,
+      267.0,
+      270.0,
+      273.0,
+      276.0,
+      279.0,
+      282.0,
+      285.0,
+      288.0,
+      291.0,
+      294.0,
+      297.0,
+      300.0,
+      303.0,
+      306.0,
+      309.0,
+      312.0,
+      315.0,
+      318.0,
+      321.0,
+      324.0,
+      327.0,
+      330.0,
+      333.0,
+      336.0,
+      339.0,
+      342.0,
+      345.0,
+      348.0,
+      351.0,
+      354.0,
+      357.0,
+      360.0
+     ],
+     "outputs": {
+      "wheel_angle_deg": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.149561,
+       -0.663798,
+       -1.675406,
+       -3.385118,
+       -6.10587,
+       -10.337008,
+       -16.873086,
+       -26.872567,
+       -41.461932,
+       -60.0,
+       -78.538068,
+       -93.127433,
+       -103.126914,
+       -109.662992,
+       -113.89413,
+       -116.614882,
+       -118.324594,
+       -119.336202,
+       -119.850439,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0,
+       -120.0
+      ]
+     },
+     "traces": {}
+    }
+   }
+  },
+  {
+   "tool": "simulate_mechanism",
+   "arguments": {
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 4
+    },
+    "trajectory": true
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 4.0,
+     "crank_mm": 30.0
+    },
+    "gates": [
+     {
+      "gate": "mobility",
+      "passed": true,
+      "detail": "1 degree(s) of freedom on every frame"
+     },
+     {
+      "gate": "closure",
+      "passed": true,
+      "detail": "largest joint error 8e-15 mm over 120 frames"
+     },
+     {
+      "gate": "continuity",
+      "passed": true,
+      "detail": "no jump between consecutive frames (2 step halvings)"
+     },
+     {
+      "gate": "cycle",
+      "passed": true,
+      "detail": "full 360 deg rotation completed; every body and traced path closes"
+     },
+     {
+      "gate": "closed_form",
+      "passed": true,
+      "detail": "genevas.0.step_deg within 0%; genevas.0.motion_fraction within 0%; outputs.wheel_angle_deg.stroke within 0%"
+     },
+     {
+      "gate": "contact",
+      "passed": true,
+      "detail": "no cam in this mechanism"
+     },
+     {
+      "gate": "frame",
+      "passed": true,
+      "detail": "swept extent 105.2 mm fits the plate"
+     }
+    ],
+    "passed": true,
+    "computed": {
+     "mobility": 1,
+     "grubler_count": 1,
+     "redundant_constraints": 0,
+     "cycle": {
+      "input": "crank_angle_deg",
+      "unit": "deg",
+      "from": 0.0,
+      "to": 360.0,
+      "mode": "rotate",
+      "frames": 120
+     },
+     "outputs": {
+      "wheel_angle_deg": {
+       "unit": "deg",
+       "min": -90.0,
+       "max": 0.0,
+       "stroke": 90.0,
+       "at_min": 225.0,
+       "at_max": 0.0,
+       "net_per_cycle": -90.0,
+       "velocity_ratio": {
+        "unit": "deg/deg",
+        "min": -2.41421,
+        "max": 0.0,
+        "start": 0.0,
+        "mean": -0.25
+       },
+       "dwell_fraction": 0.758333,
+       "mechanical_advantage": {
+        "unit": "ratio",
+        "min": 0.414214,
+        "max": null,
+        "note": "ideal, without friction; max is null where the output stops while the input moves"
+       }
+      }
+     },
+     "primary_output": "wheel_angle_deg",
+     "singular_inputs": {
+      "unit": "deg",
+      "at": []
+     },
+     "genevas": [
+      {
+       "joint": "slot",
+       "slots": 4,
+       "step_deg": 90.0,
+       "motion_fraction": 0.25,
+       "wheel_radius_mm": 30.0
+      }
+     ]
+    },
+    "motion_signature": {
+     "input": "rotary_continuous",
+     "output": "rotary_intermittent",
+     "paths": {},
+     "profiles": {
+      "wheel_angle_deg": [
+       0.0,
+       -0.87973,
+       -0.0,
+       0.39393,
+       0.0,
+       -0.21821,
+       -0.0,
+       0.12601,
+       0.0,
+       -0.07196,
+       -0.0,
+       0.03997,
+       -0.0,
+       -0.02184,
+       0.0,
+       0.01229
+      ]
+     }
+    },
+    "trajectory": {
+     "inputs": [
+      0.0,
+      3.0,
+      6.0,
+      9.0,
+      12.0,
+      15.0,
+      18.0,
+      21.0,
+      24.0,
+      27.0,
+      30.0,
+      33.0,
+      36.0,
+      39.0,
+      42.0,
+      45.0,
+      48.0,
+      51.0,
+      54.0,
+      57.0,
+      60.0,
+      63.0,
+      66.0,
+      69.0,
+      72.0,
+      75.0,
+      78.0,
+      81.0,
+      84.0,
+      87.0,
+      90.0,
+      93.0,
+      96.0,
+      99.0,
+      102.0,
+      105.0,
+      108.0,
+      111.0,
+      114.0,
+      117.0,
+      120.0,
+      123.0,
+      126.0,
+      129.0,
+      132.0,
+      135.0,
+      138.0,
+      141.0,
+      144.0,
+      147.0,
+      150.0,
+      153.0,
+      156.0,
+      159.0,
+      162.0,
+      165.0,
+      168.0,
+      171.0,
+      174.0,
+      177.0,
+      180.0,
+      183.0,
+      186.0,
+      189.0,
+      192.0,
+      195.0,
+      198.0,
+      201.0,
+      204.0,
+      207.0,
+      210.0,
+      213.0,
+      216.0,
+      219.0,
+      222.0,
+      225.0,
+      228.0,
+      231.0,
+      234.0,
+      237.0,
+      240.0,
+      243.0,
+      246.0,
+      249.0,
+      252.0,
+      255.0,
+      258.0,
+      261.0,
+      264.0,
+      267.0,
+      270.0,
+      273.0,
+      276.0,
+      279.0,
+      282.0,
+      285.0,
+      288.0,
+      291.0,
+      294.0,
+      297.0,
+      300.0,
+      303.0,
+      306.0,
+      309.0,
+      312.0,
+      315.0,
+      318.0,
+      321.0,
+      324.0,
+      327.0,
+      330.0,
+      333.0,
+      336.0,
+      339.0,
+      342.0,
+      345.0,
+      348.0,
+      351.0,
+      354.0,
+      357.0,
+      360.0
+     ],
+     "outputs": {
+      "wheel_angle_deg": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.082858,
+       -0.350506,
+       -0.83616,
+       -1.580294,
+       -2.632195,
+       -4.051589,
+       -5.910015,
+       -8.291184,
+       -11.288901,
+       -15.0,
+       -19.508682,
+       -24.858737,
+       -31.01445,
+       -37.822326,
+       -45.0,
+       -52.177674,
+       -58.98555,
+       -65.141263,
+       -70.491318,
+       -75.0,
+       -78.711099,
+       -81.708816,
+       -84.089985,
+       -85.948411,
+       -87.367805,
+       -88.419706,
+       -89.16384,
+       -89.649494,
+       -89.917142,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0,
+       -90.0
+      ]
+     },
+     "traces": {}
+    }
+   }
+  },
+  {
+   "tool": "simulate_mechanism",
+   "arguments": {
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 5
+    },
+    "trajectory": true
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 5.0,
+     "crank_mm": 30.0
+    },
+    "gates": [
+     {
+      "gate": "mobility",
+      "passed": true,
+      "detail": "1 degree(s) of freedom on every frame"
+     },
+     {
+      "gate": "closure",
+      "passed": true,
+      "detail": "largest joint error 9e-15 mm over 120 frames"
+     },
+     {
+      "gate": "continuity",
+      "passed": true,
+      "detail": "no jump between consecutive frames (0 step halvings)"
+     },
+     {
+      "gate": "cycle",
+      "passed": true,
+      "detail": "full 360 deg rotation completed; every body and traced path closes"
+     },
+     {
+      "gate": "closed_form",
+      "passed": true,
+      "detail": "genevas.0.step_deg within 0%; genevas.0.motion_fraction within 0%; outputs.wheel_angle_deg.stroke within 0%"
+     },
+     {
+      "gate": "contact",
+      "passed": true,
+      "detail": "no cam in this mechanism"
+     },
+     {
+      "gate": "frame",
+      "passed": true,
+      "detail": "swept extent 125.2 mm fits the plate"
+     }
+    ],
+    "passed": true,
+    "computed": {
+     "mobility": 1,
+     "grubler_count": 1,
+     "redundant_constraints": 0,
+     "cycle": {
+      "input": "crank_angle_deg",
+      "unit": "deg",
+      "from": 0.0,
+      "to": 360.0,
+      "mode": "rotate",
+      "frames": 120
+     },
+     "outputs": {
+      "wheel_angle_deg": {
+       "unit": "deg",
+       "min": -72.0,
+       "max": 0.0,
+       "stroke": 72.0,
+       "at_min": 234.0,
+       "at_max": 0.0,
+       "net_per_cycle": -72.0,
+       "velocity_ratio": {
+        "unit": "deg/deg",
+        "min": -1.42592,
+        "max": 0.0,
+        "start": 0.0,
+        "mean": -0.2
+       },
+       "dwell_fraction": 0.708333,
+       "mechanical_advantage": {
+        "unit": "ratio",
+        "min": 0.701302,
+        "max": null,
+        "note": "ideal, without friction; max is null where the output stops while the input moves"
+       }
+      }
+     },
+     "primary_output": "wheel_angle_deg",
+     "singular_inputs": {
+      "unit": "deg",
+      "at": []
+     },
+     "genevas": [
+      {
+       "joint": "slot",
+       "slots": 5,
+       "step_deg": 72.0,
+       "motion_fraction": 0.3,
+       "wheel_radius_mm": 41.2915
+      }
+     ]
+    },
+    "motion_signature": {
+     "input": "rotary_continuous",
+     "output": "rotary_intermittent",
+     "paths": {},
+     "profiles": {
+      "wheel_angle_deg": [
+       0.0,
+       -0.90342,
+       -0.0,
+       0.37601,
+       0.0,
+       -0.18283,
+       -0.0,
+       0.08627,
+       0.0,
+       -0.03672,
+       -0.0,
+       0.01379,
+       -0.0,
+       -0.00526,
+       0.0,
+       0.00314
+      ]
+     }
+    },
+    "trajectory": {
+     "inputs": [
+      0.0,
+      3.0,
+      6.0,
+      9.0,
+      12.0,
+      15.0,
+      18.0,
+      21.0,
+      24.0,
+      27.0,
+      30.0,
+      33.0,
+      36.0,
+      39.0,
+      42.0,
+      45.0,
+      48.0,
+      51.0,
+      54.0,
+      57.0,
+      60.0,
+      63.0,
+      66.0,
+      69.0,
+      72.0,
+      75.0,
+      78.0,
+      81.0,
+      84.0,
+      87.0,
+      90.0,
+      93.0,
+      96.0,
+      99.0,
+      102.0,
+      105.0,
+      108.0,
+      111.0,
+      114.0,
+      117.0,
+      120.0,
+      123.0,
+      126.0,
+      129.0,
+      132.0,
+      135.0,
+      138.0,
+      141.0,
+      144.0,
+      147.0,
+      150.0,
+      153.0,
+      156.0,
+      159.0,
+      162.0,
+      165.0,
+      168.0,
+      171.0,
+      174.0,
+      177.0,
+      180.0,
+      183.0,
+      186.0,
+      189.0,
+      192.0,
+      195.0,
+      198.0,
+      201.0,
+      204.0,
+      207.0,
+      210.0,
+      213.0,
+      216.0,
+      219.0,
+      222.0,
+      225.0,
+      228.0,
+      231.0,
+      234.0,
+      237.0,
+      240.0,
+      243.0,
+      246.0,
+      249.0,
+      252.0,
+      255.0,
+      258.0,
+      261.0,
+      264.0,
+      267.0,
+      270.0,
+      273.0,
+      276.0,
+      279.0,
+      282.0,
+      285.0,
+      288.0,
+      291.0,
+      294.0,
+      297.0,
+      300.0,
+      303.0,
+      306.0,
+      309.0,
+      312.0,
+      315.0,
+      318.0,
+      321.0,
+      324.0,
+      327.0,
+      330.0,
+      333.0,
+      336.0,
+      339.0,
+      342.0,
+      345.0,
+      348.0,
+      351.0,
+      354.0,
+      357.0,
+      360.0
+     ],
+     "outputs": {
+      "wheel_angle_deg": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.059304,
+       -0.246782,
+       -0.578207,
+       -1.071405,
+       -1.746391,
+       -2.62543,
+       -3.73293,
+       -5.095076,
+       -6.73905,
+       -8.691652,
+       -10.977097,
+       -13.613822,
+       -16.610235,
+       -19.959697,
+       -23.63551,
+       -27.587282,
+       -31.740399,
+       -36.0,
+       -40.259601,
+       -44.412718,
+       -48.36449,
+       -52.040303,
+       -55.389765,
+       -58.386178,
+       -61.022903,
+       -63.308348,
+       -65.26095,
+       -66.904924,
+       -68.26707,
+       -69.37457,
+       -70.253609,
+       -70.928595,
+       -71.421793,
+       -71.753218,
+       -71.940696,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0,
+       -72.0
+      ]
+     },
+     "traces": {}
+    }
+   }
+  },
+  {
+   "tool": "simulate_mechanism",
+   "arguments": {
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 6
+    },
+    "trajectory": true
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 6.0,
+     "crank_mm": 30.0
+    },
+    "gates": [
+     {
+      "gate": "mobility",
+      "passed": true,
+      "detail": "1 degree(s) of freedom on every frame"
+     },
+     {
+      "gate": "closure",
+      "passed": true,
+      "detail": "largest joint error 1e-14 mm over 120 frames"
+     },
+     {
+      "gate": "continuity",
+      "passed": true,
+      "detail": "no jump between consecutive frames (0 step halvings)"
+     },
+     {
+      "gate": "cycle",
+      "passed": true,
+      "detail": "full 360 deg rotation completed; every body and traced path closes"
+     },
+     {
+      "gate": "closed_form",
+      "passed": true,
+      "detail": "genevas.0.step_deg within 0%; genevas.0.motion_fraction within 0.0001%; outputs.wheel_angle_deg.stroke within 0%"
+     },
+     {
+      "gate": "contact",
+      "passed": true,
+      "detail": "no cam in this mechanism"
+     },
+     {
+      "gate": "frame",
+      "passed": true,
+      "detail": "swept extent 145.0 mm fits the plate"
+     }
+    ],
+    "passed": true,
+    "computed": {
+     "mobility": 1,
+     "grubler_count": 1,
+     "redundant_constraints": 0,
+     "cycle": {
+      "input": "crank_angle_deg",
+      "unit": "deg",
+      "from": 0.0,
+      "to": 360.0,
+      "mode": "rotate",
+      "frames": 120
+     },
+     "outputs": {
+      "wheel_angle_deg": {
+       "unit": "deg",
+       "min": -60.0,
+       "max": 0.0,
+       "stroke": 60.0,
+       "at_min": 240.0,
+       "at_max": 0.0,
+       "net_per_cycle": -60.0,
+       "velocity_ratio": {
+        "unit": "deg/deg",
+        "min": -1.0,
+        "max": 3.94746e-17,
+        "start": 0.0,
+        "mean": -0.166667
+       },
+       "dwell_fraction": 0.675,
+       "mechanical_advantage": {
+        "unit": "ratio",
+        "min": 1.0,
+        "max": null,
+        "note": "ideal, without friction; max is null where the output stops while the input moves"
+       }
+      }
+     },
+     "primary_output": "wheel_angle_deg",
+     "singular_inputs": {
+      "unit": "deg",
+      "at": []
+     },
+     "genevas": [
+      {
+       "joint": "slot",
+       "slots": 6,
+       "step_deg": 60.0,
+       "motion_fraction": 0.333333,
+       "wheel_radius_mm": 51.9615
+      }
+     ]
+    },
+    "motion_signature": {
+     "input": "rotary_continuous",
+     "output": "rotary_intermittent",
+     "paths": {},
+     "profiles": {
+      "wheel_angle_deg": [
+       0.0,
+       -0.91849,
+       -0.0,
+       0.35874,
+       0.0,
+       -0.15458,
+       -0.0,
+       0.05904,
+       -0.0,
+       -0.0171,
+       0.0,
+       0.00312,
+       -0.0,
+       -0.00119,
+       0.0,
+       0.00209
+      ]
+     }
+    },
+    "trajectory": {
+     "inputs": [
+      0.0,
+      3.0,
+      6.0,
+      9.0,
+      12.0,
+      15.0,
+      18.0,
+      21.0,
+      24.0,
+      27.0,
+      30.0,
+      33.0,
+      36.0,
+      39.0,
+      42.0,
+      45.0,
+      48.0,
+      51.0,
+      54.0,
+      57.0,
+      60.0,
+      63.0,
+      66.0,
+      69.0,
+      72.0,
+      75.0,
+      78.0,
+      81.0,
+      84.0,
+      87.0,
+      90.0,
+      93.0,
+      96.0,
+      99.0,
+      102.0,
+      105.0,
+      108.0,
+      111.0,
+      114.0,
+      117.0,
+      120.0,
+      123.0,
+      126.0,
+      129.0,
+      132.0,
+      135.0,
+      138.0,
+      141.0,
+      144.0,
+      147.0,
+      150.0,
+      153.0,
+      156.0,
+      159.0,
+      162.0,
+      165.0,
+      168.0,
+      171.0,
+      174.0,
+      177.0,
+      180.0,
+      183.0,
+      186.0,
+      189.0,
+      192.0,
+      195.0,
+      198.0,
+      201.0,
+      204.0,
+      207.0,
+      210.0,
+      213.0,
+      216.0,
+      219.0,
+      222.0,
+      225.0,
+      228.0,
+      231.0,
+      234.0,
+      237.0,
+      240.0,
+      243.0,
+      246.0,
+      249.0,
+      252.0,
+      255.0,
+      258.0,
+      261.0,
+      264.0,
+      267.0,
+      270.0,
+      273.0,
+      276.0,
+      279.0,
+      282.0,
+      285.0,
+      288.0,
+      291.0,
+      294.0,
+      297.0,
+      300.0,
+      303.0,
+      306.0,
+      309.0,
+      312.0,
+      315.0,
+      318.0,
+      321.0,
+      324.0,
+      327.0,
+      330.0,
+      333.0,
+      336.0,
+      339.0,
+      342.0,
+      345.0,
+      348.0,
+      351.0,
+      354.0,
+      357.0,
+      360.0
+     ],
+     "outputs": {
+      "wheel_angle_deg": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.046747,
+       -0.192852,
+       -0.447693,
+       -0.821424,
+       -1.32495,
+       -1.969841,
+       -2.768179,
+       -3.732301,
+       -4.874412,
+       -6.206023,
+       -7.737198,
+       -9.475577,
+       -11.425191,
+       -13.585115,
+       -15.948087,
+       -18.499275,
+       -21.215459,
+       -24.06491,
+       -27.008197,
+       -30.0,
+       -32.991803,
+       -35.93509,
+       -38.784541,
+       -41.500725,
+       -44.051913,
+       -46.414885,
+       -48.574809,
+       -50.524423,
+       -52.262802,
+       -53.793977,
+       -55.125588,
+       -56.267699,
+       -57.231821,
+       -58.030159,
+       -58.67505,
+       -59.178576,
+       -59.552307,
+       -59.807148,
+       -59.953253,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0,
+       -60.0
+      ]
+     },
+     "traces": {}
+    }
+   }
+  },
+  {
+   "tool": "simulate_mechanism",
+   "arguments": {
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 7
+    },
+    "trajectory": true
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 7.0,
+     "crank_mm": 30.0
+    },
+    "gates": [
+     {
+      "gate": "mobility",
+      "passed": true,
+      "detail": "1 degree(s) of freedom on every frame"
+     },
+     {
+      "gate": "closure",
+      "passed": true,
+      "detail": "largest joint error 3.4e-17 mm over 120 frames"
+     },
+     {
+      "gate": "continuity",
+      "passed": true,
+      "detail": "no jump between consecutive frames (0 step halvings)"
+     },
+     {
+      "gate": "cycle",
+      "passed": true,
+      "detail": "full 360 deg rotation completed; every body and traced path closes"
+     },
+     {
+      "gate": "closed_form",
+      "passed": true,
+      "detail": "genevas.0.step_deg within 5.6e-05%; genevas.0.motion_fraction within 4e-05%; outputs.wheel_angle_deg.stroke within 5.6e-05%"
+     },
+     {
+      "gate": "contact",
+      "passed": true,
+      "detail": "no cam in this mechanism"
+     },
+     {
+      "gate": "frame",
+      "passed": true,
+      "detail": "swept extent 164.6 mm fits the plate"
+     }
+    ],
+    "passed": true,
+    "computed": {
+     "mobility": 1,
+     "grubler_count": 1,
+     "redundant_constraints": 0,
+     "cycle": {
+      "input": "crank_angle_deg",
+      "unit": "deg",
+      "from": 0.0,
+      "to": 360.0,
+      "mode": "rotate",
+      "frames": 120
+     },
+     "outputs": {
+      "wheel_angle_deg": {
+       "unit": "deg",
+       "min": -51.4286,
+       "max": 0.0,
+       "stroke": 51.4286,
+       "at_min": 246.0,
+       "at_max": 0.0,
+       "net_per_cycle": -51.4286,
+       "velocity_ratio": {
+        "unit": "deg/deg",
+        "min": -0.766422,
+        "max": 0.0,
+        "start": 0.0,
+        "mean": -0.142857
+       },
+       "dwell_fraction": 0.658333,
+       "mechanical_advantage": {
+        "unit": "ratio",
+        "min": 1.30476,
+        "max": null,
+        "note": "ideal, without friction; max is null where the output stops while the input moves"
+       }
+      }
+     },
+     "primary_output": "wheel_angle_deg",
+     "singular_inputs": {
+      "unit": "deg",
+      "at": []
+     },
+     "genevas": [
+      {
+       "joint": "slot",
+       "slots": 7,
+       "step_deg": 51.4286,
+       "motion_fraction": 0.357143,
+       "wheel_radius_mm": 62.2956
+      }
+     ]
+    },
+    "motion_signature": {
+     "input": "rotary_continuous",
+     "output": "rotary_intermittent",
+     "paths": {},
+     "profiles": {
+      "wheel_angle_deg": [
+       0.0,
+       -0.92875,
+       -0.0,
+       0.3437,
+       0.0,
+       -0.13272,
+       -0.0,
+       0.04049,
+       0.0,
+       -0.00619,
+       -0.0,
+       -0.00085,
+       -0.0,
+       -0.00083,
+       0.0,
+       0.00227
+      ]
+     }
+    },
+    "trajectory": {
+     "inputs": [
+      0.0,
+      3.0,
+      6.0,
+      9.0,
+      12.0,
+      15.0,
+      18.0,
+      21.0,
+      24.0,
+      27.0,
+      30.0,
+      33.0,
+      36.0,
+      39.0,
+      42.0,
+      45.0,
+      48.0,
+      51.0,
+      54.0,
+      57.0,
+      60.0,
+      63.0,
+      66.0,
+      69.0,
+      72.0,
+      75.0,
+      78.0,
+      81.0,
+      84.0,
+      87.0,
+      90.0,
+      93.0,
+      96.0,
+      99.0,
+      102.0,
+      105.0,
+      108.0,
+      111.0,
+      114.0,
+      117.0,
+      120.0,
+      123.0,
+      126.0,
+      129.0,
+      132.0,
+      135.0,
+      138.0,
+      141.0,
+      144.0,
+      147.0,
+      150.0,
+      153.0,
+      156.0,
+      159.0,
+      162.0,
+      165.0,
+      168.0,
+      171.0,
+      174.0,
+      177.0,
+      180.0,
+      183.0,
+      186.0,
+      189.0,
+      192.0,
+      195.0,
+      198.0,
+      201.0,
+      204.0,
+      207.0,
+      210.0,
+      213.0,
+      216.0,
+      219.0,
+      222.0,
+      225.0,
+      228.0,
+      231.0,
+      234.0,
+      237.0,
+      240.0,
+      243.0,
+      246.0,
+      249.0,
+      252.0,
+      255.0,
+      258.0,
+      261.0,
+      264.0,
+      267.0,
+      270.0,
+      273.0,
+      276.0,
+      279.0,
+      282.0,
+      285.0,
+      288.0,
+      291.0,
+      294.0,
+      297.0,
+      300.0,
+      303.0,
+      306.0,
+      309.0,
+      312.0,
+      315.0,
+      318.0,
+      321.0,
+      324.0,
+      327.0,
+      330.0,
+      333.0,
+      336.0,
+      339.0,
+      342.0,
+      345.0,
+      348.0,
+      351.0,
+      354.0,
+      357.0,
+      360.0
+     ],
+     "outputs": {
+      "wheel_angle_deg": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.007023,
+       -0.080034,
+       -0.237266,
+       -0.485122,
+       -0.83031,
+       -1.279775,
+       -1.840605,
+       -2.519884,
+       -3.324504,
+       -4.260908,
+       -5.334769,
+       -6.550595,
+       -7.91126,
+       -9.417487,
+       -11.067294,
+       -12.855457,
+       -14.773056,
+       -16.807163,
+       -18.940769,
+       -21.153008,
+       -23.41971,
+       -25.714286,
+       -28.008861,
+       -30.275564,
+       -32.487802,
+       -34.621409,
+       -36.655515,
+       -38.573114,
+       -40.361278,
+       -42.011084,
+       -43.517311,
+       -44.877977,
+       -46.093802,
+       -47.167664,
+       -48.104068,
+       -48.908688,
+       -49.587967,
+       -50.148796,
+       -50.598261,
+       -50.943449,
+       -51.191306,
+       -51.348538,
+       -51.421549,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571,
+       -51.428571
+      ]
+     },
+     "traces": {}
+    }
+   }
+  },
+  {
+   "tool": "simulate_mechanism",
+   "arguments": {
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 8
+    },
+    "trajectory": true
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 8.0,
+     "crank_mm": 30.0
+    },
+    "gates": [
+     {
+      "gate": "mobility",
+      "passed": true,
+      "detail": "1 degree(s) of freedom on every frame"
+     },
+     {
+      "gate": "closure",
+      "passed": true,
+      "detail": "largest joint error 3e-17 mm over 120 frames"
+     },
+     {
+      "gate": "continuity",
+      "passed": true,
+      "detail": "no jump between consecutive frames (0 step halvings)"
+     },
+     {
+      "gate": "cycle",
+      "passed": true,
+      "detail": "full 360 deg rotation completed; every body and traced path closes"
+     },
+     {
+      "gate": "closed_form",
+      "passed": true,
+      "detail": "genevas.0.step_deg within 0%; genevas.0.motion_fraction within 0%; outputs.wheel_angle_deg.stroke within 0%"
+     },
+     {
+      "gate": "contact",
+      "passed": true,
+      "detail": "no cam in this mechanism"
+     },
+     {
+      "gate": "frame",
+      "passed": true,
+      "detail": "swept extent 184.1 mm fits the plate"
+     }
+    ],
+    "passed": true,
+    "computed": {
+     "mobility": 1,
+     "grubler_count": 1,
+     "redundant_constraints": 0,
+     "cycle": {
+      "input": "crank_angle_deg",
+      "unit": "deg",
+      "from": 0.0,
+      "to": 360.0,
+      "mode": "rotate",
+      "frames": 120
+     },
+     "outputs": {
+      "wheel_angle_deg": {
+       "unit": "deg",
+       "min": -45.0,
+       "max": 0.0,
+       "stroke": 45.0,
+       "at_min": 249.0,
+       "at_max": 0.0,
+       "net_per_cycle": -45.0,
+       "velocity_ratio": {
+        "unit": "deg/deg",
+        "min": -0.619914,
+        "max": 0.0,
+        "start": 0.0,
+        "mean": -0.125
+       },
+       "dwell_fraction": 0.641667,
+       "mechanical_advantage": {
+        "unit": "ratio",
+        "min": 1.61313,
+        "max": null,
+        "note": "ideal, without friction; max is null where the output stops while the input moves"
+       }
+      }
+     },
+     "primary_output": "wheel_angle_deg",
+     "singular_inputs": {
+      "unit": "deg",
+      "at": []
+     },
+     "genevas": [
+      {
+       "joint": "slot",
+       "slots": 8,
+       "step_deg": 45.0,
+       "motion_fraction": 0.375,
+       "wheel_radius_mm": 72.4264
+      }
+     ]
+    },
+    "motion_signature": {
+     "input": "rotary_continuous",
+     "output": "rotary_intermittent",
+     "paths": {},
+     "profiles": {
+      "wheel_angle_deg": [
+       0.0,
+       -0.93612,
+       -0.0,
+       0.33094,
+       0.0,
+       -0.1157,
+       -0.0,
+       0.02755,
+       0.0,
+       -1e-05,
+       -0.0,
+       -0.00203,
+       -0.0,
+       -0.00138,
+       0.0,
+       0.00235
+      ]
+     }
+    },
+    "trajectory": {
+     "inputs": [
+      0.0,
+      3.0,
+      6.0,
+      9.0,
+      12.0,
+      15.0,
+      18.0,
+      21.0,
+      24.0,
+      27.0,
+      30.0,
+      33.0,
+      36.0,
+      39.0,
+      42.0,
+      45.0,
+      48.0,
+      51.0,
+      54.0,
+      57.0,
+      60.0,
+      63.0,
+      66.0,
+      69.0,
+      72.0,
+      75.0,
+      78.0,
+      81.0,
+      84.0,
+      87.0,
+      90.0,
+      93.0,
+      96.0,
+      99.0,
+      102.0,
+      105.0,
+      108.0,
+      111.0,
+      114.0,
+      117.0,
+      120.0,
+      123.0,
+      126.0,
+      129.0,
+      132.0,
+      135.0,
+      138.0,
+      141.0,
+      144.0,
+      147.0,
+      150.0,
+      153.0,
+      156.0,
+      159.0,
+      162.0,
+      165.0,
+      168.0,
+      171.0,
+      174.0,
+      177.0,
+      180.0,
+      183.0,
+      186.0,
+      189.0,
+      192.0,
+      195.0,
+      198.0,
+      201.0,
+      204.0,
+      207.0,
+      210.0,
+      213.0,
+      216.0,
+      219.0,
+      222.0,
+      225.0,
+      228.0,
+      231.0,
+      234.0,
+      237.0,
+      240.0,
+      243.0,
+      246.0,
+      249.0,
+      252.0,
+      255.0,
+      258.0,
+      261.0,
+      264.0,
+      267.0,
+      270.0,
+      273.0,
+      276.0,
+      279.0,
+      282.0,
+      285.0,
+      288.0,
+      291.0,
+      294.0,
+      297.0,
+      300.0,
+      303.0,
+      306.0,
+      309.0,
+      312.0,
+      315.0,
+      318.0,
+      321.0,
+      324.0,
+      327.0,
+      330.0,
+      333.0,
+      336.0,
+      339.0,
+      342.0,
+      345.0,
+      348.0,
+      351.0,
+      354.0,
+      357.0,
+      360.0
+     ],
+     "outputs": {
+      "wheel_angle_deg": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.008222,
+       -0.075617,
+       -0.21464,
+       -0.429845,
+       -0.725892,
+       -1.107485,
+       -1.579291,
+       -2.145842,
+       -2.811395,
+       -3.579781,
+       -4.454202,
+       -5.437018,
+       -6.52949,
+       -7.731511,
+       -9.041333,
+       -10.455307,
+       -11.967654,
+       -13.570316,
+       -15.252891,
+       -17.002702,
+       -18.805004,
+       -20.643335,
+       -22.5,
+       -24.356665,
+       -26.194996,
+       -27.997298,
+       -29.747109,
+       -31.429684,
+       -33.032346,
+       -34.544693,
+       -35.958667,
+       -37.268489,
+       -38.47051,
+       -39.562982,
+       -40.545798,
+       -41.420219,
+       -42.188605,
+       -42.854158,
+       -43.420709,
+       -43.892515,
+       -44.274108,
+       -44.570155,
+       -44.78536,
+       -44.924383,
+       -44.991778,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0,
+       -45.0
+      ]
+     },
+     "traces": {}
+    }
+   }
+  },
+  {
+   "tool": "simulate_mechanism",
+   "arguments": {
+    "id": "cam_intermittent.geneva_drive",
+    "params": {
+     "slots_count": 9
+    }
+   },
+   "answer": {
+    "library_version": "0.1.0.dev0",
+    "schema_version": "1.0.0",
+    "catalog_hash": "sha256:7b73629a696666063f513709619636332382cfaa83f04635249da15fdbb8453d",
+    "disclaimer": "Computed kinematics. Not checked for strength, fit or manufacture.",
+    "error": {
+     "code": "param_out_of_range",
+     "message": "slots_count = 9 is outside its range 3 to 8"
+    }
+   }
+  }
+ ]
+}
