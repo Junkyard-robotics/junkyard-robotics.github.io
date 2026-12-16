@@ -314,8 +314,6 @@ p { margin: 0 0 1em; }
 .jtag { position: absolute; transform: translate(10px, -50%); font: 600 11px/1.2 var(--mono); background: #ffffffe6; padding: 3px 6px; border-radius: 6px; border-left: 3px solid var(--bearing); white-space: nowrap; color: var(--ink); }
 .jtag small { display: block; font-weight: 400; color: var(--muted); font-size: 10px; }
 .jtag.far { opacity: .7; transform: translate(-100%, -50%) translateX(-10px); border-left: 0; border-right: 3px solid var(--bearing); }
-.jtag.torque { border-left-color: var(--trace); }
-.jtag.torque i { display: inline-block; height: 6px; background: var(--trace); border-radius: 3px; vertical-align: middle; margin-left: 6px; transition: width .1s; }
 .dog-panel { position: absolute; left: 14px; bottom: 14px; z-index: 5; background: #fffffff0; border-radius: 12px; padding: 12px 14px; font: 12px var(--mono); min-width: 250px; box-shadow: 0 6px 20px -10px #0004; opacity: 0; transition: opacity .4s; }
 .dog-panel.on { opacity: 1; }
 .dog-panel h5 { margin: 0 0 6px; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
@@ -325,7 +323,6 @@ p { margin: 0 0 1em; }
 .dog-panel .feet { display: flex; gap: 6px; margin-top: 6px; }
 .dog-panel .feet span { padding: 2px 6px; border-radius: 5px; background: #eee; font-size: 10.5px; }
 .dog-panel .feet span.on { background: var(--trace); color: #1f2023; }
-.dog-panel .ok { font-size: 15px; font-weight: 700; }
 .dog-status { position: absolute; top: 12px; left: 12px; z-index: 6; display: flex; gap: 8px; align-items: center; font: 600 13px var(--sans); }
 .dog-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font: 14px var(--mono); }
 .dog-steps { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0 0 30vh; position: relative; }
@@ -348,6 +345,8 @@ p { margin: 0 0 1em; }
 .dog-scroll.static .dog-steps::before { display: none; }
 .dog-scroll.static .dog-steps { padding-bottom: 0; }
 .dog-scroll.static .step { min-height: 0; margin: 0 0 30px; opacity: 1; }
+/* the robot carries the hatch, light enough not to wash it out */
+.dog-view .hatch, .keyframe .hatch { background: repeating-linear-gradient(45deg, rgb(31 32 35 / .05) 0 1.5px, transparent 1.5px 14px); }
 .keyframe { position: relative; margin: 14px 0 0; border-radius: 12px; overflow: hidden; background: var(--bg-alt); }
 .keyframe img { width: 100%; height: auto; }
 @media (max-width: 900px) {

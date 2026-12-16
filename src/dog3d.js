@@ -1,12 +1,13 @@
-// Section 7: from dog to robot, one canvas, seven stages.
-// Stages 1–4 are the real filmed dog (dog-a) from the biomimicry project: the clip and its detector
+// The dog section (test project): from a dog video to a robot, one canvas, four steps.
+// Steps 1–3 are the real filmed dog (dog-a) from the biomimicry project: the clip and its detector
 // keypoints, the fitted skeleton's motion, and the kinematic model (joints, axes, angle trajectories,
 // observed ranges, gait) from kinematic_graph.json. Forward kinematics follow the biomimicry viewer.
-// Stages 5–7 add placeholder geometry on the same skeleton and carry the artist's-impression treatment.
+// Step 4 is the robot as it could look, on the same links, with the artist's-impression treatment.
 import * as T from 'three';
-import { $, $$, clamp, lerp, reduced } from './util.js';
+import { $, $$, lerp, reduced } from './util.js';
 import { LEGS } from './hero.js';
 import { dogStills, IMPRESSION } from './dogstill.js';
+import { buildRobot } from './dogrobot.js';
 
 const SLOW = 0.4;           // playback at 40 % of the measured speed so the eye can follow the joints
 const GOLD = 0xd4a72c, RIM = 0x1a1a1a, TRACE = 0xf39a33;
@@ -99,7 +100,6 @@ export async function initDog3D(D) {
   const model = new T.Group(); world.add(model);
   const linkGroup = {};
   for (const l of KG.links) { linkGroup[l.id] = new T.Group(); model.add(linkGroup[l.id]); }
-  const ghostMats = [];
   function barBetween(link, a, b, lateral) {
     const d = b.clone().sub(a), len = d.length(); if (len < 1e-9) return;
     const y = d.clone().multiplyScalar(1 / len);
@@ -114,7 +114,7 @@ export async function initDog3D(D) {
     const mats = [mat, edges.material];
     if (len > 3.2 * w) { const pm = metal(0x8e949d, 0.55, 0.7); bar.add(new T.Mesh(new T.BoxGeometry(w * 0.46, len - 2.6 * w, BAR_T * 1.04), pm)); mats.push(pm); }
     for (const end of [a, b]) { const lm = metal(0xe2e5e9, 0.27); const lug = new T.Mesh(new T.CylinderGeometry(w * 0.62, w * 0.62, BAR_T, 28), lm); lug.position.copy(end); lug.quaternion.setFromUnitVectors(UPY, z); lug.castShadow = seen; linkGroup[link].add(lug); mats.push(lm); }
-    if (!seen) for (const m of mats) { m.opacity = 0.28; m.depthWrite = false; ghostMats.push(m); }
+    if (!seen) for (const m of mats) { m.opacity = 0.28; m.depthWrite = false; }
   }
   const LAT = new T.Vector3(0, 1, 0);
   for (const l of KG.links) {
@@ -178,44 +178,8 @@ export async function initDog3D(D) {
   });
   const contacts = feet.map((f) => { const d = new T.Mesh(new T.CircleGeometry(Lref * 0.05, 24), new T.MeshBasicMaterial({ color: 0x2e9e5b, transparent: true, opacity: 0.75, side: T.DoubleSide })); kin.add(d); return { f, d }; });
 
-  // ---------- stages 5–7: placeholder geometry (artist's impression) ----------
-  const imp = new T.Group(); world.add(imp);
-  const dashed = (geo, color = 0x5e6063) => { const l = new T.LineSegments(new T.EdgesGeometry(geo, 25), new T.LineDashedMaterial({ color, dashSize: 0.008, gapSize: 0.006, transparent: true })); l.computeLineDistances(); return l; };
-  // motors at each observed leg joint, with a spinning rotor indicator
-  const motors = KG.joints.filter((j) => j.observed && j.coordinates.length).map((jt) => {
-    const g = new T.Group(), r = BAR_W * 1.35, h = BAR_T * 3.6;
-    const body = new T.Mesh(new T.CylinderGeometry(r, r, h, 32), new T.MeshStandardMaterial({ color: 0x2c3038, roughness: 0.5, metalness: 0.4, transparent: true }));
-    body.add(dashed(body.geometry, 0x9a9a96)); g.add(body);
-    const rotor = new T.Mesh(new T.BoxGeometry(r * 1.4, h * 1.08, r * 0.22), new T.MeshStandardMaterial({ color: TRACE, roughness: 0.4, transparent: true }));
-    g.add(rotor); imp.add(g);
-    return { jt, g, rotor, body };
-  });
-  const gearbox = ['knee_joint_l', 'knee_joint_r'].map((id) => { const m = new T.Mesh(new T.TorusGeometry(BAR_W * 1.1, BAR_W * 0.32, 10, 24), new T.MeshStandardMaterial({ color: GOLD, metalness: 0.7, roughness: 0.35, transparent: true })); m.add(dashed(m.geometry)); imp.add(m); return { id, m }; });
-  // printed shells around each leg segment, and around the trunk and head
-  const shellMat = () => new T.MeshStandardMaterial({ color: 0xe9e4d8, roughness: 0.8, metalness: 0, transparent: true, opacity: 0.95, vertexColors: false });
-  const shells = [];
-  for (const l of KG.links) {
-    if (!l.tip_m || !seenLink(l.id)) continue;
-    const len = V(l.tip_m).length(), r = l.id.startsWith('thigh') || l.id.startsWith('upper_arm') ? BAR_W * 1.25 : BAR_W * 0.95;
-    const geo = new T.CapsuleGeometry(r, Math.max(0.001, len - r * 1.2), 6, 16), m = new T.Mesh(geo, shellMat());
-    m.castShadow = true; m.add(dashed(geo));
-    m.position.copy(V(l.tip_m).multiplyScalar(0.5)); m.quaternion.setFromUnitVectors(UPY, V(l.tip_m).normalize());
-    const holder = new T.Group(); holder.add(m); linkGroup[l.id].add(holder); holder.visible = false;
-    shells.push({ id: l.id, holder, m });
-  }
-  const trunkLink = KG.links.find((l) => l.parent == null), tp = Object.values(trunkLink.points_m).map(V);
-  const minX = Math.min(...tp.map((p) => p.x)), maxX = Math.max(...tp.map((p) => p.x)), maxY = Math.max(...tp.map((p) => Math.abs(p.y)));
-  const body = new T.Mesh(new T.CapsuleGeometry(maxY * 1.35, maxX - minX, 8, 24), shellMat());
-  body.rotation.z = Math.PI / 2; body.position.set((minX + maxX) / 2, 0, 0.015); body.scale.set(1, 1, 0.85); body.add(dashed(body.geometry)); body.castShadow = true;
-  const bodyHolder = new T.Group(); bodyHolder.add(body); linkGroup[trunkLink.id].add(bodyHolder);
-  const headLink = KG.links.find((l) => l.id === 'head'), neckLink = KG.links.find((l) => l.id === 'neck');
-  const headShell = new T.Mesh(new T.CapsuleGeometry(Lref * 0.07, V(headLink.tip_m).length(), 6, 16), shellMat());
-  headShell.position.copy(V(headLink.tip_m).multiplyScalar(0.5)); headShell.quaternion.setFromUnitVectors(UPY, V(headLink.tip_m).normalize()); headShell.add(dashed(headShell.geometry));
-  const headHolder = new T.Group(); headHolder.add(headShell); linkGroup.head.add(headHolder);
-  const neckShell = new T.Mesh(new T.CapsuleGeometry(Lref * 0.06, V(neckLink.tip_m).length(), 6, 16), shellMat());
-  neckShell.position.copy(V(neckLink.tip_m).multiplyScalar(0.5)); neckShell.quaternion.setFromUnitVectors(UPY, V(neckLink.tip_m).normalize()); neckShell.add(dashed(neckShell.geometry));
-  const neckHolder = new T.Group(); neckHolder.add(neckShell); linkGroup.neck.add(neckHolder);
-  const outer = [bodyHolder, headHolder, neckHolder];
+  // ---------- step 4: the finished robot as it could look (artist's impression, src/dogrobot.js) ----------
+  const robot = buildRobot(KG, Lref); world.add(robot.root);
 
   // ---------- labels (HTML) ----------
   const side = (id) => (id.endsWith('_r') ? 'R' : 'L');
@@ -224,16 +188,14 @@ export async function initDog3D(D) {
     const el = document.createElement('div'); el.className = 'jtag' + (jt.id.endsWith('_l') ? ' far' : '');
     labelsEl.appendChild(el); return { jt, el };
   });
-  const torqueTags = motors.filter((m) => m.jt.id.endsWith('_r')).map((m) => { const el = document.createElement('div'); el.className = 'jtag torque'; labelsEl.appendChild(el); return { m, el }; });
   const fmt = (a) => (a >= 0 ? '+' : '−') + Math.abs(a).toFixed(1) + '°';
 
   // ---------- panel ----------
   panel.innerHTML = `<h5>Gait · measured from the video</h5>
     <div class="kv"><div><b>${G.period_s.toFixed(2)} s</b>period</div><div><b>${G.stride_length_m.toFixed(2)} m</b>stride</div><div><b>${G.speed_m_s.toFixed(2)} m/s</b>speed</div></div>
     <h5>Right-leg joint angles over one cycle</h5><canvas width="520" height="220" id="dog-chart"></canvas>
-    <div class="feet">${feet.map((f) => `<span data-f="${f}">${f.replace('_paw', '').replace('_', ' ')}</span>`).join('')}</div>
-    <p class="sim" hidden></p>`;
-  const chart = $('#dog-chart'), cx = chart.getContext('2d'), footChips = $$('.feet span', panel), simLine = $('.sim', panel);
+    <div class="feet">${feet.map((f) => `<span data-f="${f}">${f.replace('_paw', '').replace('_', ' ')}</span>`).join('')}</div>`;
+  const chart = $('#dog-chart'), cx = chart.getContext('2d'), footChips = $$('.feet span', panel);
   const chartCoords = CHART.map(([id, col]) => ({ c: KG.joints.find((j) => j.id === id).coordinates[0], col, id }));
   const allA = chartCoords.flatMap((x) => x.c.trajectory_deg), amin = Math.min(...allA), amax = Math.max(...allA);
   function drawChart(phase) {
@@ -276,37 +238,31 @@ export async function initDog3D(D) {
   }
 
   // ---------- stage state ----------
+  // 1 film (the clip and its keypoints), 2 measure (the fitted skeleton), 3 model (bars and joints with
+  // their angles, foot paths and the gait panel), 4 robot (artist's impression, not built yet).
+  // Steps 1-3 all come from the filmed dog, whose footage is still in progress.
   let stage = 1;
-  const STATUS = {
-    1: ['progress', 'In progress · real footage'], 2: ['live', 'Live · real fitted motion'], 3: ['live', 'Live · real kinematic model'], 4: ['live', 'Live · real joint motion'],
-    5: ['impression', "Artist's impression"], 6: ['impression', "Artist's impression"], 7: ['impression', "Artist's impression"],
-  };
+  const STATUS = { 1: 'In progress · real footage', 2: 'In progress · fitted motion', 3: 'In progress · kinematic model' };
+  const ROBOT = 4;
   // one description per stage, kept on the step itself (also the alt text of its still)
   const DESC = Object.fromEntries($$('#dog-steps .step').map((li) => [li.dataset.stage, li.dataset.alt]));
   function setStage(s) {
     stage = s;
-    const future = s >= 5;
+    const future = s === ROBOT;
     view.classList.toggle('future', future);
     hatch.classList.toggle('on', future);
-    badge.hidden = !future;   // the badge is up for as long as any placeholder is on screen
+    badge.hidden = !future;   // the badge is up for as long as the robot is on screen,
+    status.style.display = future ? 'none' : '';   // and it is then the only label
     vwrap.classList.toggle('on', s === 1);
     if (s === 1 && !reduced) video.play().catch(() => {}); else video.pause();
-    const [cls, txt] = STATUS[s];
-    status.innerHTML = `<span class="chip ${cls}">${txt}</span>`;
+    if (STATUS[s]) status.innerHTML = `<span class="chip progress">${STATUS[s]}</span>`;
     live.textContent = DESC[s];
     skel.visible = s === 2;
-    model.visible = s >= 3;
-    kin.visible = s === 4;
-    imp.visible = s >= 5;
-    for (const m of motors) m.g.visible = s >= 5;
-    gearbox.forEach((g) => (g.m.visible = s === 5));
-    shells.forEach((x) => (x.holder.visible = s >= 6));
-    outer.forEach((o) => (o.visible = s === 7));
-    panel.classList.toggle('on', s === 4 || s === 6);
-    $$('.kv, h5, canvas, .feet', panel).forEach((e) => (e.hidden = s === 6));
-    simLine.hidden = s !== 6;
-    ghostMats.forEach((m) => (m.opacity = s === 7 ? 0 : 0.28));
-    labelsEl.replaceChildren(...(s === 4 ? tags.map((t) => t.el) : s === 5 ? torqueTags.map((t) => t.el) : []));
+    model.visible = s === 3;
+    kin.visible = s === 3;
+    robot.root.visible = future;
+    panel.classList.toggle('on', s === 3);
+    labelsEl.replaceChildren(...(s === 3 ? tags.map((t) => t.el) : []));
     scene.background.copy(future ? BG_COOL : BG);
     $$('#dog-steps .step').forEach((li) => li.classList.toggle('on', +li.dataset.stage === s));
   }
@@ -322,27 +278,27 @@ export async function initDog3D(D) {
       drawVideoKP(f);
       return; // the canvas is covered by the clip
     }
-    // stage 7 walks across the grid; the others walk in place over a moving grid
+    // the robot walks across the grid; the others walk in place over a moving grid
     // the walk wraps every 10 grid cells, so the jump back is invisible while the camera tracks the dog
-    if (stage === 7) { const span = cell * 10; walkX = ((t * SLOW * G.speed_m_s) % span) - span / 2; world.position.x = walkX; grid.position.x = 0; }
+    if (stage === ROBOT) { const span = cell * 10; walkX = ((t * SLOW * G.speed_m_s) % span) - span / 2; world.position.x = walkX; grid.position.x = 0; }
     else { world.position.x = 0; grid.position.x = -((G.stride_length_m * phase) % cell); }
     const pose = poseKin(phase);
-    for (const l of KG.links) { const g = linkGroup[l.id], p = pose.links[l.id]; g.position.copy(p.p); g.quaternion.copy(p.q); }
+    const groups = stage === ROBOT ? robot.groups : linkGroup;
+    for (const l of KG.links) { const g = groups[l.id], p = pose.links[l.id]; g.position.copy(p.p); g.quaternion.copy(p.q); }
     if (stage === 2) {
       const kps = poseMotion(phase);
       for (const n of MO.joints) balls[n].position.copy(kps[n]);
       for (const b of bones) stick(b.m, kps[b.a], kps[b.b], Lref * 0.007);
     }
-    for (const b of bearings) {
-      const info = pose.axes[b.jt.id][b.ci], p = pose.links[b.jt.child].p, ax = info.axis.clone().applyQuaternion(info.frame);
-      for (const o of b.objs) { o.position.copy(p); o.quaternion.setFromUnitVectors(UPY, ax); o.visible = stage >= 3 && !(stage >= 5 && b.ci === 0); }
-    }
-    for (const pd of pads) {
-      const p = pose.kps[pd.f]; pd.m.position.copy(p);
-      const on = G.contact[pd.f][pose.i] === 1;
-      pd.m.material.color.setHex(stage === 4 && on ? TRACE : 0x24272c);
-    }
-    if (stage === 4) {
+    if (stage === 3) {
+      for (const b of bearings) {
+        const info = pose.axes[b.jt.id][b.ci], p = pose.links[b.jt.child].p, ax = info.axis.clone().applyQuaternion(info.frame);
+        for (const o of b.objs) { o.position.copy(p); o.quaternion.setFromUnitVectors(UPY, ax); }
+      }
+      for (const pd of pads) {
+        const p = pose.kps[pd.f]; pd.m.position.copy(p);
+        pd.m.material.color.setHex(G.contact[pd.f][pose.i] === 1 ? TRACE : 0x24272c);
+      }
       for (const f of fans) {
         const info = pose.axes[f.jt.id][f.ci];
         f.fan.position.copy(pose.links[f.jt.child].p); f.fan.quaternion.copy(info.frame);
@@ -353,52 +309,38 @@ export async function initDog3D(D) {
       footChips.forEach((ch) => ch.classList.toggle('on', G.contact[ch.dataset.f][pose.i] === 1));
       drawChart(phase);
     }
-    if (stage >= 5) {
-      for (const m of motors) {
-        const info = pose.axes[m.jt.id][0], p = pose.links[m.jt.child].p, ax = info.axis.clone().applyQuaternion(info.frame);
-        m.g.position.copy(p); m.g.quaternion.setFromUnitVectors(UPY, ax);
-        m.rotor.rotation.y = info.angle * Math.PI / 180 * 4;
-      }
-      gearbox.forEach((g) => { const p = pose.links[g.id.replace('knee_joint', 'shank')].p, ax = pose.axes[g.id][0].axis.clone().applyQuaternion(pose.axes[g.id][0].frame); g.m.position.copy(p).addScaledVector(ax, -BAR_T * 2.6); g.m.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), ax); g.m.rotation.z += t; });
-    }
-    if (stage === 6) {
-      // stress map (illustration): each leg shell warms from blue to red while its foot is planted
-      for (const s of shells) {
-        const legSide = s.id.slice(-1), fore = /arm|forearm|metacarpus/.test(s.id), foot = `${fore ? 'fore' : 'hind'}_paw_${legSide}`;
-        const k = G.contact[foot] ? G.contact[foot].slice(pose.i, pose.i + 3).filter((v) => v === 1).length / 3 : 0;
-        s.m.material.color.setRGB(lerp(0.36, 0.86, k), lerp(0.52, 0.32, k), lerp(0.86, 0.22, k));
-      }
-      const settled = (t % 6) > 2.2;
-      simLine.innerHTML = `<span class="chip impression">illustration</span><br>Stress check at foot strike: <span class="ok" style="color:${settled ? '#2E9E5B' : (Math.sin(t * 20) > 0 ? '#2E9E5B' : '#D2452B')}">${settled ? 'loads OK' : Math.sin(t * 20) > 0 ? 'loads OK' : 'not OK'}</span>`;
-    } else if (stage === 7) {
-      const o = 0.3 + 0.68 * (0.5 + 0.5 * Math.cos(t * 0.9));
-      [...shells.map((s) => s.m), body, headShell, neckShell].forEach((m) => { m.material.opacity = o; m.material.color.setHex(0xe9e4d8); m.material.depthWrite = o > 0.6; });
-    } else if (stage === 5) {
-      shells.forEach((s) => { s.m.material.opacity = 0.95; });
-    }
     // camera: a slow drift around the side view
     const a = az + 0.12 * Math.sin(t * 0.15);
     const c = Math.cos(el);
-    const tgt = target.clone(); if (stage === 7) tgt.x = walkX;
+    const tgt = target.clone(); if (stage === ROBOT) tgt.x = walkX;
     camera.position.set(tgt.x + dist * c * Math.cos(a), tgt.y + dist * c * Math.sin(a), tgt.z + dist * Math.sin(el));
     camera.lookAt(tgt);
     renderer.render(scene, camera);
     world.updateMatrixWorld();
-    // labels
-    if (stage === 4) for (const tg of tags) {
+    if (stage === 3) placeTags(pose);
+  }
+  // joint labels: beside their joint, never past the edge of the view and never on top of each other
+  function placeTags(pose) {
+    const W = view.clientWidth, H = view.clientHeight, taken = [];
+    const shown = tags.map((tg) => {
       const ax = pose.axes[tg.jt.id], [x, y, z] = project(pose.links[tg.jt.child].p);
       const ty = tg.jt.type === 'hinge' ? 'hinge' : 'two-axis';
       const ang = ax.map((a) => fmt(a.angle)).join(' / ');
       const rng = ax.map((a) => `${Math.round(a.c.observed_range_deg[0])}…${Math.round(a.c.observed_range_deg[1])}°`).join(', ');
-      tg.el.style.left = x + 'px'; tg.el.style.top = y + 'px'; tg.el.style.visibility = z < 1 ? 'visible' : 'hidden';
       tg.el.innerHTML = tg.jt.id.endsWith('_r') ? `${short(tg.jt.id)} ${side(tg.jt.id)} ${ang}<small>${ty} · seen ${rng}</small>` : `${short(tg.jt.id)} ${side(tg.jt.id)} ${ang}`;
-    }
-    if (stage === 5) for (const tt of torqueTags) {
-      const ax = pose.axes[tt.m.jt.id][0], c0 = ax.c, [i, j] = sampleAt(phase);
-      const vel = Math.abs(c0.trajectory_deg[j] - c0.trajectory_deg[i]);
-      const [x, y] = project(pose.links[tt.m.jt.child].p);
-      tt.el.style.left = x + 'px'; tt.el.style.top = y + 'px';
-      tt.el.innerHTML = `τ ${short(tt.m.jt.id)}<i style="width:${Math.min(60, 6 + vel * 8)}px"></i>`;
+      tg.el.style.visibility = z < 1 ? 'visible' : 'hidden';
+      return { tg, x, y };
+    }).filter((o) => o.tg.el.offsetParent).sort((p, q) => p.y - q.y);
+    for (const o of shown) {
+      const el = o.tg.el, w = el.offsetWidth, h = el.offsetHeight, far = el.classList.contains('far');
+      // near-side labels sit right of their joint, far-side ones left of it (see .jtag in CSS)
+      let left = far ? Math.max(w + 10, o.x) : Math.min(W - w - 14, o.x);
+      let top = Math.min(H - h / 2 - 4, Math.max(h / 2 + 4, o.y));
+      const box = () => [far ? left - w - 10 : left + 10, top - h / 2, w, h];
+      const hit = () => taken.find(([x, y, bw, bh]) => { const [x2, y2] = box(); return x2 < x + bw && x2 + w > x && y2 < y + bh && y2 + h > y; });
+      for (let n = 0, b; n < 12 && (b = hit()); n++) top = b[1] + b[3] + h / 2 + 2;
+      taken.push(box());
+      el.style.left = left + 'px'; el.style.top = top + 'px';
     }
   }
 

@@ -35,7 +35,7 @@
       <li><a href="#platform">Platform</a></li>
       <li><a href="#agents">Agents</a></li>
       <li><a href="#scavenger">Scavenger</a></li>
-      <li><a href="#dog">Flagship</a></li>
+      <li><a href="#dog">Test project</a></li>
       <li><a href="#today">Today</a></li>
       <li><a href="/more.html">Find out more</a></li>
     </ul>
@@ -296,13 +296,13 @@
   </div>
 </section>
 
-<!-- 6 · FLAGSHIP: FROM A VIDEO OF A DOG TO A ROBOT ------------------------>
+<!-- 6 · TEST PROJECT: FROM A DOG VIDEO TO A ROBOT ------------------------>
 <section id="dog" class="band dog">
   <span id="showcase" class="alias" aria-hidden="true"></span>
   <div class="wrap">
-    <p class="kicker"><i class="dot"></i>Flagship</p>
-    <h2 class="wide">From a video of a dog to a robot: a test of our own infrastructure</h2>
-    <p class="measure">Our flagship project starts from something anyone can provide: a video of an animal. The robotic dog is more than a demonstration — it is an integration test of the whole infrastructure. Every limitation found along the way identifies a missing engineering capability.</p>
+    <p class="kicker"><i class="dot"></i>Test project</p>
+    <h2 class="wide">From a dog video to a robot</h2>
+    <p class="measure">We filmed a real dog, measured how it walks and turned that into a mechanical model. The robot itself doesn't exist yet. This project shows us which engineering tools are still missing.</p>
     <div class="ctas dog-ctas">
       <a class="btn primary" href="https://junkyard-robotics.github.io/biomimicry/">Explore the biomimicry showcase →</a>
       <a class="btn" href="https://junkyard-robotics.github.io/biomimicry/dog-a/index.html">Watch the filmed dog (work in progress) →</a>
@@ -326,14 +326,11 @@
       </div>
     </div>
     <ol class="dog-steps" id="dog-steps">
-      <li class="step" data-stage="1" data-alt="Stage 1, real: the filmed dog with pose keypoints on every frame."><span class="n">1</span><h3>Video</h3><p>One side-on clip of a real dog. A pose detector puts keypoints on every frame; low-confidence points are drawn faint.</p><span class="chip progress">In progress · filmed dog</span></li>
-      <li class="step" data-stage="2" data-alt="Stage 2, real: the keypoints fitted to a skeleton, walking one gait cycle."><span class="n">2</span><h3>Skeleton &amp; motion</h3><p>The keypoints are fitted to a dog skeleton with a fixed scale, and the gait is cut into one repeating cycle: period, stride, speed and when each foot is on the ground.</p><span class="chip live">Live</span></li>
-      <li class="step" data-stage="3" data-alt="Stage 3, real: the kinematic model, grey bars joined by gold bearings, walking."><span class="n">3</span><h3>Kinematic model</h3><p>Each joint is fitted as fixed, hinge, two-axis or ball. The result is a machine: bars between joints, a bearing per axis, rubber pads at the feet.</p><span class="chip live">Live</span></li>
-      <li class="step" data-stage="4" data-alt="Stage 4, real: each joint with its live angle and observed range, foot paths in orange, gait numbers and an angle chart."><span class="n">4</span><h3>Joint motion</h3><p>Every joint angle over one gait cycle, with the range it was seen to use and the path each foot draws. These are the numbers a robot leg would have to reproduce.</p><span class="chip live">Live</span></li>
+      <li class="step" data-stage="1" data-alt="Step 1, real footage: the filmed dog, with the joints the software marked on this frame."><span class="n">1</span><h3>Film</h3><p>One side view of a real dog. Software marks its joints on every frame.</p><span class="chip progress">In progress</span></li>
+      <li class="step" data-stage="2" data-alt="Step 2, measured: the marks fitted to a moving skeleton, walking one gait cycle."><span class="n">2</span><h3>Measure</h3><p>The marks become a moving skeleton: one walking cycle, with its stride and speed.</p><span class="chip progress">In progress</span></li>
+      <li class="step" data-stage="3" data-alt="Step 3, model: grey bars and gold joints in place of the bones, each joint with its angle and the range it was seen to use, the foot paths in orange, and the gait numbers."><span class="n">3</span><h3>Model</h3><p>Bars and joints replace the bones. Each joint shows the angles a robot leg would have to reproduce.</p><span class="chip progress">In progress</span></li>
       <li class="divider" aria-hidden="true"><span>Built today ↑</span><span>Where it's going ↓</span></li>
-      <li class="step future" data-stage="5" data-alt="Stage 5, artist&#39;s impression: motors at the joints and a transmission at the knee, with torques pulsing."><span class="n">5</span><h3>Mechanisms &amp; motors</h3><p>Motors at the joints, a transmission at the knee, torques that pulse with the gait.</p><span class="chip impression">Artist's impression</span></li>
-      <li class="step future" data-stage="6" data-alt="Stage 6, artist&#39;s impression: printed parts on the skeleton with a stress map at each foot strike."><span class="n">6</span><h3>3D parts &amp; simulation</h3><p>The bars become printed parts; a stress check runs at every foot strike.</p><span class="chip impression">Artist's impression</span></li>
-      <li class="step future" data-stage="7" data-alt="Stage 7, artist&#39;s impression: a complete robot dog walking, its shell fading to show the mechanism."><span class="n">7</span><h3>Full robot dog</h3><p>The complete robot walks, its shell fading to show the mechanism inside.</p><span class="chip impression">Artist's impression</span></li>
+      <li class="step future" data-stage="4" data-alt="Step 4, artist&#39;s impression, not built yet: a robot dog with white panelled shells, black joint hubs with orange rings, a segmented neck and tail and a visor head, walking with the real dog&#39;s gait."><span class="n">4</span><h3>Robot</h3><p>What the finished robot could look like. Not built yet.</p><span class="chip impression">Artist's impression</span></li>
     </ol>
   </div>
   <div class="wrap dog-close">

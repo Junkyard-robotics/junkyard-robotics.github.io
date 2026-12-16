@@ -32,7 +32,7 @@ safe('loop', initLoop, '#loop-svg');
 safe('today', initToday, '#today');
 safe('principles', initPrinciples, '.principles');
 
-// Three.js and the 3D dog load only when the flagship section comes near the viewport.
+// Three.js and the 3D dog load only when the test-project section comes near the viewport.
 const dog = $('#dog-scroll');
 if (dog) {
   const io = new IntersectionObserver(async (es) => {
