@@ -30,7 +30,7 @@ for await (const f of walk(DIST)) {
 const html = await readFile(join(DIST, 'index.html'), 'utf8');
 const more = await readFile(join(DIST, 'more.html'), 'utf8');
 const order = (page) => [...page.matchAll(/<section id="([a-z]+)"/g)].map((m) => m[1]).join();
-const want = { index: 'top,market,platform,agents,scavenger,dog,today,principles', more: 'why,composition,codesign,capabilities,bricks,loop,evidence' };
+const want = { index: 'top,agents,market,platform,scavenger,dog,today,principles', more: 'why,composition,codesign,capabilities,bricks,loop,evidence' };
 if (order(html) !== want.index) { console.error(`index.html section order: ${order(html)}`); bad++; }
 if (order(more) !== want.more) { console.error(`more.html section order: ${order(more)}`); bad++; }
 if (!/Illustrative walkthrough — how an agent would use Junkyard\. Not real output\./.test(more)) { console.error('more.html: missing walkthrough badge'); bad++; }
@@ -61,10 +61,10 @@ const todayCard = part(/<article class="card" id="scav-today">[\s\S]*?<\/article
 const scavData = JSON.parse(await readFile(join(DIST, 'data/scavenger.json'), 'utf8'));
 // hero (clarity pass): the lede, with the library's count in a <span data-count>, and exactly two buttons
 const hero = part(/<section id="top"[\s\S]*?<\/section>/, '#top');
-if (!/An open-source library of \d+ mechanisms your AI agent can search and simulate\. It computes motion only: no strength checks yet\./.test(text(hero))) fail('hero: subheadline');
+if (!/An open-source library of \d+ mechanisms your AI agent can search, inspect and simulate\. It computes motion only: no strength checks yet\./.test(text(hero))) fail('hero: subheadline');
 if (!/<p class="lede">An open-source library of <span data-count="ready">\d+<\/span> mechanisms/.test(hero)) fail('hero: the count must be <span data-count="ready">');
 const ctas = [...(html.match(/<section id="top"[\s\S]*?<div class="ctas">([\s\S]*?)<\/div>/) || [, ''])[1].matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
-if (ctas.join('|') !== 'Explore the mechanism library|See an agent use it') fail(`hero buttons: ${ctas.join('|')}`);
+if (ctas.join('|') !== 'See a worked example|Browse the library') fail(`hero buttons: ${ctas.join('|')}`);
 // strip: four cards, order and links, the "Coming next" line
 const cards = [...strip.matchAll(/<a href="([^"]+)"><b>([^<]+)<\/b>/g)].map((m) => `${m[2]}>${m[1]}`).join('\n');
 const wantCards = ['Literature study>https://github.com/Junkyard-robotics/Litterature-study', 'Scavenger>https://github.com/Junkyard-robotics/Scavenger', 'Mechanism library>https://junkyard-robotics.github.io/Junkyard-library/', 'Biomimicry>https://github.com/Junkyard-robotics/biomimicry'].join('\n');

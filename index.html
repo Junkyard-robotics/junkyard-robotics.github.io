@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Junkyard — AI can draw machines. Junkyard helps it choose mechanisms that actually move.</title>
-<meta name="description" content="An open-source library of mechanisms your AI agent can search and simulate. It computes motion only: no strength checks yet.">
+<meta name="description" content="An open-source library of mechanisms your AI agent can search, inspect and simulate. It computes motion only: no strength checks yet.">
 <link rel="canonical" href="https://junkyard-robotics.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://junkyard-robotics.github.io/">
 <meta property="og:title" content="Junkyard — AI can draw machines. Junkyard helps it choose mechanisms that actually move.">
-<meta property="og:description" content="An open-source library of mechanisms your AI agent can search and simulate. It computes motion only: no strength checks yet.">
+<meta property="og:description" content="An open-source library of mechanisms your AI agent can search, inspect and simulate. It computes motion only: no strength checks yet.">
 <meta property="og:image" content="https://junkyard-robotics.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -50,10 +50,10 @@
   <div class="hero-copy">
     <p class="eyebrow">Open-source tools for AI agents that design machines</p>
     <h1>AI can draw machines. Junkyard helps it choose mechanisms that actually move.</h1>
-    <p class="lede">An open-source library of <span data-count="ready">156</span> mechanisms your AI agent can search and simulate. It computes motion only: no strength checks yet.</p>
+    <p class="lede">An open-source library of <span data-count="ready">156</span> mechanisms your AI agent can search, inspect and simulate. It computes motion only: no strength checks yet.</p>
     <div class="ctas">
-      <a class="btn primary" href="https://junkyard-robotics.github.io/Junkyard-library/">Explore the mechanism library</a>
-      <a class="btn" href="#demo">See an agent use it</a>
+      <a class="btn primary" href="#agents">See a worked example</a>
+      <a class="btn" href="https://junkyard-robotics.github.io/Junkyard-library/">Browse the library</a>
     </div>
   </div>
   <figure class="hero-stage" aria-describedby="hero-desc">
@@ -83,7 +83,58 @@
   </nav>
 </section>
 
-<!-- 2 · THE WAVE IS ALREADY HERE (the only section where market names appear) ---->
+<!-- 2 · WORKED EXAMPLE: WHAT AN AGENT CAN DO WITH JUNKYARD TODAY -------->
+<section id="agents" class="band">
+  <div class="wrap">
+    <p class="kicker"><i class="dot"></i>What agents can do with Junkyard</p>
+    <h2>Ask for a motion. Get a mechanism.</h2>
+    <p class="measure">Connect through Python, the command line, an MCP server or plain files. One library behind all of them.</p>
+    <figure class="demo" id="demo" aria-describedby="demo-desc">
+      <div class="demo-chat">
+        <span class="who">You</span>
+        <div class="bubble big stack"><span class="ghost" aria-hidden="true">Convert continuous rotation into intermittent motion.</span><span class="type" id="demo-need" data-text="Convert continuous rotation into intermittent motion."></span></div>
+        <p class="foot">The agent described what it needed. It didn't have to know the name “Geneva drive”.</p>
+        <button type="button" class="btn small" id="demo-replay">Replay</button>
+      </div>
+      <div class="demo-term">
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>junkyard · MCP</span></div>
+        <pre class="term stack"><code class="ghost" id="demo-cmd-size" aria-hidden="true"></code><code id="demo-cmd"></code></pre>
+        <div class="tabs" role="tablist" aria-label="How to read the answer" id="demo-tabs">
+          <button type="button" role="tab" aria-selected="true" aria-controls="demo-result" id="tab-card">Result</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="demo-raw" id="tab-raw" tabindex="-1">Raw result</button>
+        </div>
+        <div class="demo-panels">
+          <div class="result" id="demo-result" role="tabpanel" aria-labelledby="tab-card"></div>
+          <div class="raw" id="demo-raw" role="tabpanel" aria-labelledby="tab-raw" hidden><p class="raw-note">The exact JSON the agent receives, from a real call.</p><pre tabindex="0"><code id="demo-raw-code"></code></pre></div>
+        </div>
+      </div>
+      <p id="demo-desc" class="sr-only">A chat bubble types a need: convert continuous rotation into intermittent motion. A terminal types the matching call to the library's MCP tool search_mechanisms. A ranked result card slides in with the library's real answer.</p>
+    </figure>
+    <figure class="param" id="param" aria-describedby="param-desc">
+      <header><h3>Change a parameter</h3><span class="chip live">Live</span></header>
+      <p class="param-sub">A real mechanism from the library, the <a id="param-link" href="https://junkyard-robotics.github.io/Junkyard-library/mechanisms/linkage.four_bar_crank_rocker/">crank-rocker four-bar</a>. Move the crank length: the motion and the coupler curve are redrawn from the library's own solution.</p>
+      <div class="param-body">
+        <svg id="param-svg" viewBox="0 0 520 300" aria-hidden="true"></svg>
+        <div class="param-side">
+          <label for="param-range">Crank length <output id="param-val">27.5 mm</output></label>
+          <input type="range" id="param-range" min="0" max="15" step="0.01" value="7.5">
+          <dl class="param-out"><dt>Rocker swing</dt><dd id="param-swing">–</dd><dt>Checks</dt><dd id="param-gates">–</dd></dl>
+          <p class="param-note">Computed by the Junkyard kinematics core: <code id="param-call"></code> at <span id="param-n">16</span> crank lengths, interpolated between them. <span id="param-from"></span></p>
+        </div>
+      </div>
+      <p id="param-desc" class="sr-only">An interactive four-bar linkage. A slider sets the crank length; the linkage animates and its coupler point draws a closed curve that changes shape as the crank gets longer. The rocker's swing angle is shown.</p>
+    </figure>
+    <figure class="pathway" aria-describedby="path-desc">
+      <span class="chip live fig-chip">Live (mechanism library)</span>
+      <svg viewBox="0 0 960 260" id="path-svg" aria-hidden="true"></svg>
+      <p id="path-desc" class="sr-only">A request travels from your agent through one of five ways to connect (Python, CLI, MCP server, static JSON and llms.txt) to one core, lights up the matching library, and returns as a structured answer with values, units, assumptions and evidence. Ghosted boxes behind stand for the other libraries and tools, which will follow the same pattern.</p>
+    </figure>
+    <p class="authority">“A model should be able to propose a candidate; engineering tools must evaluate it.”</p>
+    <div class="ctas more-cta"><a class="btn primary" href="/more.html#capabilities">See how it works in detail →</a></div>
+  </div>
+</section>
+
+<!-- 3 · THE WAVE IS ALREADY HERE (the only section where market names appear) ---->
 <section id="market" class="band jy-wave" aria-labelledby="jy-wave-title">
   <div class="wrap">
   <div class="layout">
@@ -92,7 +143,7 @@
       <h2 id="jy-wave-title">A generated design is not an engineered machine.</h2>
       <div class="argument">
         <p>AI tools can already draw parts, design circuits and control robots. But a generated shape does not tell you whether the machine moves as intended, carries the load, can be assembled, or lasts.</p>
-        <p><strong>Junkyard gives AI agents the mechanical knowledge to close that gap. Motion works today. Strength, assembly and durability are still to be built.</strong></p>
+        <p><strong>Junkyard gives AI agents mechanical knowledge they can look up and motion they can compute. Strength, assembly and durability are still to be built.</strong></p>
         <a class="cta" href="/more.html">Explore how it works <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -138,7 +189,7 @@
   </div>
 </section>
 
-<!-- 3 · WHAT JUNKYARD IS -------------------------------------------------->
+<!-- 4 · WHAT JUNKYARD IS -------------------------------------------------->
 <section id="platform" class="band alt">
   <div class="wrap">
     <p class="kicker"><i class="dot"></i>What Junkyard is</p>
@@ -190,57 +241,6 @@
       </aside>
     </div>
     <p class="measure platform-cap">Junkyard is a collection of open-source, independently discoverable libraries and engineering computation tools, designed for use by external AI agents and human builders.</p>
-  </div>
-</section>
-
-<!-- 4 · WHAT AGENTS CAN DO WITH JUNKYARD ---------------------------------->
-<section id="agents" class="band">
-  <div class="wrap">
-    <p class="kicker"><i class="dot"></i>What agents can do with Junkyard</p>
-    <h2>Ask for a motion. Get a mechanism.</h2>
-    <p class="measure">Connect through Python, the command line, an MCP server or plain files. One library behind all of them.</p>
-    <figure class="demo" id="demo" aria-describedby="demo-desc">
-      <div class="demo-chat">
-        <span class="who">You</span>
-        <div class="bubble big stack"><span class="ghost" aria-hidden="true">Convert continuous rotation into intermittent motion.</span><span class="type" id="demo-need" data-text="Convert continuous rotation into intermittent motion."></span></div>
-        <p class="foot">The agent described what it needed. It didn't have to know the name “Geneva drive”.</p>
-        <button type="button" class="btn small" id="demo-replay">Replay</button>
-      </div>
-      <div class="demo-term">
-        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>junkyard · MCP</span></div>
-        <pre class="term stack"><code class="ghost" id="demo-cmd-size" aria-hidden="true"></code><code id="demo-cmd"></code></pre>
-        <div class="tabs" role="tablist" aria-label="How to read the answer" id="demo-tabs">
-          <button type="button" role="tab" aria-selected="true" aria-controls="demo-result" id="tab-card">Result</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="demo-raw" id="tab-raw" tabindex="-1">Raw result</button>
-        </div>
-        <div class="demo-panels">
-          <div class="result" id="demo-result" role="tabpanel" aria-labelledby="tab-card"></div>
-          <div class="raw" id="demo-raw" role="tabpanel" aria-labelledby="tab-raw" hidden><p class="raw-note">The exact JSON the agent receives, from a real call.</p><pre tabindex="0"><code id="demo-raw-code"></code></pre></div>
-        </div>
-      </div>
-      <p id="demo-desc" class="sr-only">A chat bubble types a need: convert continuous rotation into intermittent motion. A terminal types the matching call to the library's MCP tool search_mechanisms. A ranked result card slides in with the library's real answer.</p>
-    </figure>
-    <figure class="param" id="param" aria-describedby="param-desc">
-      <header><h3>Change a parameter</h3><span class="chip live">Live</span></header>
-      <p class="param-sub">A real mechanism from the library, the <a id="param-link" href="https://junkyard-robotics.github.io/Junkyard-library/mechanisms/linkage.four_bar_crank_rocker/">crank-rocker four-bar</a>. Move the crank length: the motion and the coupler curve are redrawn from the library's own solution.</p>
-      <div class="param-body">
-        <svg id="param-svg" viewBox="0 0 520 300" aria-hidden="true"></svg>
-        <div class="param-side">
-          <label for="param-range">Crank length <output id="param-val">27.5 mm</output></label>
-          <input type="range" id="param-range" min="0" max="15" step="0.01" value="7.5">
-          <dl class="param-out"><dt>Rocker swing</dt><dd id="param-swing">–</dd><dt>Checks</dt><dd id="param-gates">–</dd></dl>
-          <p class="param-note">Computed by the Junkyard kinematics core: <code id="param-call"></code> at <span id="param-n">16</span> crank lengths, interpolated between them. <span id="param-from"></span></p>
-        </div>
-      </div>
-      <p id="param-desc" class="sr-only">An interactive four-bar linkage. A slider sets the crank length; the linkage animates and its coupler point draws a closed curve that changes shape as the crank gets longer. The rocker's swing angle is shown.</p>
-    </figure>
-    <figure class="pathway" aria-describedby="path-desc">
-      <span class="chip live fig-chip">Live (mechanism library)</span>
-      <svg viewBox="0 0 960 260" id="path-svg" aria-hidden="true"></svg>
-      <p id="path-desc" class="sr-only">A request travels from your agent through one of five ways to connect (Python, CLI, MCP server, static JSON and llms.txt) to one core, lights up the matching library, and returns as a structured answer with values, units, assumptions and evidence. Ghosted boxes behind stand for the other libraries and tools, which will follow the same pattern.</p>
-    </figure>
-    <p class="authority">“A model should be able to propose a candidate; engineering tools must evaluate it.”</p>
-    <div class="ctas more-cta"><a class="btn primary" href="/more.html#capabilities">See how it works in detail →</a></div>
   </div>
 </section>
 
@@ -415,7 +415,7 @@
 <!-- 10 · FOOTER ------------------------------------------------------------->
 <footer class="footer">
   <div class="wrap">
-    <p class="tagline">Junkyard — mechanical intelligence for physical AI.</p>
+    <p class="tagline">Junkyard — mechanisms and motion AI agents can use.</p>
     <nav aria-label="Projects">
       <ul>
         <li><a href="https://github.com/Junkyard-robotics">GitHub organization</a></li>
