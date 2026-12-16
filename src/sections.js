@@ -180,6 +180,20 @@ export async function initToday() {
   }
 }
 
+// ---------- the ten-stage ladder: on phones the planned stages fold behind one button ----------
+// Without JavaScript every stage stays visible: the button and the folding exist only once this runs.
+export function initLadder() {
+  const list = $('#ladder'), more = $('#ladder-more');
+  const n = $$('li.planned', list).length;
+  list.classList.add('collapsible');
+  more.hidden = false;
+  more.addEventListener('click', () => {
+    const open = list.classList.toggle('open');
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'Hide planned stages' : `Show planned stages (${n})`;
+  });
+}
+
 // ---------- 9 · principles ----------
 export function initPrinciples() {
   const p = $('.principles');

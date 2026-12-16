@@ -192,55 +192,24 @@
 <!-- 4 · WHAT JUNKYARD IS -------------------------------------------------->
 <section id="platform" class="band alt">
   <div class="wrap">
-    <p class="kicker"><i class="dot"></i>What Junkyard is</p>
-    <h2 class="wide">We're building the tools, not the robot.</h2>
-    <div class="pf" id="platform-fig">
-      <figure class="platform" aria-describedby="pf-desc">
-        <div class="tier top"><h3>The platform</h3><p>What exists (knowledge), what checks it (tools), and what fits together (composition).</p></div>
-        <div class="drops" aria-hidden="true"><i data-p="knowledge"></i><i data-p="tools"></i><i data-p="composition"></i></div>
-        <div class="pillars">
-          <div class="pillar" data-p="knowledge"><h3>Knowledge</h3><ul>
-            <li><button type="button" class="pchip live" data-brick="mechanisms">mechanisms <b>Live</b></button></li>
-            <li><button type="button" class="pchip live" data-brick="scavenger">everyday objects <b>Live</b></button></li>
-            <li><button type="button" class="pchip" data-brick="joints">joints</button></li>
-            <li><button type="button" class="pchip" data-brick="actuators">actuators</button></li>
-            <li><button type="button" class="pchip" data-brick="transmissions">transmissions</button></li>
-            <li><button type="button" class="pchip" data-brick="materials">materials</button></li>
-            <li><button type="button" class="pchip" data-brick="sensors">sensors</button></li>
-            <li><button type="button" class="pchip" data-brick="manufacturing">manufacturing</button></li></ul></div>
-          <div class="pillar" data-p="tools"><h3>Tools</h3><ul>
-            <li><button type="button" class="pchip live" data-brick="kinematics">kinematics <b>Live</b></button></li>
-            <li><button type="button" class="pchip live" data-brick="search-by-robot-role">search by robot role <b>Live</b></button></li>
-            <li><button type="button" class="pchip" data-brick="dynamics">dynamics &amp; sizing</button></li>
-            <li><button type="button" class="pchip" data-brick="fem">FEM</button></li>
-            <li><button type="button" class="pchip" data-brick="fatigue-thermal">fatigue</button></li>
-            <li><button type="button" class="pchip" data-brick="optimization">optimization</button></li></ul></div>
-          <div class="pillar" data-p="composition"><h3>Composition</h3><ul>
-            <li><button type="button" class="pchip" data-brick="compatibility-graph">compatibility graph</button></li>
-            <li><button type="button" class="pchip" data-brick="architecture-patterns">architecture patterns</button></li>
-            <li><button type="button" class="pchip" data-brick="design-grammars">design grammars</button></li>
-            <li><button type="button" class="pchip" data-brick="co-design">co-design</button></li></ul></div>
-        </div>
-        <div class="drops" aria-hidden="true"><i data-p="knowledge"></i><i data-p="tools"></i><i data-p="composition"></i></div>
-        <div class="tier bottom"><h3>Applications</h3><ul>
-          <li><button type="button" class="achip" data-app="agent">your AI agent</button></li>
-          <li><button type="button" class="achip" data-app="workflows">robotics design workflows</button></li>
-          <li><button type="button" class="achip" data-app="platforms">hardware design platforms</button></li>
-          <li><button type="button" class="achip show" data-app="dog">our test project: the robot dog</button></li></ul></div>
-        <p class="platform-legend"><span class="chip live">Live</span> available now · <span class="chip workbench">On the workbench</span> planned, not released · Select any block to see what it is</p>
-        <p id="pf-desc" class="sr-only">A diagram in three tiers: the platform at the top; three pillars below it, knowledge, tools and composition, each listing its libraries and tools; and applications at the bottom. Mechanisms, everyday objects, kinematics and search by robot role are live; every other block is on the workbench. Selecting a block shows its description beside the diagram.</p>
-      </figure>
-      <aside class="pf-detail" id="pf-detail" aria-live="polite">
-        <div class="pf-anim" id="pf-anim" aria-hidden="true"></div>
-        <p class="pf-where" id="pf-where"></p>
-        <h3 id="pf-title"></h3>
-        <div id="pf-status"></div>
-        <p id="pf-text"></p>
-        <p class="bc-call" id="pf-call" hidden></p>
-        <a class="link" id="pf-link" hidden></a>
-      </aside>
-    </div>
-    <p class="measure platform-cap">Junkyard is a collection of open-source, independently discoverable libraries and engineering computation tools, designed for use by external AI agents and human builders.</p>
+    <p class="kicker"><i class="dot"></i>Where Junkyard is today</p>
+    <h2 class="wide">From an idea to a working machine: ten stages</h2>
+    <p class="measure">“Engineering” covers many steps. Junkyard works on the first three today.</p>
+    <p class="ladder-legend"><span class="st live"><i aria-hidden="true"></i>Live</span>: available now. <span class="st early"><i aria-hidden="true"></i>Early</span>: works for a few cases. <span class="st planned"><i aria-hidden="true"></i>Planned</span>: not released.</p>
+    <ol class="ladder" id="ladder">
+      <li class="live"><span class="n">1</span><h3>Know that a mechanism exists</h3><span class="st live"><i aria-hidden="true"></i>Live</span><p><span data-count="ready">156</span> mechanisms</p></li>
+      <li class="live"><span class="n">2</span><h3>Find one that fits a need</h3><span class="st live"><i aria-hidden="true"></i>Live</span><p>Returns ranked candidates to check, not a final answer</p></li>
+      <li class="live"><span class="n">3</span><h3>Calculate its motion</h3><span class="st live"><i aria-hidden="true"></i>Live</span><p>Planar mechanisms</p></li>
+      <li class="early"><span class="n">4</span><h3>Choose its dimensions</h3><span class="st early"><i aria-hidden="true"></i>Early</span><p>An agent can try values within set ranges. It is not automatic sizing.</p></li>
+      <li class="planned"><span class="n">5</span><h3>Check forces and loads</h3><span class="st planned"><i aria-hidden="true"></i>Planned</span></li>
+      <li class="early"><span class="n">6</span><h3>Choose components and materials</h3><span class="st early"><i aria-hidden="true"></i>Early</span><p>Scavenger suggests everyday objects for some robot roles</p></li>
+      <li class="planned"><span class="n">7</span><h3>Check that it can be made</h3><span class="st planned"><i aria-hidden="true"></i>Planned</span></li>
+      <li class="planned"><span class="n">8</span><h3>Predict how long it lasts</h3><span class="st planned"><i aria-hidden="true"></i>Planned</span></li>
+      <li class="planned"><span class="n">9</span><h3>Build the complete machine</h3><span class="st planned"><i aria-hidden="true"></i>Planned</span></li>
+      <li class="planned"><span class="n">10</span><h3>Test it in the real world</h3><span class="st planned"><i aria-hidden="true"></i>Planned</span><p>No physical validation exists yet</p></li>
+    </ol>
+    <button type="button" class="ladder-more" id="ladder-more" aria-expanded="false" aria-controls="ladder" hidden>Show planned stages (5)</button>
+    <p class="measure ladder-close">We're building the tools, not the robot. They come in three parts: knowledge (what exists), tools (what checks it) and composition (what fits together).</p>
   </div>
 </section>
 

@@ -534,3 +534,31 @@ h2.wide { max-width: 30ch; }
 .evidence-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 30px; }
 @media (min-width: 1101px) { .evidence-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } #scav-evidence { grid-column: 1 / -1; } }
 @media (max-width: 560px) { #today .card:first-child .stats { grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 20px; } }
+
+/* ---------- v2: the ten-stage ladder (#platform) ---------- */
+/* three statuses differ by shape and by word, not only by colour: solid, half-filled, outlined */
+.st { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.st i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.st.live { color: var(--live); } .st.live i { background: currentColor; }
+.st.early { color: #8a6a00; } .st.early i { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.st.planned { color: var(--muted); } .st.planned i { background: transparent; }
+.ladder-legend { font-size: 15px; margin: 18px 0 0; }
+.ladder { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 6px; }
+.ladder li { display: grid; grid-template-columns: 40px minmax(0, 1.1fr) 120px minmax(0, 1.4fr); align-items: center; gap: 4px 16px; padding: 10px 16px; border-radius: 12px; background: var(--bg); }
+.ladder li.planned { background: transparent; box-shadow: inset 0 0 0 1.5px var(--grid); }
+.ladder li.early { background: linear-gradient(90deg, var(--bg) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--grid); }
+.ladder .n { font: 600 15px var(--mono); color: var(--muted); }
+.ladder li.live .n { color: var(--ink); }
+.ladder h3 { margin: 0; font-size: 17px; }
+.ladder li.planned h3 { font-weight: 500; color: #3a3b3f; }
+.ladder p { margin: 0; font-size: 14.5px; color: #3a3b3f; }
+.ladder li:nth-child(3) { margin-bottom: 14px; position: relative; }
+.ladder li:nth-child(3)::after { content: 'Junkyard today ↑'; position: absolute; right: 12px; bottom: -18px; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--live); }
+.ladder-more { display: none; }
+.ladder-close { margin-top: 26px; }
+@media (max-width: 760px) {
+  .ladder li { grid-template-columns: 28px minmax(0, 1fr) auto; padding: 10px 12px; }
+  .ladder p { grid-column: 2 / -1; }
+  .ladder.collapsible:not(.open) li.planned { display: none; }
+  .ladder-more:not([hidden]) { display: inline-flex; margin-top: 12px; min-height: 44px; align-items: center; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; font: 600 15px var(--sans); color: var(--ink); cursor: pointer; }
+}

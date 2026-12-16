@@ -318,8 +318,11 @@ export async function initBricks() {
   const lib = await loadLibrary().catch(() => null);
   const dialog = $('#brick-card');
 
-  for (const b of data.bricks.filter((x) => ['knowledge', 'tool', 'connection'].includes(x.kind))) {
-    const row = $(`#wall .row[data-kind="${b.kind}"] .bricks`);
+  // every block of the home page's former platform diagram is here: Scavenger (a library) sits with the
+  // knowledge, its search by robot role (a capability with no place in the workflow order) with the tools
+  const rowOf = (x) => (x.kind === 'library' ? 'knowledge' : x.kind === 'capability' && x.order == null ? 'tool' : x.kind);
+  for (const b of data.bricks.filter((x) => ['knowledge', 'tool', 'connection'].includes(rowOf(x)))) {
+    const row = $(`#wall .row[data-kind="${rowOf(b)}"] .bricks`);
     const art = document.createElement('article');
     art.className = `brick ${b.status}`;
     art.id = `brick-${b.id}`;
