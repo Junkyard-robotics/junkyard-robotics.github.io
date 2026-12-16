@@ -690,3 +690,11 @@ h2.wide { max-width: 30ch; }
   .connect-table td { border: 0; padding: 4px 12px; }
   .connect-table td:first-child { font-weight: 600; }
 }
+/* #today length: less empty space, text size unchanged */
+@media (min-width: 901px) {
+  #scav-today .stat span { max-width: none; }
+  #today .evidence-link { margin-top: 14px; }
+  #today .carousel-title { margin-top: 22px; }
+  #today .stats { gap: 10px; }
+  #today.band { padding: 100px 0; }
+}
