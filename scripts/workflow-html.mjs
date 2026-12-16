@@ -85,7 +85,7 @@ export function workflowHtml() {
               <dl class="wx-out"><dt>Per step</dt><dd id="wx-step-out"></dd><dt>Still</dt><dd id="wx-still-out"></dd></dl><p class="wx-verdict" id="wx-verdict" aria-live="polite"></p></div>
             <figcaption>Drawn from the recorded motion for each value: <code>simulate_mechanism</code> with <code>trajectory</code>, ${F.sims.length} calls.</figcaption></figure></div></li>
       <li class="wx-step" id="wx-6"><div class="wx-text"><span class="n">6</span><h3>Structured result</h3><p>The agent gets values with units, the checks that passed, the library version and the limits. It doesn't have to read a picture.</p></div>
-        <div class="wx-ev"><pre class="wx-json"><code>${esc(JSON.stringify(extract, null, 1))}</code></pre>
+        <div class="wx-ev"><pre class="wx-json" tabindex="0" aria-label="Extract of the answer for 6 slots"><code>${esc(JSON.stringify(extract, null, 1))}</code></pre>
           <p class="wx-small"><code>passed: ${six.passed}</code> means the mechanism moves correctly. It does not mean the request is met: the agent makes that comparison.</p>
           <details class="wx-full"><summary>Show the full answer</summary><pre><code>${esc(JSON.stringify(full, null, 1))}</code></pre></details></div></li>
       <li class="wx-step" id="wx-7"><div class="wx-text"><span class="n">7</span><h3>What is still unknown</h3><p>The agent has a suitable mechanism and its motion. An engineer still has to design the parts and check that they hold.</p></div>
