@@ -22,6 +22,7 @@ npm run preview
 | `public/assets/dog/dog-a-side.mp4` | The showcase's clip of the filmed dog | copy from `biomimicry/dog-a/media/side_right.mp4` |
 | `public/data/workflow-turntable.json` | The worked example: every call and answer, recorded through the library's MCP server | `uv run --project /path/to/Junkyard-library python scripts/record-workflow.py /path/to/Junkyard-library` |
 | `public/data/evidence.json` | Record quality counts and the search baselines (random, BM25 keyword search, Junkyard search) on the held-out questions | `uv run --project /path/to/Junkyard-library python scripts/bake-evidence.py /path/to/Junkyard-library` |
+| `public/llms.txt`, worked example section | The worked example as plain text, written from `workflow-turntable.json` | `node scripts/llms-worked-example.mjs` |
 | `public/bricks.json` | The brick wall, for people and agents alike | edit by hand |
 | `public/llms.txt` | Plain-text description for agents | edit by hand |
 
